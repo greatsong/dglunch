@@ -1,0 +1,49 @@
+/* 두근두근 급식실 웹 교재 전용 스타일 (공용 style.css 위에 얹는다) */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+.jump a { padding: 6px 12px; border: 1px solid var(--border); border-radius: 99px; background: #fff; text-decoration: none; font-size: .86rem; font-weight: 700; color: var(--text-soft); }
+.ok { margin: 10px 0 4px; padding: 8px 12px; border-left: 4px solid var(--green); background: var(--green-soft); border-radius: 0 8px 8px 0; font-size: .92rem; font-weight: 600; }
+.mini-note { color: var(--muted); font-size: .86rem; margin: 6px 0; }
+
+/* 투표 주소 카드 */
+.vote-links { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.vote-card { border: 1px solid var(--border); border-radius: 14px; background: #fff; padding: 16px; text-align: center; }
+.vote-card a.big { display: inline-block; margin-bottom: 10px; padding: 10px 18px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; }
+.vote-card .qr { display: flex; justify-content: center; margin: 6px 0; }
+.vote-card .qr img, .vote-card .qr canvas { width: 150px; height: 150px; }
+.vote-card .url { font-size: .78rem; color: var(--muted); word-break: break-all; }
+
+/* 발문 */
+.ask { margin: 16px 0; padding: 22px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); font-size: 1.25rem; font-weight: 800; text-align: center; line-height: 1.5; }
+
+/* 가입·배포 단계 */
+.setup details { border: 1px solid var(--border); border-radius: 12px; background: #fff; margin: 10px 0; }
+.setup summary { cursor: pointer; padding: 12px 16px; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 10px; }
+.setup summary::-webkit-details-marker { display: none; }
+.setup summary .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; }
+.setup details[open] summary { border-bottom: 1px solid var(--border-soft); }
+.setup .body { padding: 6px 18px 14px; }
+.setup .body ol { padding-left: 20px; margin: 8px 0; }
+.setup .body li { margin: 4px 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; display: block; }
+.shots figcaption { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+dl.fields { display: grid; gap: 6px; margin: 10px 0; }
+dl.fields div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 8px 12px; background: var(--card); border-radius: 8px; }
+dl.fields dt { font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88rem; }
+dl.fields dd { margin: 0; }
+
+/* 오늘 메뉴 표 */
+.menu-today { margin: 10px 0; }
+.menu-today .when { font-size: .88rem; color: var(--text-soft); font-weight: 700; margin-bottom: 6px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.menu-grid div { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; text-align: center; font-size: .84rem; font-weight: 700; }
+.menu-grid img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; }
+
+.pager a.disabled { pointer-events: none; opacity: .55; }
+
+@media (max-width: 640px) {
+  .vote-links, .shots { grid-template-columns: 1fr; }
+  dl.fields div { grid-template-columns: 1fr; gap: 2px; }
+  .ask { font-size: 1.08rem; }
+}

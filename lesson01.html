@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1차시 · 이 데이터가 있다면 우리가 어떤 문제를 해결할 수 있을까? · 두근두근 급식실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">🍱</span> 두근두근 <span class="a">급식실</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">공통 · 1차시 · 문제 발견과 정의</span>
+  <h1>이 데이터가 있다면 <span class="a">우리가 어떤 문제를 해결할 수 있을까?</span></h1>
+  <div class="under"></div>
+
+  <div class="make-banner">
+    <div class="t">🎯 오늘 하는 것</div>
+    <ul>
+      <li>급식 메뉴에 하트를 보내 우리 학교 데이터를 직접 만듭니다.</li>
+      <li>이 데이터로 해결할 문제를 찾아 한 문장으로 정의합니다.</li>
+      <li>하트 버튼이 있는 내 첫 Streamlit 앱을 배포하고, 메뉴 그림을 더해 다시 배포합니다.</li>
+    </ul>
+  </div>
+
+  <nav class="jump" aria-label="1차시 순서">
+    <a href="#vote">1. 하트 보내기</a><a href="#problem">2. 문제 찾기</a><a href="#define">3. 문제 정의</a><a href="#account">4. 계정 만들기</a><a href="#first-app">5. 첫 앱</a><a href="#image">6. 그림 더하기</a>
+  </nav>
+
+  <!-- 1 -->
+  <h2 id="vote">1. 좋아하는 메뉴에 하트 보내기</h2>
+  <p>휴대폰으로 열고 좋아하는 메뉴에 하트를 누르세요. 앞의 스탠바이미 화면에서 하트가 올라가는지 봅니다.</p>
+  <div class="vote-links">
+    <div class="vote-card">
+      <a class="big" href="https://greatsong.github.io/screens/vote.html?view=today" target="_blank" rel="noopener">오늘 메뉴 투표 ↗</a>
+      <div class="qr" data-qr="https://greatsong.github.io/screens/vote.html?view=today"></div>
+      <div class="url">greatsong.github.io/screens/vote.html?view=today</div>
+    </div>
+    <div class="vote-card">
+      <a class="big" href="https://greatsong.github.io/screens/vote.html?view=week" target="_blank" rel="noopener">이번 주 메뉴 투표 ↗</a>
+      <div class="qr" data-qr="https://greatsong.github.io/screens/vote.html?view=week"></div>
+      <div class="url">greatsong.github.io/screens/vote.html?view=week</div>
+    </div>
+  </div>
+  <p class="ok">✓ 내가 누른 메뉴의 하트 수가 화면에서 1 올라갑니다. 스탠바이미에는 몇 초 뒤에 반영됩니다.</p>
+  <p class="mini-note">이름과 연락처는 받지 않습니다. 같은 휴대폰으로는 같은 날 같은 메뉴에 한 번만 누를 수 있습니다.</p>
+
+  <!-- 2 -->
+  <h2 id="problem">2. 어떤 문제를 해결할 수 있을까?</h2>
+  <div class="ask">“이 데이터가 있다면<br>우리가 어떤 문제를 해결할 수 있을까?”</div>
+  <ol class="steps">
+    <li><span class="st">혼자 생각하기</span>
+      <p>날짜별·메뉴별 하트 수가 쌓인다고 생각하고, 해결할 수 있는 문제를 두 가지 적으세요.</p></li>
+    <li><span class="st">모둠에서 모으기</span>
+      <p>모둠원의 답을 모두 모아 발표합니다. 비슷한 답도 지우지 않습니다.</p></li>
+  </ol>
+
+  <!-- 3 -->
+  <h2 id="define">3. 문제 정의하기</h2>
+  <p>모은 답 가운데 하나를 골라 아래 두 줄을 구글 클래스룸 댓글로 다세요.</p>
+  <div class="codewrap prompt"><span class="label">클래스룸 댓글</span><button type="button" class="copy-btn">복사</button><pre>문제 정의: (누가) (어떤 상황에서) (무엇이) 어렵다. 하트 데이터로 (무엇을) 알 수 있다.
+이 데이터만으로 알 수 없는 것: </pre></div>
+  <p class="ok">✓ 괄호 네 곳이 모두 채워져 있고, 알 수 없는 것이 한 줄 있습니다.</p>
+
+  <!-- 4 -->
+  <h2 id="account">4. 계정 만들기</h2>
+  <p><b>GitHub</b>는 내 코드를 보관하는 곳이고, <b>Streamlit Community Cloud</b>는 그 코드를 실행해 앱 주소를 만들어 주는 곳입니다.</p>
+  <div class="setup">
+  <details open>
+    <summary><span class="n">1</span>GitHub 가입</summary>
+    <div class="body">
+      <ol>
+        <li><a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup ↗</a>에서 <b>Email</b>, <b>Password</b>, <b>Username</b>을 차례로 입력합니다.</li>
+        <li>Username에는 학번과 실명을 넣지 않습니다. 이미 있는 이름이면 뒤에 숫자를 붙입니다.</li>
+        <li>본인 확인 문제를 풀고, 메일로 온 인증 코드를 입력합니다.</li>
+      </ol>
+      <p class="ok">✓ github.com 오른쪽 위 프로필에서 내 Username이 보입니다.</p>
+      <p class="mini-note">이미 계정이 있으면 로그인만 합니다. 메일이 오지 않으면 스팸함을 확인합니다.</p>
+    </div>
+  </details>
+  <details>
+    <summary><span class="n">2</span>Streamlit 가입</summary>
+    <div class="body">
+      <ol>
+        <li><a href="https://share.streamlit.io/" target="_blank" rel="noopener">share.streamlit.io ↗</a>에서 <b>Continue to sign-in</b>을 누릅니다.</li>
+        <li>처음이면 아래쪽 <b>Sign up</b> → <b>Continue with GitHub</b>를 누르고, 1단계 계정으로 로그인해 승인합니다.</li>
+        <li>가입 양식의 필수 항목을 채우고 <b>Continue</b>를 누릅니다.</li>
+      </ol>
+      <div class="shots">
+        <figure><img src="assets/img/streamlit-sign-in.png" alt="Streamlit 로그인 창. 맨 아래에 Sign up 링크가 있다." width="785" height="832" loading="lazy"><figcaption>처음이면 맨 아래 <b>Sign up</b></figcaption></figure>
+        <figure><img src="assets/img/streamlit-sign-up.png" alt="Streamlit 가입 창의 Continue with GitHub 버튼" width="745" height="404" loading="lazy"><figcaption>가입 창에서 <b>Continue with GitHub</b></figcaption></figure>
+      </div>
+      <p class="ok">✓ 왼쪽 위에 <b>Workspaces</b>가 보입니다.</p>
+    </div>
+  </details>
+  <details>
+    <summary><span class="n">3</span>Streamlit과 GitHub 연결</summary>
+    <div class="body">
+      <ol>
+        <li>왼쪽 위 <b>Workspaces</b>를 열고 <b>Connect GitHub account</b>를 누릅니다.</li>
+        <li>GitHub 화면에서 <b>Authorize streamlit</b>을 누릅니다.</li>
+      </ol>
+      <p class="ok">✓ Streamlit 왼쪽 위에 내 GitHub Username이 보입니다.</p>
+      <p class="mini-note">처음부터 내 Username이 보이면 이 단계는 건너뜁니다.</p>
+    </div>
+  </details>
+  </div>
+
+  <!-- 5 -->
+  <h2 id="first-app">5. 첫 앱: 하트 버튼 투표</h2>
+  <div class="menu-today" id="menuToday">
+    <div class="when" id="menuWhen">오늘 메뉴를 불러오는 중입니다.</div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+
+  <ol class="steps">
+    <li><span class="st">① AI에게 요청하기</span>
+      <p>수업에서 사용하는 AI에 아래 요청을 붙여 넣으세요. 메뉴 목록은 오늘 메뉴로 자동으로 채워져 있습니다.</p>
+      <div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt1"></pre></div>
+      <details class="sample"><summary>② 기준 코드 (AI 답과 비교하기)</summary>
+        <div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre id="code1"></pre></div>
+        <div class="codewrap code"><span class="label">requirements.txt</span><button type="button" class="copy-btn">복사</button><pre>streamlit</pre></div>
+      </details>
+    </li>
+
+    <li><span class="st">② GitHub에 두 파일 만들기</span>
+      <ol>
+        <li><a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 만들기 ↗</a>에서 Repository name에 <code>lunch-app</code>을 적고 <b>Public</b>을 고른 뒤 <b>Create repository</b>를 누릅니다.</li>
+        <li>빈 저장소 화면의 <b>creating a new file</b>을 누릅니다. 파일 이름에 <code>app.py</code>를 적고 AI가 준 코드만 붙여 넣은 뒤 <b>Commit changes</b>를 두 번 누릅니다.</li>
+        <li><b>Add file → Create new file</b>을 누릅니다. 파일 이름 <code>requirements.txt</code>, 내용 <code>streamlit</code> 한 줄을 적고 <b>Commit changes</b>를 누릅니다.</li>
+      </ol>
+      <p class="ok">✓ 저장소 첫 화면에 <code>app.py</code>와 <code>requirements.txt</code>가 나란히 보입니다.</p>
+      <p class="mini-note">AI 답에서 <code>```python</code>과 <code>```</code> 줄, 설명 글은 붙여 넣지 않습니다.</p>
+    </li>
+
+    <li><span class="st">③ Streamlit에 배포하기</span>
+      <ol>
+        <li><a href="https://share.streamlit.io/" target="_blank" rel="noopener">Streamlit 작업 공간 ↗</a> 오른쪽 위 <b>Create app</b>을 누르고, 이미 만든 앱이 있는지 물으면 <b>Yup, I have an app</b>을 고릅니다.</li>
+        <li>세 칸을 채우고 <b>Deploy</b>를 누릅니다.</li>
+      </ol>
+      <dl class="fields">
+        <div><dt>Repository</dt><dd><code>내 Username/lunch-app</code></dd></div>
+        <div><dt>Branch</dt><dd><code>main</code></dd></div>
+        <div><dt>Main file path</dt><dd><code>app.py</code></dd></div>
+      </dl>
+      <p class="ok">✓ <code>.streamlit.app</code>으로 끝나는 내 앱 주소가 생기고, 메뉴와 하트 버튼이 보입니다. 짝에게 주소를 보내 하트를 눌러 보게 합니다.</p>
+      <p class="mini-note">저장소가 목록에 없으면 4절 3단계 연결과 Public 설정을 확인합니다.</p>
+    </li>
+  </ol>
+
+  <!-- 6 -->
+  <h2 id="image">6. 메뉴 그림 더하기</h2>
+  <ol class="steps">
+    <li><span class="st">① 같은 AI 대화에 이어서 요청하기</span>
+      <p>메뉴별 그림 주소가 들어 있습니다.</p>
+      <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt2"></pre></div>
+      <details class="sample"><summary>② 기준 코드 (AI 답과 비교하기)</summary>
+        <div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div>
+      </details>
+    </li>
+    <li><span class="st">② app.py만 고쳐서 다시 배포하기</span>
+      <ol>
+        <li>GitHub 저장소에서 <code>app.py</code>를 열고 연필 모양 <b>Edit</b>를 누릅니다.</li>
+        <li>내용을 모두 지우고 새 코드를 붙여 넣은 뒤 <b>Commit changes</b>를 누릅니다.</li>
+        <li>1분쯤 뒤 내 앱 주소를 새로고침합니다.</li>
+      </ol>
+      <p class="ok">✓ 같은 주소에서 메뉴 이름 옆에 그림이 보입니다.</p>
+    </li>
+  </ol>
+
+  <div class="callout warn">
+    <div class="h">🔎 해 보기</div>
+    <p>내 앱에서 하트를 몇 번 누른 뒤 새로고침하세요. 하트 수는 어떻게 될까요? 다음 시간에는 나이스에서 진짜 급식표를, 투표 서버에서 진짜 하트 수를 불러옵니다.</p>
+  </div>
+
+  <h2>🎒 오늘의 체크</h2>
+  <ul class="checklist">
+    <li>좋아하는 메뉴에 하트를 보냈다.</li>
+    <li>문제 정의와 알 수 없는 것을 클래스룸 댓글로 달았다.</li>
+    <li>짝이 내 앱 주소에서 하트 버튼을 눌렀다.</li>
+    <li>메뉴 그림을 더해 다시 배포했다.</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="index.html"><div class="dir">← 이전</div><div class="tt">목차</div></a>
+    <a class="next disabled" aria-disabled="true"><div class="dir">다음 →</div><div class="tt">2차시 · 준비 중</div></a>
+  </div>
+</main>
+</div>
+<footer class="foot">두근두근 급식실 · 학생용 웹 교재</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://greatsong.github.io/screens/meal-dishes.js?v=20261201d"></script>
+<script src="https://greatsong.github.io/screens/meal-icons.js?v=20261201d"></script>
+<script src="assets/lesson01.js"></script>
+<script src="assets/copy.js"></script>
+<script src="assets/check.js"></script>
+</body>
+</html>
