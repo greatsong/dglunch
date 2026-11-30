@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6차시 · 누가 골랐는지 몰라도 한 사람당 한 표씩 셀 수 있을까? · 두근두근 급식실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">🍱</span> 두근두근 <span class="a">급식실</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">학생용</span>
+</div></div>
+<div class="wrap">
+<main>
+  <span class="eyebrow">팀 프로젝트 · 6차시 · 한 사람 한 표</span>
+  <h1>누가 골랐는지 몰라도 <span class="a">한 사람당 한 표씩 셀 수 있을까?</span></h1>
+  <div class="under"></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>우리 앱에서 무엇을 한 건으로 셀지 정합니다.</li><li>이름은 접수대에, 선택은 투표함에 따로 둡니다.</li><li>같은 참가 코드로 두 번 제출해 합계가 한 번만 느는지 확인합니다.</li></ul></div>
+  <nav class="jump" aria-label="6차시 순서"><a href="#s1">1. 무엇을 한 건으로 셀까?</a><a href="#s2">2. 이름은 접수대에, 선택은 투표함에</a><a href="#s3">3. 확정한 값만 저장하기</a><a href="#s4">4. 같은 참가 코드로 두 번 내기</a><a href="#s5">5. 갈래별 점검</a><a href="#s6">6. 시연용 응답 구분하기</a></nav>
+  <h2 id="s1">1. 무엇을 한 건으로 셀까?</h2>
+<p>“버튼을 눌렀지만 제출은 안 했어. 이건 몇 건이야?” 우리 앱이 한 건을 저장하는 순간을 정합니다.</p>
+<table class="daymap"><thead><tr><th>화면</th><th>한 건의 뜻</th><th>알 수 있는 것</th></tr></thead><tbody><tr><td>하트</td><td>버튼 한 번</td><td>누른 횟수</td></tr><tr><td>반찬 월드컵</td><td>끝까지 고른 뒤 우승표 확정</td><td>확정한 참가 코드 수</td></tr><tr><td>배식 안내</td><td>제출을 마친 응답 한 건</td><td>받은 응답 수</td></tr></tbody></table>
+<p class="ok">✓ 우리 앱 집계의 합계 옆에 단위(번, 장, 건)를 적었습니다.</p><h2 id="s2">2. 이름은 접수대에, 선택은 투표함에</h2>
+<p>참가 코드는 일회용 표입니다. 누가 어떤 코드를 받았는지 적지 않으면, 시트에는 누가 무엇을 골랐는지 남지 않습니다.</p>
+<ol><li>팀 시트의 참가코드 탭을 인쇄해 한 장씩 잘라 섞습니다.</li><li>참가자는 접수대에서 참가 여부만 확인받고 섞인 코드를 직접 한 장 뽑습니다. 연습에서는 가상 학번만 사용합니다.</li><li>이름과 참가 코드를 연결한 명단은 만들지 않습니다.</li></ol>
+<p class="ok">✓ 접수대에 남는 것(참가 여부)과 투표함에 남는 것(코드와 선택)을 하나씩 말할 수 있습니다.</p><h2 id="s3">3. 확정한 값만 저장하기</h2>
+<p>진행 중인 선택은 화면에만 두고, 확정 버튼을 누른 결과만 시트에 저장합니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>지금 진행 중인 선택은 st.session_state에만 두고, 확정 버튼을 누른 결과만 참가 코드와 함께 시트에 저장해 줘. 저장소 주소는 st.secrets["SHEET_URL"]이고, 같은 참가 코드로 다시 내면 시트가 거부해. 거부 이유를 화면에 보여 줘.</pre></div>
+<p class="ok">✓ 창을 닫았다 열어도 방금 확정한 표가 시트에 한 줄로 남아 있습니다.</p><h2 id="s4">4. 같은 참가 코드로 두 번 내기</h2>
+<table class="daymap"><thead><tr><th>시점</th><th>합계</th></tr></thead><tbody><tr><td>처음</td><td></td></tr><tr><td>첫 확정 뒤</td><td></td></tr><tr><td>같은 코드로 두 번째 시도 뒤</td><td></td></tr></tbody></table>
+<p class="ok">✓ 두 번째 시도 뒤에도 합계가 한 번만 늘었습니다.</p>
+<p class="mini-note">이것으로 확인한 것은 ‘코드마다 한 번’입니다. 한 사람이 코드를 두 장 받으면 두 번 낼 수 있습니다.</p><h2 id="s5">5. 갈래별 점검</h2>
+<h3>배식 팀 · ‘기억 안 남’도 고를 수 있게</h3>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>[우리 질문]에 답하는 칸을 붙여 줘. “기억 안 남”, “먹지 않음”, “건너뛰기”를 따로 두고, 선택한 답만 기록해. 이름은 묻지 말고 빈칸을 숫자 0으로 바꾸지 마.</pre></div>
+<table class="daymap"><thead><tr><th>기록</th><th>뜻</th><th>처리</th></tr></thead><tbody><tr><td>건너뛰기</td><td>학생이 그 항목을 선택</td><td>응답으로 보관</td></tr><tr><td>빈칸</td><td>선택이 들어오지 않음</td><td>미응답으로 구분</td></tr><tr><td>0표</td><td>유효 집계에서 선택 0건</td><td>숫자 0 표시</td></tr></tbody></table>
+<p class="ok">✓ ‘기억 안 남’을 고른 응답이 0으로 바뀌지 않고 그대로 저장됩니다.</p>
+<h3>자유 팀 · 저장하지 않는 앱의 한 건</h3>
+<p>입력칸마다 “이 값이 없으면 화면이 안 나오나?”를 묻습니다.</p>
+<p class="ok">✓ 우리 앱이 받는 값을 적고, 쓰지 않는 입력칸 하나를 지웠습니다.</p><h2 id="s6">6. 시연용 응답 구분하기</h2>
+<ol><li>오늘 시험하며 넣은 응답이 있는 시트 이름 끝에 <b>(시연용)</b>을 붙입니다.</li><li>앱 화면에도 ‘시연용 예시’라고 한 줄 표시합니다.</li><li>수업 뒤 실제 응답을 모으는 팀은 새 시트에서 시작합니다.</li></ol>
+<div class="codewrap prompt"><span class="label">클래스룸 댓글</span><button type="button" class="copy-btn">복사</button><pre>같은 참가 코드로 두 번 냈을 때 몇 건이 남았는가: 
+그 기록으로 누가 골랐는지 알 수 있는가, 그 까닭: </pre></div>
+  <div class="callout warn"><div class="h">🔎 다음 시간</div><p>다른 모둠이 설명 없이 우리 앱으로 과제 하나를 해 봅니다.</p></div>
+  <h2>🎒 오늘의 체크</h2>
+  <ul class="checklist"><li>합계 옆에 한 건의 단위를 적었다.</li><li>이름과 참가 코드를 연결해 저장하지 않았다.</li><li>같은 참가 코드의 두 번째 제출이 합계를 늘리지 않았다.</li><li>시연용 응답에 표시를 했다.</li></ul>
+  <div class="pager">
+    <a class="prev" href="lesson05.html"><div class="dir">← 이전</div><div class="tt">5차시 · 고르면 다음 화면에는 무엇이 나와야 할까?</div></a>
+    <a class="next" href="lesson07.html"><div class="dir">다음 →</div><div class="tt">7차시 · 다른 모둠이 써 보면 예상대로 될까?</div></a>
+  </div>
+</main>
+</div>
+<footer class="foot">두근두근 급식실 · 학생용 웹 교재</footer>
+<script src="assets/copy.js"></script>
+<script src="assets/check.js"></script>
+</body>
+</html>
