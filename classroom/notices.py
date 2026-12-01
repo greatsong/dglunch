@@ -17,9 +17,9 @@ TOOLS = """[웹앱 개발용 도구]
 - https://danggok-ai.vercel.app/"""
 
 PREVIEW = """[프로젝트 결과물 미리보기]
-오늘 메뉴: https://greatsong.github.io/screens/vote.html?view=today
-이번 주 메뉴(월~금): https://greatsong.github.io/screens/vote.html?view=week
-차시별 샘플 앱: https://greatsong.github.io/dglunch/samples/"""
+- 오늘 메뉴: https://greatsong.github.io/screens/vote.html?view=today
+- 이번 주 메뉴(월~금): https://greatsong.github.io/screens/vote.html?view=week
+- 차시별 샘플 앱: https://greatsong.github.io/dglunch/samples/"""
 
 LESSONS = [
     (1, "이 데이터가 있다면 우리가 어떤 문제를 해결할 수 있을까?",

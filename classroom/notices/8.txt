@@ -14,9 +14,9 @@
 - https://danggok-ai.vercel.app/
 
 [프로젝트 결과물 미리보기]
-오늘 메뉴: https://greatsong.github.io/screens/vote.html?view=today
-이번 주 메뉴(월~금): https://greatsong.github.io/screens/vote.html?view=week
-차시별 샘플 앱: https://greatsong.github.io/dglunch/samples/
+- 오늘 메뉴: https://greatsong.github.io/screens/vote.html?view=today
+- 이번 주 메뉴(월~금): https://greatsong.github.io/screens/vote.html?view=week
+- 차시별 샘플 앱: https://greatsong.github.io/dglunch/samples/
 
 [수업 안내]
 0. 학습목표
