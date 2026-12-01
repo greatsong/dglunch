@@ -1,0 +1,38 @@
+[두근두근 급식실] 5차시 · 여러 페이지 앱과 프로젝트 시작
+[수업 준비 안내]
+0. 번호대로 앉아 주세요! PC가 잘 안되면 디벗을 지금 바로 가지러 다녀오세요!(3분 컷)
+
+[웹앱 개발용 도구]
+- https://github.com/
+- https://share.streamlit.io/ * 깃허브 아이디로 바로 가입할 수 있음
+
+[생성형 AI 도구]
+- https://chatgpt.com/
+- https://claude.com/
+- https://gemini.google.com/
+- https://danggok-ai.vercel.app/
+
+[프로젝트 결과물 미리보기]
+오늘 메뉴: https://greatsong.github.io/screens/vote.html?view=today
+이번 주 메뉴(월~금): https://greatsong.github.io/screens/vote.html?view=week
+차시별 샘플 앱: https://greatsong.github.io/dglunch/samples/
+
+[수업 안내]
+0. 학습목표
+- pages 폴더로 여러 페이지 웹앱을 만들 수 있다.
+- GitHub Pages로 웹페이지를 공개할 수 있다.
+- 팀의 문제를 정의하고 MVP를 정할 수 있다.
+
+1. 수업내용 (교재: https://greatsong.github.io/dglunch/lesson05.html)
+1) lunch-app에 pages/1_날짜별_급식.py, pages/2_자주_나온_메뉴.py 만들기
+2) index.html 만들고 Settings → Pages 켜기
+3) 린 스타트업: 문제 정의 → 만들기 → 사용해 보기 → 고치기 → 발표
+4) 모둠·갈래·맡은 일 정하기
+5) 팀 주제 정하기, MVP와 종이 시안 두 장
+
+2. 댓글로 제출하기
+- 팀 주제 한 줄: 우리 팀은 (누가) (언제) (무엇을) 하도록 돕는다.
+- GitHub Pages 안내 페이지 URL
+
+[수업 소감 설문] 수업 끝 3분
+https://forms.gle/qPmPWewBG1pT2uPQA

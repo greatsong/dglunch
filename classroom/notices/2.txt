@@ -1,0 +1,35 @@
+[두근두근 급식실] 2차시 · 바이브 코딩으로 하트 투표 앱 만들기
+[수업 준비 안내]
+0. 번호대로 앉아 주세요! PC가 잘 안되면 디벗을 지금 바로 가지러 다녀오세요!(3분 컷)
+
+[웹앱 개발용 도구]
+- https://github.com/
+- https://share.streamlit.io/ * 깃허브 아이디로 바로 가입할 수 있음
+
+[생성형 AI 도구]
+- https://chatgpt.com/
+- https://claude.com/
+- https://gemini.google.com/
+- https://danggok-ai.vercel.app/
+
+[프로젝트 결과물 미리보기]
+오늘 메뉴: https://greatsong.github.io/screens/vote.html?view=today
+이번 주 메뉴(월~금): https://greatsong.github.io/screens/vote.html?view=week
+차시별 샘플 앱: https://greatsong.github.io/dglunch/samples/
+
+[수업 안내]
+0. 학습목표
+- 프롬프트 기본 포맷으로 AI에게 원하는 앱을 주문할 수 있다.
+- AI가 만든 코드로 내 웹앱을 고쳐 다시 배포할 수 있다.
+
+1. 수업내용 (교재: https://greatsong.github.io/dglunch/lesson02.html)
+1) 프롬프트 기본 포맷 알아보기([역할] [맥락] [작업] [제약] [출력])
+2) 교재의 ① 프롬프트로 오늘 메뉴 하트 투표 앱 주문하기
+3) 깃헙 app.py를 AI가 준 코드로 바꾸고 커밋하기
+4) ③ 개선 프롬프트로 메뉴 그림 더하기, 다시 배포하기
+
+2. 댓글로 제출하기
+- 메뉴 그림이 들어간 하트 투표 웹앱 URL
+
+[수업 소감 설문] 수업 끝 3분
+https://forms.gle/u3Ub2RvEdQFxGb3Y8

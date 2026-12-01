@@ -1,0 +1,33 @@
+[두근두근 급식실] 8차시 · 팀 앱 시연과 제출
+[수업 준비 안내]
+0. 번호대로 앉아 주세요! PC가 잘 안되면 디벗을 지금 바로 가지러 다녀오세요!(3분 컷)
+
+[웹앱 개발용 도구]
+- https://github.com/
+- https://share.streamlit.io/ * 깃허브 아이디로 바로 가입할 수 있음
+
+[생성형 AI 도구]
+- https://chatgpt.com/
+- https://claude.com/
+- https://gemini.google.com/
+- https://danggok-ai.vercel.app/
+
+[프로젝트 결과물 미리보기]
+오늘 메뉴: https://greatsong.github.io/screens/vote.html?view=today
+이번 주 메뉴(월~금): https://greatsong.github.io/screens/vote.html?view=week
+차시별 샘플 앱: https://greatsong.github.io/dglunch/samples/
+
+[수업 안내]
+0. 학습목표
+- 우리 팀 웹앱을 시연하고 제출할 수 있다.
+
+1. 수업내용 (교재: https://greatsong.github.io/dglunch/lesson08.html)
+1) 발표 첫 문장 다듬기
+2) 짝 모둠과 시연하기(사람과 상황 → 예시 입력 → 앱이 한 일)
+3) 제출하기
+
+2. 댓글로 제출하기
+- 팀 이름 / 웹앱 URL / 저장소 URL / 시연 입력 / 맡은 일(누가 무엇을)
+
+[수업 소감 설문] 수업 끝 3분
+https://forms.gle/mMUD72wmrLfyLrVD8
