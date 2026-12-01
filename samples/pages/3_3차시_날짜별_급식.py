@@ -23,11 +23,15 @@ params = {
 data = requests.get(url, params=params, timeout=10).json()
 
 if "mealServiceDietInfo" not in data:
-    # 주말·방학처럼 급식이 없으면 RESULT의 CODE가 INFO-200
-    st.info("이날은 급식 정보가 없습니다.")
+    result = data.get("RESULT", {})
+    if result.get("CODE") == "INFO-200":
+        # 주말·방학처럼 급식이 없는 날
+        st.info("이날은 급식 정보가 없습니다.")
+    else:
+        st.error("급식 조회에 실패했습니다. " + result.get("MESSAGE", ""))
 else:
     row = data["mealServiceDietInfo"][1]["row"][0]
-    # 메뉴 전체가 <br/>로 이어진 한 덩어리 → 낱개로 나누고 알레르기 번호 떼기
+    # 메뉴 전체가 <br/>로 이어져 온다. 메뉴별로 나누고 알레르기 번호를 지운다
     dishes = [re.sub(r"\s*\([0-9.\s]+\)", "", d).strip() for d in row["DDISH_NM"].split("<br/>") if d.strip()]
     st.metric("칼로리", row["CAL_INFO"])
     cols = st.columns(3)

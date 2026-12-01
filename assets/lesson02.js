@@ -26,7 +26,7 @@
     document.getElementById('prompt1').textContent =
       '스트림릿 앱 하나(app.py)를 만들어 줘. 스트림릿 클라우드에 올릴 거야. 조건:\n' +
       '- 제목은 ‘두근두근 급식실’이야.\n' +
-      '- 오늘 점심 메뉴는 다음과 같아.\n' + menus.map(function (m) { return '  - ' + m; }).join('\n') + '\n' +
+      '- ' + label(k) + ' 점심 메뉴는 다음과 같아.\n' + menus.map(function (m) { return '  - ' + m; }).join('\n') + '\n' +
       '- 메뉴 이름을 글자로 한 줄씩 보여 주고, 메뉴마다 하트 버튼을 달아 줘.\n' +
       '- 버튼을 누르면 그 메뉴의 하트 수가 1씩 올라가고, 버튼에 하트 수가 보이게 해 줘.\n' +
       '- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘.';
@@ -35,7 +35,7 @@
     document.getElementById('code1').textContent =
       'import streamlit as st\n\n' +
       'st.title("두근두근 급식실")\n' +
-      'st.write("오늘 점심에서 좋아하는 메뉴에 하트를 눌러 주세요.")\n\n' +
+      'st.write("좋아하는 메뉴에 하트를 눌러 주세요.")\n\n' +
       'menus = [' + py.join(', ') + ']\n\n' +
       'if "hearts" not in st.session_state:\n' +
       '    st.session_state.hearts = {menu: 0 for menu in menus}\n\n' +
@@ -55,7 +55,7 @@
     document.getElementById('code2').textContent =
       'import streamlit as st\n\n' +
       'st.title("두근두근 급식실")\n' +
-      'st.write("오늘 점심에서 좋아하는 메뉴에 하트를 눌러 주세요.")\n\n' +
+      'st.write("좋아하는 메뉴에 하트를 눌러 주세요.")\n\n' +
       'menus = {\n' + menus.map(function (m) { return '    ' + JSON.stringify(m) + ': ' + JSON.stringify(imgUrl(m)) + ','; }).join('\n') + '\n}\n\n' +
       'if "hearts" not in st.session_state:\n' +
       '    st.session_state.hearts = {menu: 0 for menu in menus}\n\n' +

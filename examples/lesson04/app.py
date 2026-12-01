@@ -40,8 +40,11 @@ else:
         left.write(menu)
         if right.button(f"❤️ {hearts.get(menu, 0)}", key=menu):
             # 날짜와 메뉴를 붙여 보내면 시트에 한 줄 저장된다
-            requests.get(SHEET_URL, params={"date": today, "menu": menu}, timeout=10)
-            st.rerun()
+            result = requests.get(SHEET_URL, params={"date": today, "menu": menu}, timeout=10).json()
+            if result.get("ok"):
+                st.rerun()
+            else:
+                st.error("저장하지 못했습니다.")
 
     st.subheader("오늘의 하트 순위")
     if hearts:

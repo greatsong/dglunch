@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 st.title("🍱 나이스 급식 원본 JSON 보기")
 
 # 한국 시간 기준 오늘 날짜를 여덟 자리(예: 20261201)로 만들기
-# (배포 서버의 시계는 외국 기준이라 한국 시간을 콕 집어 줘야 함)
+# (배포 서버의 시계는 한국 시간이 아니므로 Asia/Seoul을 지정한다)
 today = datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y%m%d")
 
 url = "https://open.neis.go.kr/hub/mealServiceDietInfo"

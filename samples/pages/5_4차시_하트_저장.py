@@ -10,7 +10,7 @@ import streamlit as st
 SHEET_URL = ""  # 샘플: 실제 앱에서는 st.secrets["SHEET_URL"]
 if not SHEET_URL:
     # 샘플 전용: 시트 대신 이 브라우저 안에 저장한다(새로고침하면 사라짐). 실제 앱에는 이 부분이 없다
-    st.caption("샘플 화면입니다. 시트 대신 이 브라우저 안에만 저장합니다.")
+    st.caption("샘플 화면입니다. 실제 앱은 구글 시트에 저장하지만, 이 샘플은 브라우저 안에만 저장합니다.")
     SHEET_URL = "demo://sheet"
     _real_get = requests.get
     class _Res:
@@ -65,8 +65,11 @@ else:
         left.write(menu)
         if right.button(f"❤️ {hearts.get(menu, 0)}", key=menu):
             # 날짜와 메뉴를 붙여 보내면 시트에 한 줄 저장된다
-            requests.get(SHEET_URL, params={"date": today, "menu": menu}, timeout=10)
-            st.rerun()
+            result = requests.get(SHEET_URL, params={"date": today, "menu": menu}, timeout=10).json()
+            if result.get("ok"):
+                st.rerun()
+            else:
+                st.error("저장하지 못했습니다.")
 
     st.subheader("오늘의 하트 순위")
     if hearts:

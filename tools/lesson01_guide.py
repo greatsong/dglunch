@@ -45,7 +45,7 @@ gh_signup = stage("A", "GitHub 가입하기",
     step(f'<p>{num(1)}새 탭에서 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>을 엽니다.</p>'
          f'<p>{num(2)}<b class="k">Email</b>에 지금 열어 볼 수 있는 메일 주소를 적습니다.</p>'
          f'<p>{num(3)}<b class="k">Password</b>에 비밀번호를 적습니다.</p>'
-         f'<p>{num(4)}<b class="k">Username</b>에 영어로 된 내 이름표를 적습니다. 학번과 실명은 넣지 않습니다.</p>'
+         f'<p>{num(4)}<b class="k">Username</b>에 영어로 된 내 사용자 이름을 적습니다. 학번과 실명은 넣지 않습니다.</p>'
          f'<p>{num(5)}<b class="k">Continue</b>(또는 <b class="k">Create account</b>)를 누릅니다.</p>',
          mock("github.com/signup", '<div class="h">Sign up to GitHub</div>'
               + field("Email", "내메일@gmail.com", 2) + field("Password", "••••••••", 3)
@@ -112,7 +112,7 @@ repo = stage("D", "GitHub에 저장소 만들기",
     step(f'<p>{num(1)}새 탭에서 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>를 엽니다.</p>'
          f'<p>{num(2)}<b class="k">Owner</b>가 내 Username인지 봅니다.</p>'
          f'<p>{num(3)}<b class="k">Repository name</b>에 <code>lunch-app</code>을 적습니다.</p>'
-         f'<p>{num(4)}공개 범위는 <b class="k">Public</b>을 고릅니다.</p>'
+         f'<p>{num(4)}공개 범위는 <b class="k">Public</b>을 고릅니다. 나머지 항목은 그대로 둡니다.</p>'
          f'<p>{num(5)}아래 <b class="k">Create repository</b>를 누릅니다.</p>',
          mock("github.com/new", '<div class="h">Create a new repository</div>'
               '<div class="row">' + hl(2, '<div class="f" style="margin:0"><label>Owner</label><div class="box">dg-lunch-0123 ▾</div></div>')
@@ -130,7 +130,7 @@ newfile = stage("E", "app.py 파일 만들기",
          mock("github.com/dg-lunch-0123/lunch-app/new/main", '<div class="row">lunch-app / ' + hl(2, '<span class="box" style="border:1px solid #c9ccd6;border-radius:6px;padding:4px 10px;background:#fff">app.py</span>')
               + '<span style="margin-left:auto">' + btn("Commit changes...", "green", 4) + '</span></div>'
               '<div style="margin-top:12px">' + hl(3, '<div class="editor">import streamlit as st\nst.title("두근두근 급식실")\nst.write("오늘 우리 학교 점심")</div>') + '</div>')),
-    step(f'<p>{num(5)}작은 창이 뜨면 그대로 아래 <b class="k">Commit changes</b>를 한 번 더 누릅니다.</p>'
+    step(f'<p>{num(5)}작은 창이 표시되면 그대로 아래 <b class="k">Commit changes</b>를 한 번 더 누릅니다.</p>'
          f'<p>{num(6)}저장소 첫 화면에 <code>app.py</code>가 보이면 됩니다.</p>',
          mock("github.com/dg-lunch-0123/lunch-app", '<div class="h">Commit changes</div>' + field("Commit message", "Create app.py")
               + btn("Commit changes", "green", 5) + '<div style="margin-top:14px">' + hl(6, '<div class="file">📄 app.py</div>') + '</div>')))
@@ -146,8 +146,8 @@ deploy = stage("F", "Streamlit에 배포하기",
          f'<p>{num(6)}<b class="k">Deploy</b>를 누르고 1~2분 기다립니다.</p>',
          mock("share.streamlit.io/deploy", '<div class="h">Deploy an app</div>' + field("Repository", "dg-lunch-0123/lunch-app", 3)
               + field("Branch", "main", 4) + field("Main file path", "app.py", 5) + btn("Deploy", "red", 6), "")),
-    step(f'<p>{num(7)}주소가 <code>.streamlit.app</code>으로 끝나는 화면에 두 문장이 보이면 배포가 끝난 것입니다.</p>',
-         mock("dg-lunch-0123-lunch-app.streamlit.app", '<div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div>', "")))
+    step(f'<p>{num(7)}주소가 <code>.streamlit.app</code>으로 끝나는 화면에 두 문장이 보이면 배포가 끝난 것입니다. 주소 앞부분은 사람마다 다릅니다.</p>',
+         mock("lunch-app-a1b2c3.streamlit.app", '<div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div>', "")))
 
 first_app = f'''  <!-- 5 -->
   <h2 id="first-app">5. 세 줄짜리 첫 앱 배포하기</h2>
@@ -166,9 +166,9 @@ st.write("오늘 우리 학교 점심")</pre></div>
 submit_guide = stage("G", "앱 주소 제출하기",
     step(f'<p>{num(1)}내 앱 화면에서 브라우저 주소창을 누르고 주소 전체를 복사합니다.</p>'
          f'<p>{num(2)}구글 클래스룸 과제를 열고 댓글 칸에 붙여 넣어 게시합니다.</p>',
-         mock(hl(1, '<span>https://dg-lunch-0123-lunch-app.streamlit.app</span>'), '<div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div>', "")),
+         mock(hl(1, '<span>https://lunch-app-a1b2c3.streamlit.app</span>'), '<div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div>', "")),
     step('<p class="mini-note">짝의 화면에 파일 목록이 보이면 GitHub 주소를 복사한 것입니다. 앱 제목이 보이는 탭의 주소를 다시 복사합니다.</p>',
-         mock("classroom.google.com", '<div class="h">1차시 과제</div>' + field("수업 댓글 추가", "https://dg-lunch-0123-lunch-app.streamlit.app", 2) + btn("게시"), "")))
+         mock("classroom.google.com", '<div class="h">1차시 과제</div>' + field("수업 댓글 추가", "https://lunch-app-a1b2c3.streamlit.app", 2) + btn("게시"), "")))
 
 submit = f'''  <!-- 6 -->
   <h2 id="submit">6. 과제 제출</h2>
