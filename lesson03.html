@@ -24,8 +24,8 @@
   <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 3차시)</p>
   <nav class="jump" aria-label="3차시 순서"><a href="#s1">1. API란 무엇일까</a><a href="#s2">2. 요청 주소 읽기</a><a href="#s3">3. 브라우저로 응답 열기</a><a href="#s4">4. 앱에서 원본 보기</a><a href="#s5">5. 오늘 메뉴 꺼내기</a><a href="#s6">6. 날짜를 골라 보기</a><a href="#s7">7. 자주 나온 메뉴</a></nav>
   <h2 id="s1">1. API란 무엇일까</h2>
-<p><b>API</b>는 관공서 민원창구와 같습니다. 정해진 주소로 요청하면 정해진 양식(JSON)으로 답이 옵니다.</p>
-<table class="daymap"><thead><tr><th>민원창구</th><th>API</th></tr></thead><tbody><tr><td>창구 주소</td><td>요청 주소</td></tr><tr><td>신청서에 적는 조건</td><td>요청변수</td></tr><tr><td>돌려받는 서류</td><td>응답(JSON)</td></tr></tbody></table>
+<p><b>API</b>는 정해진 주소로 요청하면 정해진 형식(JSON)으로 데이터를 돌려주는 창구입니다.</p>
+<table class="daymap"><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>요청 주소</td><td>데이터를 요청할 인터넷 주소</td></tr><tr><td>요청변수</td><td>주소에 붙여 보내는 조건</td></tr><tr><td>응답(JSON)</td><td>돌려받는 데이터</td></tr></tbody></table>
 <p class="mini-note">나이스 급식 API는 인증키 없이도 한 번에 5건까지 답합니다. 오늘은 키 없이 진행합니다.</p><h2 id="s2">2. 요청 주소 읽기</h2>
 <div class="codewrap code"><span class="label">요청 주소의 구성</span><button type="button" class="copy-btn">복사</button><pre>https://open.neis.go.kr/hub/mealServiceDietInfo   ← 어디에: 요청 주소
 ?Type=json                                        ← 응답 형식 (빠지면 XML로 온다)

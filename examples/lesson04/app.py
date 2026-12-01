@@ -6,7 +6,7 @@ import pandas as pd
 import requests
 import streamlit as st
 
-# 구글 시트 접수창구 주소 (비밀 금고에서 불러오기)
+# 구글 시트 웹 앱 주소 (Streamlit Secrets에서 불러오기)
 SHEET_URL = st.secrets["SHEET_URL"]
 NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo"
 today = datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y%m%d")

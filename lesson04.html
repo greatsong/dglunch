@@ -20,12 +20,12 @@
   <span class="eyebrow">공통 · 4차시 · 구글 시트</span>
   <h1>구글 시트에 <span class="a">하트 저장하기</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>구글 시트와 Apps Script로 내 저장소(접수창구)를 만듭니다.</li><li>접수창구 주소를 비밀 금고(Secrets)에 넣습니다.</li><li>하트가 시트에 저장되는 앱으로 바꿔 배포합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.</li><li>웹 앱 주소를 Streamlit Secrets에 넣습니다.</li><li>하트가 시트에 저장되는 앱으로 바꿔 배포합니다.</li></ul></div>
   <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 4차시)</p>
-  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 접수창구 만들기</a><a href="#s3">3. 중간 점검</a><a href="#s4">4. 비밀 금고에 주소 넣기</a><a href="#s5">5. AI에게 저장하는 앱 주문하기</a></nav>
+  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 중간 점검</a><a href="#s4">4. Secrets에 주소 넣기</a><a href="#s5">5. AI에게 저장하는 앱 주문하기</a></nav>
   <h2 id="s1">1. 왜 저장이 필요할까</h2>
 <p>2·3차시에 만든 하트 버튼의 하트는 <code>st.session_state</code>에 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
-<div class="callout warn"><div class="h">⚠️ 개인 구글 계정을 사용합니다</div><p>학교 계정은 배포할 때 <b>모든 사용자</b>가 보이지 않을 수 있습니다. 그러면 앱이 시트에 접근하지 못합니다. 개인 @gmail.com 계정으로 진행합니다.</p></div><h2 id="s2">2. 시트와 접수창구 만들기</h2>
+<div class="callout warn"><div class="h">⚠️ 개인 구글 계정을 사용합니다</div><p>학교 계정은 배포할 때 <b>모든 사용자</b>가 보이지 않을 수 있습니다. 그러면 앱이 시트에 접근하지 못합니다. 개인 @gmail.com 계정으로 진행합니다.</p></div><h2 id="s2">2. 시트와 웹 앱 만들기</h2>
 <ol><li>주소창에 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>를 입력해 새 시트를 만들고, A1에 <b>시각</b>, B1에 <b>날짜</b>, C1에 <b>메뉴</b>를 적습니다.</li><li>메뉴 <b>확장 프로그램 → Apps Script</b>를 누릅니다.</li><li>이미 적힌 <code>function myFunction()</code>을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장(💾)합니다. 실행(▶)은 누르지 않습니다.</li></ol>
 <div class="codewrap code"><span class="label">Code.gs</span><button type="button" class="copy-btn">복사</button><pre>// 두근두근 급식실 · 투표 저장소 (시트 1행 머리글: 시각 | 날짜 | 메뉴)
 function doGet(e) {
@@ -47,18 +47,18 @@ function json_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }</pre></div>
 <ol><li>오른쪽 위 <b>배포 → 새 배포</b> → 유형 선택 옆 톱니바퀴(⚙) → <b>웹 앱</b>을 고릅니다.</li><li><b>실행</b>은 <b>나</b>, <b>액세스 권한</b>은 <b>모든 사용자</b>로 고르고 <b>배포</b>를 누릅니다.</li><li><b>액세스 승인</b> → 계정 선택 → <b>고급</b> → <b>(안전하지 않음)으로 이동</b> → <b>허용</b>을 누릅니다. 내가 만든 스크립트라서 나오는 경고입니다.</li><li>마지막에 나오는 <b>웹 앱 URL</b>(<code>/exec</code>로 끝나는 주소)을 복사합니다. 배포 ID가 아니라 URL입니다.</li></ol><h2 id="s3">3. 중간 점검</h2>
-<p>앱을 고치기 전에 접수창구부터 시험합니다.</p>
+<p>앱을 고치기 전에 웹 앱부터 시험합니다.</p>
 <table class="daymap"><thead><tr><th>새 탭에서 열 주소</th><th>결과</th></tr></thead><tbody><tr><td><code>웹앱URL?date=20261201&amp;menu=시험</code></td><td><code>{"ok":true}</code>가 보이고 시트에 한 줄이 생깁니다.</td></tr><tr><td><code>웹앱URL?date=20261201</code></td><td><code>{"ok":true,"counts":{"시험":1}}</code>가 보입니다.</td></tr></tbody></table>
 <p class="ok">✓ 두 주소가 모두 위처럼 나오면 구글 쪽은 완성입니다. 시험으로 넣은 2행은 행 번호를 오른쪽 클릭해 <b>행 삭제</b>로 지웁니다.</p>
-<div class="callout warn"><div class="h">🧯 로그인 화면이 나오거나 앱에서 JSONDecodeError가 나면</div><p>액세스 권한이 <b>모든 사용자</b>인지, 주소가 <code>/exec</code>까지 모두 복사되었는지 확인합니다. 권한은 <b>배포 → 배포 관리 → 편집(연필)</b>에서 바꾸고, 버전을 <b>새 버전</b>으로 골라 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div><h2 id="s4">4. 비밀 금고에 주소 넣기</h2>
+<div class="callout warn"><div class="h">🧯 로그인 화면이 나오거나 앱에서 JSONDecodeError가 나면</div><p>액세스 권한이 <b>모든 사용자</b>인지, 주소가 <code>/exec</code>까지 모두 복사되었는지 확인합니다. 권한은 <b>배포 → 배포 관리 → 편집(연필)</b>에서 바꾸고, 버전을 <b>새 버전</b>으로 골라 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div><h2 id="s4">4. Secrets에 주소 넣기</h2>
 <p><a href="https://share.streamlit.io/" target="_blank" rel="noopener">Streamlit 작업 공간 ↗</a>에서 내 앱 오른쪽 <b>⋮ → Settings → Secrets</b>에 아래 한 줄을 넣고 <b>Save changes</b>를 누릅니다.</p>
 <div class="codewrap code"><span class="label">Secrets</span><button type="button" class="copy-btn">복사</button><pre>SHEET_URL = "https://script.google.com/macros/s/…/exec"</pre></div>
 <p>이름은 세 곳에서 한 글자도 다르면 안 됩니다.</p>
-<table class="daymap"><thead><tr><th>어디에서</th><th>어떻게</th></tr></thead><tbody><tr><td>금고(Secrets)</td><td><code>SHEET_URL = "…"</code></td></tr><tr><td>코드</td><td><code>st.secrets["SHEET_URL"]</code></td></tr><tr><td>프롬프트</td><td>“비밀 금고의 SHEET_URL에서 불러와”</td></tr></tbody></table>
+<table class="daymap"><thead><tr><th>어디에서</th><th>어떻게</th></tr></thead><tbody><tr><td>Secrets</td><td><code>SHEET_URL = "…"</code></td></tr><tr><td>코드</td><td><code>st.secrets["SHEET_URL"]</code></td></tr><tr><td>프롬프트</td><td>“Streamlit Secrets의 SHEET_URL에서 불러와”</td></tr></tbody></table>
 <p class="mini-note">따옴표 안에는 내가 복사한 <code>/exec</code> 주소 전체를 붙여 넣습니다. 주소를 아는 사람은 누구나 시트에 기록할 수 있으므로 코드에 직접 적어 GitHub에 올리지 않습니다.</p><h2 id="s5">5. AI에게 저장하는 앱 주문하기</h2>
 <p>아래 프롬프트를 복사하고, 그 밑에 3차시 ‘오늘 메뉴 꺼내기’의 <code>app.py</code> 코드를 붙여 함께 보냅니다.</p>
 <div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 app.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 스트림릿 클라우드에 올릴 거야. 조건:
-- 시트에 연결된 접수창구(웹 앱) 주소는 비밀 금고(secrets)의 SHEET_URL에서 불러와. (.../exec 로 끝나는 주소야)
+- 시트에 연결된 웹 앱 주소는 Streamlit Secrets의 SHEET_URL에서 불러와. (.../exec 로 끝나는 주소야)
 - 저장: SHEET_URL에 date(여덟 자리 날짜), menu 두 값을 파라미터로 붙여 GET 요청을 보내면 {"ok": true}가 와.
   한글이 깨지지 않게 주소에 직접 이어 붙이지 말고 params로 넘겨 줘.
 - 읽기: SHEET_URL에 date만 붙여 GET 요청을 보내면 {"ok": true, "counts": {"메뉴": 하트 수}}가 와.
@@ -76,7 +76,7 @@ import pandas as pd
 import requests
 import streamlit as st
 
-# 구글 시트 접수창구 주소 (비밀 금고에서 불러오기)
+# 구글 시트 웹 앱 주소 (Streamlit Secrets에서 불러오기)
 SHEET_URL = st.secrets["SHEET_URL"]
 NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo"
 today = datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y%m%d")
@@ -123,9 +123,9 @@ else:
     else:
         st.write("아직 하트가 없습니다.")</pre></div></details>
 <p class="ok">✓ 하트를 누르면 시트에 한 줄이 생기고, 새로고침하거나 다른 기기에서 열어도 하트 수가 남아 있습니다.</p>
-<p class="mini-note"><code>KeyError: SHEET_URL</code>이 나오면 금고의 이름과 따옴표를 확인합니다.</p>
+<p class="mini-note"><code>KeyError: SHEET_URL</code>이 나오면 Secrets의 이름과 따옴표를 확인합니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>중간 점검 주소 두 개로 저장과 읽기를 확인했습니다.</li><li>접수창구 주소를 코드가 아니라 비밀 금고에 넣었습니다.</li><li>하트가 시트에 저장되고 새로고침해도 남습니다.</li></ul>
+  <ul class="checklist"><li>중간 점검 주소 두 개로 저장과 읽기를 확인했습니다.</li><li>웹 앱 주소를 코드가 아니라 Secrets에 넣었습니다.</li><li>하트가 시트에 저장되고 새로고침해도 남습니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson03.html"><div class="dir">← 이전</div><div class="tt">3차시 · API로 우리 학교 급식 불러오기</div></a>
     <a class="next" href="lesson05.html"><div class="dir">다음 →</div><div class="tt">5차시 · 여러 페이지 앱과 프로젝트 시작</div></a>

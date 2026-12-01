@@ -87,8 +87,8 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
         "날짜별 급식 화면과 자주 나온 메뉴 화면을 만들어 배포합니다.",
     ], [
         ("API란 무엇일까", f'''
-<p><b>API</b>는 관공서 민원창구와 같습니다. 정해진 주소로 요청하면 정해진 양식(JSON)으로 답이 옵니다.</p>
-{table(["민원창구", "API"], [["창구 주소", "요청 주소"], ["신청서에 적는 조건", "요청변수"], ["돌려받는 서류", "응답(JSON)"]])}
+<p><b>API</b>는 정해진 주소로 요청하면 정해진 형식(JSON)으로 데이터를 돌려주는 창구입니다.</p>
+{table(["용어", "뜻"], [["요청 주소", "데이터를 요청할 인터넷 주소"], ["요청변수", "주소에 붙여 보내는 조건"], ["응답(JSON)", "돌려받는 데이터"]])}
 {note("나이스 급식 API는 인증키 없이도 한 번에 5건까지 답합니다. 오늘은 키 없이 진행합니다.")}'''),
         ("요청 주소 읽기", f'''
 {code("요청 주소의 구성", E(url_parts))}
@@ -130,7 +130,7 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 
     # ---------------- 4차시 · 구글 시트 ----------------
     sheet_prompt = ("아래에 붙인 app.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 스트림릿 클라우드에 올릴 거야. 조건:" + NL +
-        "- 시트에 연결된 접수창구(웹 앱) 주소는 비밀 금고(secrets)의 SHEET_URL에서 불러와. (.../exec 로 끝나는 주소야)" + NL +
+        "- 시트에 연결된 웹 앱 주소는 Streamlit Secrets의 SHEET_URL에서 불러와. (.../exec 로 끝나는 주소야)" + NL +
         "- 저장: SHEET_URL에 date(여덟 자리 날짜), menu 두 값을 파라미터로 붙여 GET 요청을 보내면 {\"ok\": true}가 와." + NL +
         "  한글이 깨지지 않게 주소에 직접 이어 붙이지 말고 params로 넘겨 줘." + NL +
         "- 읽기: SHEET_URL에 date만 붙여 GET 요청을 보내면 {\"ok\": true, \"counts\": {\"메뉴\": 하트 수}}가 와." + NL +
@@ -138,16 +138,16 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
         "- 오늘 메뉴는 지금 코드처럼 나이스 API로 불러와. 날짜는 한국 시간 기준." + NL +
         "- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘.")
     check_table = table(["새 탭에서 열 주소", "결과"], [["<code>웹앱URL?date=20261201&amp;menu=시험</code>", '<code>{"ok":true}</code>가 보이고 시트에 한 줄이 생깁니다.'], ["<code>웹앱URL?date=20261201</code>", '<code>{"ok":true,"counts":{"시험":1}}</code>가 보입니다.']])
-    name_table = table(["어디에서", "어떻게"], [["금고(Secrets)", '<code>SHEET_URL = "…"</code>'], ["코드", '<code>st.secrets["SHEET_URL"]</code>'], ["프롬프트", "“비밀 금고의 SHEET_URL에서 불러와”"]])
+    name_table = table(["어디에서", "어떻게"], [["Secrets", '<code>SHEET_URL = "…"</code>'], ["코드", '<code>st.secrets["SHEET_URL"]</code>'], ["프롬프트", "“Streamlit Secrets의 SHEET_URL에서 불러와”"]])
     L4 = page(4, "구글 시트", [
-        "구글 시트와 Apps Script로 내 저장소(접수창구)를 만듭니다.",
-        "접수창구 주소를 비밀 금고(Secrets)에 넣습니다.",
+        "구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.",
+        "웹 앱 주소를 Streamlit Secrets에 넣습니다.",
         "하트가 시트에 저장되는 앱으로 바꿔 배포합니다.",
     ], [
         ("왜 저장이 필요할까", f'''
 <p>2·3차시에 만든 하트 버튼의 하트는 <code>st.session_state</code>에 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
 <div class="callout warn"><div class="h">⚠️ 개인 구글 계정을 사용합니다</div><p>학교 계정은 배포할 때 <b>모든 사용자</b>가 보이지 않을 수 있습니다. 그러면 앱이 시트에 접근하지 못합니다. 개인 @gmail.com 계정으로 진행합니다.</p></div>'''),
-        ("시트와 접수창구 만들기", f'''
+        ("시트와 웹 앱 만들기", f'''
 {ol('주소창에 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>를 입력해 새 시트를 만들고, A1에 <b>시각</b>, B1에 <b>날짜</b>, C1에 <b>메뉴</b>를 적습니다.',
     "메뉴 <b>확장 프로그램 → Apps Script</b>를 누릅니다.",
     "이미 적힌 <code>function myFunction()</code>을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장(💾)합니다. 실행(▶)은 누르지 않습니다.")}
@@ -157,11 +157,11 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
     "<b>액세스 승인</b> → 계정 선택 → <b>고급</b> → <b>(안전하지 않음)으로 이동</b> → <b>허용</b>을 누릅니다. 내가 만든 스크립트라서 나오는 경고입니다.",
     "마지막에 나오는 <b>웹 앱 URL</b>(<code>/exec</code>로 끝나는 주소)을 복사합니다. 배포 ID가 아니라 URL입니다.")}'''),
         ("중간 점검", f'''
-<p>앱을 고치기 전에 접수창구부터 시험합니다.</p>
+<p>앱을 고치기 전에 웹 앱부터 시험합니다.</p>
 {check_table}
 {ok("두 주소가 모두 위처럼 나오면 구글 쪽은 완성입니다. 시험으로 넣은 2행은 행 번호를 오른쪽 클릭해 <b>행 삭제</b>로 지웁니다.")}
 <div class="callout warn"><div class="h">🧯 로그인 화면이 나오거나 앱에서 JSONDecodeError가 나면</div><p>액세스 권한이 <b>모든 사용자</b>인지, 주소가 <code>/exec</code>까지 모두 복사되었는지 확인합니다. 권한은 <b>배포 → 배포 관리 → 편집(연필)</b>에서 바꾸고, 버전을 <b>새 버전</b>으로 골라 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div>'''),
-        ("비밀 금고에 주소 넣기", f'''
+        ("Secrets에 주소 넣기", f'''
 <p><a href="https://share.streamlit.io/" target="_blank" rel="noopener">Streamlit 작업 공간 ↗</a>에서 내 앱 오른쪽 <b>⋮ → Settings → Secrets</b>에 아래 한 줄을 넣고 <b>Save changes</b>를 누릅니다.</p>
 {code("Secrets", 'SHEET_URL = "https://script.google.com/macros/s/…/exec"')}
 <p>이름은 세 곳에서 한 글자도 다르면 안 됩니다.</p>
@@ -173,10 +173,10 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 {prompt("③ 개선 프롬프트", "좋아! 이어서 고쳐 줘." + NL + "- 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘." + NL + "- 하트가 하나도 없으면 그래프 대신 안내 문구를 보여 줘.")}
 {sample("② AI가 준 코드 (③까지 반영한 예시)", code("app.py", code_of("examples/lesson04/app.py")))}
 {ok("하트를 누르면 시트에 한 줄이 생기고, 새로고침하거나 다른 기기에서 열어도 하트 수가 남아 있습니다.")}
-{note("<code>KeyError: SHEET_URL</code>이 나오면 금고의 이름과 따옴표를 확인합니다.")}'''),
+{note("<code>KeyError: SHEET_URL</code>이 나오면 Secrets의 이름과 따옴표를 확인합니다.")}'''),
     ], [
         "중간 점검 주소 두 개로 저장과 읽기를 확인했다.",
-        "접수창구 주소를 코드가 아니라 비밀 금고에 넣었다.",
+        "웹 앱 주소를 코드가 아니라 Secrets에 넣었다.",
         "하트가 시트에 저장되고 새로고침해도 남는다.",
     ], scripts=[])
     return L2, L3, L4

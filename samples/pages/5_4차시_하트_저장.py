@@ -6,7 +6,7 @@ import pandas as pd
 import requests
 import streamlit as st
 
-# 구글 시트 접수창구 주소 (비밀 금고에서 불러오기)
+# 구글 시트 웹 앱 주소 (Streamlit Secrets에서 불러오기)
 SHEET_URL = ""  # 샘플: 실제 앱에서는 st.secrets["SHEET_URL"]
 if not SHEET_URL:
     # 샘플 전용: 시트 대신 이 브라우저 안에 저장한다(새로고침하면 사라짐). 실제 앱에는 이 부분이 없다
