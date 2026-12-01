@@ -33,7 +33,7 @@
 
 2. 댓글로 제출하기
 - 팀 주제 한 줄: 우리 팀은 (누가) (언제) (무엇을) 하도록 돕는다.
-- GitHub Pages 안내 페이지 URL
+- 오늘 수업 내용으로 응용한 점 한 줄 + GitHub Pages 안내 페이지 URL
 
 [수업 소감 설문] 수업 끝 3분
 https://forms.gle/qPmPWewBG1pT2uPQA
