@@ -34,8 +34,8 @@ const LESSONS = [
 
 function makeForm_(lesson, folder) {
   const form = FormApp.create('두근두근 급식실 ' + lesson.n + '차시 수업 소감');
-  form.setDescription(lesson.n + '차시 · ' + lesson.title + '\n이름은 적지 않습니다. 솔직하게 답해 주세요.');
-  form.setCollectEmail(false);
+  form.setDescription(lesson.n + '차시 · ' + lesson.title);
+  form.setEmailCollectionType(FormApp.EmailCollectionType.VERIFIED);  // 학교 계정 이메일 자동 기록
   form.addParagraphTextItem().setTitle('오늘 제일 인상적이었던 순간은?').setRequired(true);
   form.addScaleItem().setTitle('오늘 수업은 재미있었나요?').setBounds(1, 5).setLabels('전혀 재미없었다', '매우 재미있었다').setRequired(true);
   form.addParagraphTextItem().setTitle('그렇게 답한 이유는?');
