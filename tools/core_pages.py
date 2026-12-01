@@ -146,7 +146,7 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
     ], [
         ("왜 저장이 필요할까", f'''
 <p>2·3차시에 만든 하트 버튼의 하트는 <code>st.session_state</code>에 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
-<div class="callout warn"><div class="h">⚠️ 개인 구글 계정을 사용합니다</div><p>학교 계정은 배포할 때 <b>모든 사용자</b>가 보이지 않을 수 있습니다. 그러면 앱이 시트에 접근하지 못합니다. 개인 @gmail.com 계정으로 진행합니다.</p></div>'''),
+<p class="mini-note">학교 구글 계정으로 진행합니다. 배포할 때 <b>모든 사용자</b>가 보이지 않으면 개인 @gmail.com 계정으로 다시 만듭니다.</p>'''),
         ("시트와 웹 앱 만들기", f'''
 {ol('주소창에 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>를 입력해 새 시트를 만들고, A1에 <b>시각</b>, B1에 <b>날짜</b>, C1에 <b>메뉴</b>를 적습니다.',
     "메뉴 <b>확장 프로그램 → Apps Script</b>를 누릅니다.",
