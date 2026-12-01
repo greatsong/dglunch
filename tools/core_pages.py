@@ -1,0 +1,180 @@
+# 2~4차시(공통) 페이지 정의. build_pages.py 가 불러 쓴다. snui 2026 교재(1·3·4일차)의 순서를 따른다.
+VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes"
+
+
+def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E, NL):
+    # ---------------- 2차시 · 바이브 코딩 ----------------
+    fmt = "[역할] 너는 ~을 잘하는 도우미야.\n[맥락] 지금 상황·데이터는 ~야.\n[작업] ~를 만들어 줘.\n[제약] 조건: 파일 하나 / 한국어 / 스트림릿 클라우드에 올릴 거야 …\n[출력] 완성된 전체 코드를 한 번에 줘."
+    L2 = page(2, "바이브 코딩", [
+        "프롬프트 기본 포맷으로 AI에게 하트 투표 앱을 주문합니다.",
+        "AI가 준 코드로 내 앱을 바꿔 다시 배포합니다.",
+        "메뉴 그림을 더해 한 번 더 배포합니다.",
+    ], [
+        ("바이브 코딩", f'''
+<p><b>바이브 코딩</b>은 사람이 말로 시키고 AI가 코드를 쓰는 방식입니다. 사람은 결과를 확인하고 다시 주문합니다.</p>
+{table(["①", "②", "③"], [["주문하기", "결과 확인하기", "고쳐서 다시 주문하기"]])}'''),
+        ("프롬프트 기본 포맷", f'''
+{code("프롬프트 포맷", E(fmt))}
+<p>순서와 이름표를 꼭 지킬 필요는 없습니다. <b>무엇을 만드는지(맥락)</b>와 <b>지켜야 할 조건(제약)</b>을 빠짐없이 적으면 됩니다.</p>'''),
+        ("① 하트 투표 앱 주문하기", f'''
+<div class="menu-today"><div class="when" id="menuWhen">오늘 메뉴를 불러오는 중입니다.</div><div class="menu-grid" id="menuGrid"></div></div>
+<p>수업에서 사용하는 AI에 새 대화를 열고 붙여 넣습니다. 메뉴는 오늘 메뉴로 자동으로 채워져 있습니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt1"></pre></div>
+{sample("② AI가 준 코드 (예시)", '<div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre id="code1"></pre></div>')}
+{note("AI 답과 똑같지 않아도 됩니다. <code>```python</code>과 <code>```</code> 줄, 설명 글은 붙여 넣지 않습니다.")}'''),
+        ("② 내 앱 바꾸기", f'''
+{ol("1차시에 만든 <code>lunch-app</code> 저장소에서 <code>app.py</code>를 열고 연필 모양 <b>Edit</b>를 누릅니다.", "내용을 모두 지우고 AI가 준 코드를 붙여 넣은 뒤 <b>Commit changes</b>를 누릅니다.", "1분쯤 뒤 내 앱 주소를 새로고침합니다.")}
+{ok("같은 주소에서 오늘 메뉴와 하트 버튼이 보이고, 버튼을 누르면 하트 수가 올라갑니다.")}
+{note("빨간 오류가 나오면 오류 문구를 통째로 복사해 같은 AI 대화에 붙여 넣고 고쳐 달라고 합니다.")}'''),
+        ("③ 메뉴 그림 더하기", f'''
+<div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt2"></pre></div>
+{sample("② AI가 준 코드 (예시)", '<div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div>')}
+{ol("같은 방법으로 <code>app.py</code>를 바꿔 커밋합니다.", "1분쯤 뒤 새로고침합니다.")}
+{ok("메뉴 이름 옆에 그림이 보입니다.")}'''),
+    ], [
+        "프롬프트에 맥락과 제약을 넣어 주문했다.",
+        "AI가 준 코드로 내 앱을 바꿔 배포했다.",
+        "메뉴 그림을 더해 다시 배포했다.",
+    ], scripts=['https://greatsong.github.io/screens/meal-dishes.js?v=20261201d', 'https://greatsong.github.io/screens/meal-icons.js?v=20261201d', 'assets/lesson02.js'])
+
+    # ---------------- 3차시 · API (ds-danggok 5차시 순서) ----------------
+    url_parts = (
+        "https://open.neis.go.kr/hub/mealServiceDietInfo   ← 어디에: 요청 주소" + NL +
+        "?Type=json                                        ← 응답 형식 (빠지면 XML로 온다)" + NL +
+        "&ATPT_OFCDC_SC_CODE=B10                           ← 교육청: 서울" + NL +
+        "&SD_SCHUL_CODE=7010073                            ← 학교: 당곡고" + NL +
+        "&MMEAL_SC_CODE=2                                  ← 식사: 중식" + NL +
+        "&MLSV_YMD=20261201                                ← 날짜: 하이픈 없는 여덟 자리")
+    response = (
+        "{" + NL +
+        "  \"mealServiceDietInfo\": [" + NL +
+        "    { \"head\": [ { \"list_total_count\": 1 } ] }," + NL +
+        "    { \"row\": [" + NL +
+        "        {" + NL +
+        "          \"SCHUL_NM\": \"당곡고등학교\"," + NL +
+        "          \"MLSV_YMD\": \"20261201\"," + NL +
+        "          \"DDISH_NM\": \"친환경칼슘기장밥 <br/>아욱된장국 (5.6)<br/>부추무침 (5.6.13)<br/>제육볶음 (5.6.10.13)<br/>…\"," + NL +
+        "          \"CAL_INFO\": \"752.8 Kcal\"" + NL +
+        "        }" + NL +
+        "    ] }" + NL +
+        "  ]" + NL +
+        "}")
+    doc = (
+        "──── 아래는 나이스 교육정보 개방 포털 문서에서 복사한 부분 ────" + NL +
+        "[급식식단정보] 요청 주소: https://open.neis.go.kr/hub/mealServiceDietInfo" + NL +
+        "요청변수: Type=json · ATPT_OFCDC_SC_CODE=B10(서울시교육청) · SD_SCHUL_CODE=7010073(당곡고등학교) ·" + NL +
+        "  MMEAL_SC_CODE=2(중식) · MLSV_YMD(하루) 또는 MLSV_FROM_YMD, MLSV_TO_YMD(기간), 날짜는 하이픈 없는 여덟 자리" + NL +
+        "응답 구조: mealServiceDietInfo의 두 번째 상자 안 row 목록에 날짜별로" + NL +
+        "  MLSV_YMD(급식일) · DDISH_NM(메뉴 전체 - <br/>로 구분되고, 메뉴 뒤 괄호 숫자는 알레르기 번호) · CAL_INFO(칼로리)" + NL +
+        "  ※ 조회 데이터가 없으면 mealServiceDietInfo가 없고 RESULT의 CODE가 INFO-200이다." + NL +
+        "  ※ 인증키가 없으면 한 번에 5건까지만 온다.")
+    p_date = ("스트림릿 앱(app.py)을 만들어 줘. 스트림릿 클라우드에 올릴 거야." + NL +
+        "아래에 나이스 문서에서 복사한 내용을 붙였어. 인증키 없이 사용해." + NL +
+        "- 날짜를 달력에서 고르면 당곡고등학교의 그날 중식 메뉴를 카드로 보여 줘." + NL +
+        "- 날짜의 기본값은 한국 시간 기준 오늘로 해 줘(배포 서버 시계는 한국 시간이 아니야)." + NL +
+        "- 메뉴 뒤 괄호 속 알레르기 번호는 떼고, 칼로리도 함께 보여 줘." + NL +
+        "- 급식이 없는 날은 오류 대신 안내 문구를 보여 줘." + NL +
+        "- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘." + NL + NL + doc)
+    p_often = ("좋아! 이번에는 app.py를 ‘최근 4주 동안 자주 나온 메뉴’ 화면으로 바꿔 줘." + NL +
+        "- 인증키 없이는 한 번에 5일치까지만 오니까 MLSV_FROM_YMD, MLSV_TO_YMD로 1주씩 나누어 4번 받아 줘." + NL +
+        "- 같은 날 같은 메뉴는 하루로 세고, 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘." + NL +
+        "- 급식이 있었던 날 수를 큰 숫자 카드로 보여 줘." + NL +
+        "- 메뉴를 하나 고르면 4주 중 며칠 나왔는지 보여 줘." + NL +
+        "- app.py 전체 코드를 한 번에 줘.")
+    L3 = page(3, "API", [
+        "나이스 급식 API의 요청 주소를 읽고 브라우저로 열어 봅니다.",
+        "내 앱에서 급식 데이터를 불러와 오늘 메뉴를 꺼냅니다.",
+        "날짜별 급식 화면과 자주 나온 메뉴 화면을 만들어 배포합니다.",
+    ], [
+        ("API란 무엇일까", f'''
+<p><b>API</b>는 관공서 민원창구와 같습니다. 정해진 주소로 요청하면 정해진 양식(JSON)으로 답이 옵니다.</p>
+{table(["민원창구", "API"], [["창구 주소", "요청 주소"], ["신청서에 적는 조건", "요청변수"], ["돌려받는 서류", "응답(JSON)"]])}
+{note("나이스 급식 API는 인증키 없이도 한 번에 5건까지 답합니다. 오늘은 키 없이 진행합니다.")}'''),
+        ("요청 주소 읽기", f'''
+{code("요청 주소의 구성", E(url_parts))}
+<p>주소 한 줄이 곧 요청입니다. 날짜 값만 바꾸면 그날 급식이 옵니다.</p>'''),
+        ("브라우저로 응답 열기", f'''
+<p><a id="neisLink" href="#" target="_blank" rel="noopener">오늘 당곡고 중식 응답 열기 ↗</a>를 눌러 아래와 비교합니다.</p>
+{code("응답 (일부)", E(response))}
+<p>그날 메뉴 전체가 <code>DDISH_NM</code> 한 칸에 <code>&lt;br/&gt;</code>로 이어져 옵니다. 메뉴 뒤 괄호 속 숫자는 알레르기 번호입니다.</p>
+{ok("내 화면의 응답에서 <code>DDISH_NM</code>을 찾았습니다.")}'''),
+        ("앱에서 원본 보기", f'''
+<p>아래 코드로 <code>app.py</code>를 통째로 바꾸고, 저장소에 <code>requirements.txt</code>를 만들어 <code>requests</code> 한 줄을 적습니다.</p>
+{code("app.py", code_of("examples/lesson03/step1_raw.py"))}
+{code("requirements.txt", "requests")}
+{ok("앱 화면에 상태코드 200과 펼쳐지는 JSON이 보입니다.")}'''),
+        ("오늘 메뉴 꺼내기", f'''
+<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 아래 코드로 <code>app.py</code>를 통째로 바꿉니다.</p>
+{code("app.py", code_of("examples/lesson03/step2_menu.py"))}
+{ok("코드에 메뉴 이름을 적지 않았는데도 오늘 메뉴와 하트 버튼이 보입니다.")}'''),
+        ("날짜를 골라 보기", f'''
+<p>이번에는 문서를 붙여 AI에게 주문합니다.</p>
+{prompt("① 프롬프트", p_date)}
+{sample("② AI가 준 코드 (예시)", code("app.py", code_of("examples/lesson03/step3_date.py")))}
+{ok("날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.")}'''),
+        ("자주 나온 메뉴", f'''
+{prompt("③ 개선 프롬프트", p_often)}
+{sample("② AI가 준 코드 (예시)", code("app.py", code_of("examples/lesson03/step4_often.py")))}
+{ok("최근 4주 동안 자주 나온 메뉴 TOP 10 막대그래프가 보입니다.")}'''),
+    ], [
+        "요청 주소를 브라우저로 열어 DDISH_NM을 찾았다.",
+        "내 앱에서 급식 JSON을 불러왔다.",
+        "날짜별 급식 화면을 배포했다.",
+        "자주 나온 메뉴 화면을 배포했다.",
+    ], scripts=[], inline='''(function () {
+  var d = new Date(Date.now() + 9 * 3600000);
+  var k = d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
+  document.getElementById('neisLink').href = 'https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&ATPT_OFCDC_SC_CODE=B10&SD_SCHUL_CODE=7010073&MMEAL_SC_CODE=2&MLSV_YMD=' + k;
+})();''')
+
+    # ---------------- 4차시 · 구글 시트 ----------------
+    sheet_prompt = ("지금 app.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 스트림릿 클라우드에 올릴 거야. 조건:" + NL +
+        "- 시트에 연결된 접수창구(웹 앱) 주소는 비밀 금고(secrets)의 SHEET_URL에서 불러와. (.../exec 로 끝나는 주소야)" + NL +
+        "- 저장: SHEET_URL에 date(여덟 자리 날짜), menu 두 값을 파라미터로 붙여 GET 요청을 보내면 {\"ok\": true}가 와." + NL +
+        "  한글이 깨지지 않게 주소에 직접 이어 붙이지 말고 params로 넘겨 줘." + NL +
+        "- 읽기: SHEET_URL에 date만 붙여 GET 요청을 보내면 {\"ok\": true, \"counts\": {\"메뉴\": 하트 수}}가 와." + NL +
+        "- 버튼에는 시트에 저장된 하트 수를 보여 주고, 누르면 저장한 뒤 화면을 새로 그려 줘." + NL +
+        "- 오늘 메뉴는 지금처럼 나이스 API로 불러와. 날짜는 한국 시간 기준." + NL +
+        "- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘.")
+    check_table = table(["새 탭에서 열 주소", "결과"], [["<code>웹앱URL?date=20261201&amp;menu=시험</code>", '<code>{"ok":true}</code>가 보이고 시트에 한 줄이 생깁니다.'], ["<code>웹앱URL?date=20261201</code>", '<code>{"ok":true,"counts":{"시험":1}}</code>가 보입니다.']])
+    name_table = table(["어디에서", "어떻게"], [["금고(Secrets)", '<code>SHEET_URL = "…"</code>'], ["코드", '<code>st.secrets["SHEET_URL"]</code>'], ["프롬프트", "“비밀 금고의 SHEET_URL에서 불러와”"]])
+    L4 = page(4, "구글 시트", [
+        "구글 시트와 Apps Script로 내 저장소(접수창구)를 만듭니다.",
+        "접수창구 주소를 비밀 금고(Secrets)에 넣습니다.",
+        "하트가 시트에 저장되는 앱으로 바꿔 배포합니다.",
+    ], [
+        ("왜 저장이 필요할까", f'''
+<p>지금 앱의 하트는 <code>st.session_state</code>에 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
+<div class="callout warn"><div class="h">⚠️ 개인 구글 계정으로 하세요</div><p>학교 계정은 배포할 때 <b>모든 사용자</b>가 보이지 않을 수 있습니다. 그러면 앱이 시트에 접근하지 못합니다. 개인 @gmail.com 계정으로 진행합니다.</p></div>'''),
+        ("시트와 접수창구 만들기", f'''
+{ol('주소창에 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>를 입력해 새 시트를 만들고, 1행에 <b>시각 · 날짜 · 메뉴</b>를 적습니다.',
+    "메뉴 <b>확장 프로그램 → Apps Script</b>를 누릅니다.",
+    "이미 적힌 <code>function myFunction()</code>을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장(💾)합니다.")}
+{code("Code.gs", code_of("examples/sheet/Code_v1.gs"))}
+{ol("오른쪽 위 <b>배포 → 새 배포</b> → 유형 선택 옆 톱니바퀴(⚙) → <b>웹 앱</b>을 고릅니다.",
+    "<b>실행</b>은 <b>나</b>, <b>액세스 권한</b>은 <b>모든 사용자</b>로 고르고 <b>배포</b>를 누릅니다.",
+    "<b>액세스 승인</b> → 계정 선택 → <b>고급</b> → <b>(안전하지 않음)으로 이동</b> → <b>허용</b>을 누릅니다. 내가 만든 스크립트라서 나오는 경고입니다.",
+    "마지막에 나오는 <b>웹 앱 URL</b>(<code>/exec</code>로 끝나는 주소)을 복사합니다. 배포 ID가 아니라 URL입니다.")}'''),
+        ("중간 점검", f'''
+<p>앱을 고치기 전에 접수창구부터 시험합니다.</p>
+{check_table}
+{ok("두 주소가 모두 위처럼 나오면 구글 쪽은 완성입니다. 시험으로 넣은 줄은 시트에서 지웁니다.")}
+<div class="callout warn"><div class="h">🧯 로그인 화면이 나오거나 앱에서 JSONDecodeError가 나면</div><p>액세스 권한이 <b>모든 사용자</b>가 아닙니다. <b>배포 → 배포 관리 → 편집(연필)</b>에서 액세스 권한을 바꾸고 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div>'''),
+        ("비밀 금고에 주소 넣기", f'''
+<p><a href="https://share.streamlit.io/" target="_blank" rel="noopener">Streamlit 작업 공간 ↗</a>에서 내 앱 오른쪽 <b>⋮ → Settings → Secrets</b>에 아래 한 줄을 넣고 <b>Save changes</b>를 누릅니다.</p>
+{code("Secrets", 'SHEET_URL = "https://script.google.com/macros/s/…/exec"')}
+<p>이름은 세 곳에서 한 글자도 다르면 안 됩니다.</p>
+{name_table}
+{note("주소를 아는 사람은 누구나 시트에 쓸 수 있습니다. 코드에 직접 적어 GitHub에 올리지 않습니다.")}'''),
+        ("AI에게 저장하는 앱 주문하기", f'''
+{prompt("① 프롬프트", sheet_prompt)}
+{prompt("③ 개선 프롬프트", "좋아! 이어서 고쳐 줘." + NL + "- 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘." + NL + "- 하트가 하나도 없으면 그래프 대신 안내 문구를 보여 줘.")}
+{sample("② AI가 준 코드 (③까지 반영한 예시)", code("app.py", code_of("examples/lesson04/app.py")))}
+{ok("하트를 누르면 시트에 한 줄이 생기고, 새로고침하거나 다른 기기에서 열어도 하트 수가 남아 있습니다.")}
+{note("<code>KeyError: SHEET_URL</code>이 나오면 금고의 이름과 따옴표를 확인합니다.")}'''),
+    ], [
+        "중간 점검 주소 두 개로 저장과 읽기를 확인했다.",
+        "접수창구 주소를 코드가 아니라 비밀 금고에 넣었다.",
+        "하트가 시트에 저장되고 새로고침해도 남는다.",
+    ], scripts=[])
+    return L2, L3, L4

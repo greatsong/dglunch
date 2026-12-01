@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>6차시 · 누가 골랐는지 몰라도 한 사람당 한 표씩 셀 수 있을까? · 두근두근 급식실</title>
+<title>6차시 · 고르면 다음 화면에는 무엇이 나와야 할까? · 두근두근 급식실</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/book.css">
@@ -17,39 +17,196 @@
 </div></div>
 <div class="wrap">
 <main>
-  <span class="eyebrow">팀 프로젝트 · 6차시 · 한 사람 한 표</span>
-  <h1>누가 골랐는지 몰라도 <span class="a">한 사람당 한 표씩 셀 수 있을까?</span></h1>
+  <span class="eyebrow">팀 프로젝트 · 6차시 · 다음 화면</span>
+  <h1>고르면 다음 화면에는 <span class="a">무엇이 나와야 할까?</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>우리 앱에서 무엇을 한 건으로 셀지 정합니다.</li><li>이름은 접수대에, 선택은 투표함에 따로 둡니다.</li><li>같은 참가 코드로 두 번 제출해 합계가 한 번만 느는지 확인합니다.</li></ul></div>
-  <nav class="jump" aria-label="6차시 순서"><a href="#s1">1. 무엇을 한 건으로 셀까?</a><a href="#s2">2. 이름은 접수대에, 선택은 투표함에</a><a href="#s3">3. 확정한 값만 저장하기</a><a href="#s4">4. 같은 참가 코드로 두 번 내기</a><a href="#s5">5. 갈래별 점검</a><a href="#s6">6. 시연용 응답 구분하기</a></nav>
-  <h2 id="s1">1. 무엇을 한 건으로 셀까?</h2>
-<p>“버튼을 눌렀지만 제출은 안 했어. 이건 몇 건이야?” 우리 앱이 한 건을 저장하는 순간을 정합니다.</p>
-<table class="daymap"><thead><tr><th>화면</th><th>한 건의 뜻</th><th>알 수 있는 것</th></tr></thead><tbody><tr><td>하트</td><td>버튼 한 번</td><td>누른 횟수</td></tr><tr><td>반찬 월드컵</td><td>끝까지 고른 뒤 우승표 확정</td><td>확정한 참가 코드 수</td></tr><tr><td>배식 안내</td><td>제출을 마친 응답 한 건</td><td>받은 응답 수</td></tr></tbody></table>
-<p class="ok">✓ 우리 앱 집계의 합계 옆에 단위(번, 장, 건)를 적었습니다.</p><h2 id="s2">2. 이름은 접수대에, 선택은 투표함에</h2>
-<p>참가 코드는 일회용 표입니다. 누가 어떤 코드를 받았는지 적지 않으면, 시트에는 누가 무엇을 골랐는지 남지 않습니다.</p>
-<ol><li>팀 시트의 참가코드 탭을 인쇄해 한 장씩 잘라 섞습니다.</li><li>참가자는 접수대에서 참가 여부만 확인받고 섞인 코드를 직접 한 장 뽑습니다. 연습에서는 가상 학번만 사용합니다.</li><li>이름과 참가 코드를 연결한 명단은 만들지 않습니다.</li></ol>
-<p class="ok">✓ 접수대에 남는 것(참가 여부)과 투표함에 남는 것(코드와 선택)을 하나씩 말할 수 있습니다.</p><h2 id="s3">3. 확정한 값만 저장하기</h2>
-<p>진행 중인 선택은 화면에만 두고, 확정 버튼을 누른 결과만 시트에 저장합니다.</p>
-<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>지금 진행 중인 선택은 st.session_state에만 두고, 확정 버튼을 누른 결과만 참가 코드와 함께 시트에 저장해 줘. 저장소 주소는 st.secrets["SHEET_URL"]이고, 같은 참가 코드로 다시 내면 시트가 거부해. 거부 이유를 화면에 보여 줘.</pre></div>
-<p class="ok">✓ 창을 닫았다 열어도 방금 확정한 표가 시트에 한 줄로 남아 있습니다.</p><h2 id="s4">4. 같은 참가 코드로 두 번 내기</h2>
-<table class="daymap"><thead><tr><th>시점</th><th>합계</th></tr></thead><tbody><tr><td>처음</td><td></td></tr><tr><td>첫 확정 뒤</td><td></td></tr><tr><td>같은 코드로 두 번째 시도 뒤</td><td></td></tr></tbody></table>
-<p class="ok">✓ 두 번째 시도 뒤에도 합계가 한 번만 늘었습니다.</p>
-<p class="mini-note">이것으로 확인한 것은 ‘코드마다 한 번’입니다. 한 사람이 코드를 두 장 받으면 두 번 낼 수 있습니다.</p><h2 id="s5">5. 갈래별 점검</h2>
-<h3>배식 팀 · ‘기억 안 남’도 고를 수 있게</h3>
-<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>[우리 질문]에 답하는 칸을 붙여 줘. “기억 안 남”, “먹지 않음”, “건너뛰기”를 따로 두고, 선택한 답만 기록해. 이름은 묻지 말고 빈칸을 숫자 0으로 바꾸지 마.</pre></div>
-<table class="daymap"><thead><tr><th>기록</th><th>뜻</th><th>처리</th></tr></thead><tbody><tr><td>건너뛰기</td><td>학생이 그 항목을 선택</td><td>응답으로 보관</td></tr><tr><td>빈칸</td><td>선택이 들어오지 않음</td><td>미응답으로 구분</td></tr><tr><td>0표</td><td>유효 집계에서 선택 0건</td><td>숫자 0 표시</td></tr></tbody></table>
-<p class="ok">✓ ‘기억 안 남’을 고른 응답이 0으로 바뀌지 않고 그대로 저장됩니다.</p>
-<h3>자유 팀 · 저장하지 않는 앱의 한 건</h3>
-<p>입력칸마다 “이 값이 없으면 화면이 안 나오나?”를 묻습니다.</p>
-<p class="ok">✓ 우리 앱이 받는 값을 적고, 쓰지 않는 입력칸 하나를 지웠습니다.</p><h2 id="s6">6. 시연용 응답 구분하기</h2>
-<ol><li>오늘 시험하며 넣은 응답이 있는 시트 이름 끝에 <b>(시연용)</b>을 붙입니다.</li><li>앱 화면에도 ‘시연용 예시’라고 한 줄 표시합니다.</li><li>수업 뒤 실제 응답을 모으는 팀은 새 시트에서 시작합니다.</li></ol>
-<div class="codewrap prompt"><span class="label">클래스룸 댓글</span><button type="button" class="copy-btn">복사</button><pre>같은 참가 코드로 두 번 냈을 때 몇 건이 남았는가: 
-그 기록으로 누가 골랐는지 알 수 있는가, 그 까닭: </pre></div>
-  <div class="callout warn"><div class="h">🔎 다음 시간</div><p>다른 모둠이 설명 없이 우리 앱으로 과제 하나를 해 봅니다.</p></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>팀 시트와 팀 앱을 준비합니다.</li><li>갈래별 기본 예제에서 시작해 우리 팀 기능을 붙입니다.</li><li>참가 코드로 한 사람이 한 번만 제출하게 합니다.</li></ul></div>
+  <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 6차시)</p>
+  <nav class="jump" aria-label="6차시 순서"><a href="#s1">1. 팀 시트와 팀 앱 준비</a><a href="#s2">2. 갈래별 기본 예제</a><a href="#s3">3. 우리 팀 기능 붙이기</a><a href="#s4">4. 참가 코드로 한 번만</a><a href="#s5">5. 예시 입력 기록</a></nav>
+  <h2 id="s1">1. 팀 시트와 팀 앱 준비</h2>
+<ol><li>저장소 담당은 4차시처럼 새 시트를 만들고 1행에 <b>시각 · 날짜 · 메뉴 · 참가 코드</b>를 적습니다.</li><li>Apps Script에 아래 코드를 붙여 넣고 저장한 뒤, 함수 목록에서 <code>makeCodes</code>를 골라 <b>실행</b>합니다. <b>참가코드</b> 탭에 코드 30개가 생깁니다.</li><li>4차시처럼 웹 앱으로 배포하고 URL을 복사합니다.</li><li>팀 저장소로 Streamlit에 <b>Create app</b>을 하고, <b>Settings → Secrets</b>에 <code>SHEET_URL</code>을 넣습니다.</li></ol>
+<details class="sample"><summary>Code.gs (참가 코드 포함)</summary><div class="codewrap code"><span class="label">Code.gs</span><button type="button" class="copy-btn">복사</button><pre>// 두근두근 급식실 · 투표 저장소 + 참가 코드 (시트 1행 머리글: 시각 | 날짜 | 메뉴 | 참가 코드)
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheets()[0];
+  const p = e.parameter;
+  if (p.menu) {                                  // 저장: 참가 코드마다 하루 한 번
+    const code = String(p.code || '').trim().toUpperCase();
+    const codeSheet = ss.getSheetByName('참가코드');
+    const codes = codeSheet ? codeSheet.getDataRange().getValues().map(function (r) { return String(r[0]); }) : [];
+    if (codes.indexOf(code) &lt; 0) return json_({ ok: false, error: '없는 참가 코드입니다.' });
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const used = sh.getDataRange().getValues().some(function (r) { return String(r[1]) === p.date &amp;&amp; String(r[3]) === code; });
+      if (used) return json_({ ok: false, error: '이 참가 코드는 오늘 이미 투표했습니다.' });
+      const now = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+      sh.appendRow(["'" + now, "'" + p.date, p.menu, code]);
+      return json_({ ok: true });
+    } finally {
+      lock.releaseLock();
+    }
+  }
+  const counts = {};
+  sh.getDataRange().getValues().slice(1).forEach(function (r) {
+    if (!p.date || String(r[1]) === p.date) counts[r[2]] = (counts[r[2]] || 0) + 1;
+  });
+  return json_({ ok: true, counts: counts });
+}
+
+// 편집기에서 한 번 실행: '참가코드' 탭에 네 글자 코드 30개 (이름·학번은 저장하지 않는다)
+function makeCodes() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName('참가코드') || ss.insertSheet('참가코드');
+  const letters = 'BCDFGHJKLMNPQRSTVWXZ';
+  for (let i = 0; i &lt; 30; i++) {
+    let code = '';
+    for (let j = 0; j &lt; 4; j++) code += letters[Math.floor(Math.random() * letters.length)];
+    sh.appendRow([code]);
+  }
+}
+
+function json_(data) {
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+}</pre></div></details><h2 id="s2">2. 갈래별 기본 예제</h2>
+<p>우리 갈래의 기본 예제를 팀 저장소의 <code>app.py</code>로 만들고, <code>requirements.txt</code>에 <code>requests</code>를 적어 배포합니다.</p>
+<details class="sample"><summary>식단 팀 · 반찬 월드컵</summary><div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import random
+from datetime import datetime, timedelta, timezone
+
+import requests
+import streamlit as st
+
+VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes"
+SHEET_URL = st.secrets["SHEET_URL"]
+today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
+
+
+@st.cache_data(ttl=3600)
+def get_candidates():
+    best = requests.get(VOTES, timeout=10).json()["best"]["list"]
+    return [item["k"] for item in best[:8]]
+
+
+st.title("반찬 월드컵")
+st.write("다시 먹고 싶은 반찬을 둘 중 하나씩 고르세요. 마지막에 확정한 우승 반찬만 한 표로 셉니다.")
+
+if "round" not in st.session_state:
+    menus = get_candidates()
+    random.shuffle(menus)
+    st.session_state.round = menus
+    st.session_state.winners = []
+    st.session_state.done = False
+
+current = st.session_state.round
+if len(current) == 1:
+    champion = current[0]
+    st.subheader(f"내가 고른 우승 반찬: {champion}")
+    code = st.text_input("참가 코드")
+    if st.session_state.done:
+        st.success("우승표를 저장했습니다.")
+    elif st.button("우승 반찬 확정", type="primary"):
+        if not code:
+            st.warning("참가 코드를 넣어 주세요.")
+        else:
+            result = requests.get(SHEET_URL, params={"date": today, "menu": champion, "code": code}, timeout=10).json()
+            if result["ok"]:
+                st.session_state.done = True
+                st.rerun()
+            else:
+                st.error(result["error"])
+else:
+    stage = {8: "8강", 4: "4강", 2: "결승"}[len(current)]
+    match = len(st.session_state.winners)
+    left_menu, right_menu = current[2 * match], current[2 * match + 1]
+    st.subheader(f"{stage} {match + 1}경기")
+    left, right = st.columns(2)
+    for col, menu in ((left, left_menu), (right, right_menu)):
+        if col.button(menu, key=f"{stage}-{match}-{menu}", width="stretch"):
+            st.session_state.winners.append(menu)
+            if len(st.session_state.winners) == len(current) // 2:
+                st.session_state.round = st.session_state.winners
+                st.session_state.winners = []
+            st.rerun()
+
+if st.button("처음부터 다시"):
+    for key in ("round", "winners", "done"):
+        st.session_state.pop(key, None)
+    st.rerun()</pre></div></details>
+<details class="sample"><summary>배식 팀 · 담는 방식별 안내</summary><div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>from datetime import datetime, timedelta, timezone
+
+import requests
+import streamlit as st
+
+SHEET_URL = st.secrets["SHEET_URL"]
+today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
+
+st.title("오늘은 얼마나 담을까?")
+dish = st.selectbox("반찬", ["버섯잡채", "시금치나물", "제육볶음"])
+mode = st.radio("이 반찬은 누가 담나요?", ["직접 담기", "배식받기"], index=None, horizontal=True)
+
+if mode == "직접 담기":
+    st.info(f"{dish}: 처음이면 집게로 한 번 담아 보세요. 더 먹고 싶으면 다시 와도 됩니다.")
+elif mode == "배식받기":
+    amount = st.radio("원하는 양", ["조금", "보통", "건너뛰기", "기억 안 남"], index=None, horizontal=True)
+    code = st.text_input("참가 코드")
+    if st.button("제출", type="primary"):
+        if amount is None:
+            st.warning("원하는 양을 골라 주세요.")
+        elif not code:
+            st.warning("참가 코드를 넣어 주세요.")
+        else:
+            answer = f"{dish}|{amount}"
+            result = requests.get(SHEET_URL, params={"date": today, "menu": answer, "code": code}, timeout=10).json()
+            if result["ok"]:
+                st.success("응답을 저장했습니다.")
+            else:
+                st.error(result["error"])
+else:
+    st.write("담는 방식을 먼저 고르세요.")</pre></div></details>
+<details class="sample"><summary>자유 팀 · 날짜별 메뉴 보기</summary><div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
+from datetime import datetime, timedelta, timezone
+
+import requests
+import streamlit as st
+
+NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo"
+
+
+@st.cache_data(ttl=3600)
+def get_menus(day):
+    params = {"Type": "json", "ATPT_OFCDC_SC_CODE": "B10", "SD_SCHUL_CODE": "7010073", "MMEAL_SC_CODE": "2", "MLSV_YMD": day}
+    data = requests.get(NEIS, params=params, timeout=10).json()
+    if "mealServiceDietInfo" not in data:
+        return []
+    text = data["mealServiceDietInfo"][1]["row"][0]["DDISH_NM"]
+    return [re.sub(r"\([0-9.\s]*\)", "", item).strip() for item in text.split("&lt;br/&gt;") if item.strip()]
+
+
+st.title("내일 뭐 먹지?")
+st.write("쉬는 시간에 다음 급식을 미리 확인하는 학생을 위한 앱입니다.")
+day = st.date_input("날짜", value=None)
+if st.button("메뉴 보기"):
+    if day is None:
+        st.warning("날짜를 먼저 골라 주세요.")
+    else:
+        menus = get_menus(day.strftime("%Y%m%d"))
+        if menus:
+            for menu in menus:
+                st.write(f"- {menu}")
+        else:
+            st.info("이날은 급식 정보가 없습니다.")</pre></div></details>
+<p class="ok">✓ 팀 앱 주소에서 기본 예제가 열립니다.</p><h2 id="s3">3. 우리 팀 기능 붙이기</h2>
+<p>5차시 종이 시안의 버튼 하나만 요청합니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>지금 app.py의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘. 저장소 주소는 비밀 금고의 SHEET_URL이야. app.py 전체 코드를 한 번에 줘.</pre></div>
+<p class="ok">✓ 기존 기능과 새 기능이 모두 열립니다.</p><h2 id="s4">4. 참가 코드로 한 번만</h2>
+<ol><li>참가코드 탭을 인쇄해 한 장씩 잘라 섞습니다.</li><li>참가자는 코드 한 장을 직접 뽑습니다. 이름과 코드를 함께 적지 않습니다.</li><li>같은 코드로 두 번 제출해 봅니다.</li></ol>
+<p class="ok">✓ 두 번째 제출은 “이 참가 코드는 오늘 이미 투표했습니다.”로 거부되고, 시트에는 한 줄만 남습니다.</p><h2 id="s5">5. 예시 입력 기록</h2>
+<table class="daymap"><thead><tr><th>예시 입력</th><th>기대한 화면</th><th>실제 화면</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>
+<p class="ok">✓ 예시 입력 하나와 기대한 화면, 실제 화면을 나란히 적었습니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>합계 옆에 한 건의 단위를 적었다.</li><li>이름과 참가 코드를 연결해 저장하지 않았다.</li><li>같은 참가 코드의 두 번째 제출이 합계를 늘리지 않았다.</li><li>시연용 응답에 표시를 했다.</li></ul>
+  <ul class="checklist"><li>팀 시트와 참가 코드를 만들었다.</li><li>팀 앱을 배포하고 SHEET_URL을 넣었다.</li><li>우리 팀 기능을 붙였다.</li><li>같은 참가 코드의 두 번째 제출이 거부되었다.</li></ul>
   <div class="pager">
-    <a class="prev" href="lesson05.html"><div class="dir">← 이전</div><div class="tt">5차시 · 고르면 다음 화면에는 무엇이 나와야 할까?</div></a>
+    <a class="prev" href="lesson05.html"><div class="dir">← 이전</div><div class="tt">5차시 · 어떤 문제를 골라 누구를 돕고, 첫 화면에는 무엇이 필요할까?</div></a>
     <a class="next" href="lesson07.html"><div class="dir">다음 →</div><div class="tt">7차시 · 다른 모둠이 써 보면 예상대로 될까?</div></a>
   </div>
 </main>

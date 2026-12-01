@@ -1,0 +1,19 @@
+// 두근두근 급식실 · 투표 저장소 (시트 1행 머리글: 시각 | 날짜 | 메뉴)
+function doGet(e) {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const p = e.parameter;
+  if (p.menu) {                                  // 메뉴가 붙어 오면 → 한 줄 저장
+    const now = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+    sh.appendRow(["'" + now, "'" + p.date, p.menu]);   // 작은따옴표 = 글자 그대로 저장
+    return json_({ ok: true });
+  }
+  const counts = {};                             // 안 붙어 오면 → 메뉴별 하트 수 돌려주기
+  sh.getDataRange().getValues().slice(1).forEach(function (r) {
+    if (!p.date || String(r[1]) === p.date) counts[r[2]] = (counts[r[2]] || 0) + 1;
+  });
+  return json_({ ok: true, counts: counts });
+}
+
+function json_(data) {
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+}

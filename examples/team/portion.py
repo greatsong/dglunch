@@ -22,7 +22,7 @@ elif mode == "배식받기":
             st.warning("참가 코드를 넣어 주세요.")
         else:
             answer = f"{dish}|{amount}"
-            result = requests.post(SHEET_URL, json={"date": today, "menu": answer, "code": code}, timeout=10).json()
+            result = requests.get(SHEET_URL, params={"date": today, "menu": answer, "code": code}, timeout=10).json()
             if result["ok"]:
                 st.success("응답을 저장했습니다.")
             else:

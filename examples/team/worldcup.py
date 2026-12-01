@@ -36,7 +36,7 @@ if len(current) == 1:
         if not code:
             st.warning("참가 코드를 넣어 주세요.")
         else:
-            result = requests.post(SHEET_URL, json={"date": today, "menu": champion, "code": code}, timeout=10).json()
+            result = requests.get(SHEET_URL, params={"date": today, "menu": champion, "code": code}, timeout=10).json()
             if result["ok"]:
                 st.session_state.done = True
                 st.rerun()

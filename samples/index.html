@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>두근두근 급식실 · 차시별 샘플 앱</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.4.0/build/stlite.css" />
+  <style>
+    #loading { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; padding: 56px 24px; text-align: center; color: #3a2e1a; }
+    #loading h2 { margin: 0 0 10px; font-size: 22px; }
+    #loading p { margin: 4px 0; color: #6b5d45; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div id="loading">
+      <h2>🍱 두근두근 급식실 · 차시별 샘플 앱</h2>
+      <p>브라우저 안에서 파이썬을 준비하고 있습니다.</p>
+      <p>처음 열 때 30초에서 1분쯤 걸립니다.</p>
+    </div>
+  </div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.4.0/build/stlite.js";
+    mount(
+      {
+        requirements: ["requests", "pandas", "tzdata"],
+        entrypoint: "main.py",
+        streamlitConfig: { "theme.base": "light" },
+        files: {
+          "main.py": { url: "./main.py" },
+          "pages/1_1차시_첫_앱.py": { url: "./pages/1_1%EC%B0%A8%EC%8B%9C_%EC%B2%AB_%EC%95%B1.py" },
+          "pages/2_2차시_하트_투표.py": { url: "./pages/2_2%EC%B0%A8%EC%8B%9C_%ED%95%98%ED%8A%B8_%ED%88%AC%ED%91%9C.py" },
+          "pages/3_3차시_날짜별_급식.py": { url: "./pages/3_3%EC%B0%A8%EC%8B%9C_%EB%82%A0%EC%A7%9C%EB%B3%84_%EA%B8%89%EC%8B%9D.py" },
+          "pages/4_3차시_자주_나온_메뉴.py": { url: "./pages/4_3%EC%B0%A8%EC%8B%9C_%EC%9E%90%EC%A3%BC_%EB%82%98%EC%98%A8_%EB%A9%94%EB%89%B4.py" },
+          "pages/5_4차시_하트_저장.py": { url: "./pages/5_4%EC%B0%A8%EC%8B%9C_%ED%95%98%ED%8A%B8_%EC%A0%80%EC%9E%A5.py" },
+          "pages/6_6차시_반찬_월드컵.py": { url: "./pages/6_6%EC%B0%A8%EC%8B%9C_%EB%B0%98%EC%B0%AC_%EC%9B%94%EB%93%9C%EC%BB%B5.py" },
+          "pages/7_6차시_배식_안내.py": { url: "./pages/7_6%EC%B0%A8%EC%8B%9C_%EB%B0%B0%EC%8B%9D_%EC%95%88%EB%82%B4.py" },
+          "pages/8_6차시_날짜별_메뉴.py": { url: "./pages/8_6%EC%B0%A8%EC%8B%9C_%EB%82%A0%EC%A7%9C%EB%B3%84_%EB%A9%94%EB%89%B4.py" },
+        },
+      },
+      document.getElementById("root")
+    );
+  </script>
+</body>
+</html>

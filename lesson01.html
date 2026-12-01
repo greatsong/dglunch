@@ -27,12 +27,13 @@
     <ul>
       <li>급식 메뉴에 하트를 보내 우리 학교 데이터를 직접 만듭니다.</li>
       <li>이 데이터로 해결할 문제를 찾아 한 문장으로 정의합니다.</li>
-      <li>하트 버튼이 있는 내 첫 Streamlit 앱을 배포하고, 메뉴 그림을 더해 다시 배포합니다.</li>
+      <li>세 줄짜리 첫 Streamlit 앱을 배포하고, 앱 주소를 클래스룸 댓글로 제출합니다.</li>
     </ul>
   </div>
 
+  <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 1차시)</p>
   <nav class="jump" aria-label="1차시 순서">
-    <a href="#vote">1. 하트 보내기</a><a href="#problem">2. 문제 찾기</a><a href="#define">3. 문제 정의</a><a href="#account">4. 계정 만들기</a><a href="#first-app">5. 첫 앱</a><a href="#image">6. 그림 더하기</a>
+    <a href="#vote">1. 하트 보내기</a><a href="#problem">2. 문제 찾기</a><a href="#define">3. 문제 정의</a><a href="#account">4. 계정 만들기</a><a href="#first-app">5. 첫 앱 배포</a><a href="#submit">6. 제출</a>
   </nav>
 
   <!-- 1 -->
@@ -66,134 +67,53 @@
 
   <!-- 4 -->
   <h2 id="account">4. 계정 만들기</h2>
-  <p><b>GitHub</b>는 내 코드를 보관하는 곳이고, <b>Streamlit Community Cloud</b>는 그 코드를 실행해 앱 주소를 만들어 주는 곳입니다.</p>
-  <div class="setup">
-  <details open>
-    <summary><span class="n">1</span>GitHub 가입</summary>
-    <div class="body">
-      <ol>
-        <li><a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup ↗</a>에서 <b>Email</b>, <b>Password</b>, <b>Username</b>을 차례로 입력합니다.</li>
-        <li>Username에는 학번과 실명을 넣지 않습니다. 이미 있는 이름이면 뒤에 숫자를 붙입니다.</li>
-        <li>본인 확인 문제를 풀고, 메일로 온 인증 코드를 입력합니다.</li>
-      </ol>
-      <p class="ok">✓ github.com 오른쪽 위 프로필에서 내 Username이 보입니다.</p>
-      <p class="mini-note">이미 계정이 있으면 로그인만 합니다. 메일이 오지 않으면 스팸함을 확인합니다.</p>
-    </div>
-  </details>
-  <details>
-    <summary><span class="n">2</span>Streamlit 가입</summary>
-    <div class="body">
-      <ol>
-        <li><a href="https://share.streamlit.io/" target="_blank" rel="noopener">share.streamlit.io ↗</a>에서 <b>Continue to sign-in</b>을 누릅니다.</li>
-        <li>처음이면 아래쪽 <b>Sign up</b> → <b>Continue with GitHub</b>를 누르고, 1단계 계정으로 로그인해 승인합니다.</li>
-        <li>가입 양식의 필수 항목을 채우고 <b>Continue</b>를 누릅니다.</li>
-      </ol>
-      <div class="shots">
-        <figure><img src="assets/img/streamlit-sign-in.png" alt="Streamlit 로그인 창. 맨 아래에 Sign up 링크가 있다." width="785" height="832" loading="lazy"><figcaption>처음이면 맨 아래 <b>Sign up</b></figcaption></figure>
-        <figure><img src="assets/img/streamlit-sign-up.png" alt="Streamlit 가입 창의 Continue with GitHub 버튼" width="745" height="404" loading="lazy"><figcaption>가입 창에서 <b>Continue with GitHub</b></figcaption></figure>
-      </div>
-      <p class="ok">✓ 왼쪽 위에 <b>Workspaces</b>가 보입니다.</p>
-    </div>
-  </details>
-  <details>
-    <summary><span class="n">3</span>Streamlit과 GitHub 연결</summary>
-    <div class="body">
-      <ol>
-        <li>왼쪽 위 <b>Workspaces</b>를 열고 <b>Connect GitHub account</b>를 누릅니다.</li>
-        <li>GitHub 화면에서 <b>Authorize streamlit</b>을 누릅니다.</li>
-      </ol>
-      <p class="ok">✓ Streamlit 왼쪽 위에 내 GitHub Username이 보입니다.</p>
-      <p class="mini-note">처음부터 내 Username이 보이면 이 단계는 건너뜁니다.</p>
-    </div>
-  </details>
-  </div>
+  <p><b>GitHub</b>는 내 코드를 보관하는 곳이고, <b>Streamlit Community Cloud</b>는 그 코드를 실행해 앱 주소를 만들어 주는 곳입니다. 새 탭에서 진행합니다.</p>
+  <ol>
+    <li>GitHub에 가입하고 메일 인증을 마칩니다.</li>
+    <li>Streamlit에 <b>Continue with GitHub</b>로 가입합니다.</li>
+    <li>Streamlit에서 <b>Connect GitHub account</b>로 두 계정을 연결합니다.</li>
+  </ol>
+  <p class="ok">✓ Streamlit 왼쪽 위에 내 GitHub Username이 보입니다.</p>
+  <p>바로 따라 하기 어렵다면 아래 단계를 하나씩 펼쳐 화면과 비교하며 진행합니다.</p>
+  <div class="guide"><details open><summary><span class="n">A</span>GitHub 가입하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>새 탭에서 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>을 엽니다.</p><p><span class="num">2</span><b class="k">Email</b>에 지금 열어 볼 수 있는 메일 주소를 적습니다.</p><p><span class="num">3</span><b class="k">Password</b>에 비밀번호를 적습니다.</p><p><span class="num">4</span><b class="k">Username</b>에 영어로 된 내 이름표를 적습니다. 학번과 실명은 넣지 않습니다.</p><p><span class="num">5</span><b class="k">Continue</b>(또는 <b class="k">Create account</b>)를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/signup 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/signup</span></div><div class="screen"><div class="h">Sign up to GitHub</div><div class="f"><label>Email</label><span class="hl" data-n="2" style="display:inline-block"><div class="box">내메일@gmail.com</div></span></div><div class="f"><label>Password</label><span class="hl" data-n="3" style="display:inline-block"><div class="box">••••••••</div></span></div><div class="f"><label>Username</label><span class="hl" data-n="4" style="display:inline-block"><div class="box">dg-lunch-0123</div></span></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn dark">Continue ›</span></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">6</span>본인 확인 퍼즐이 나오면 화면 안내대로 풉니다.</p><p><span class="num">7</span>메일함에서 GitHub가 보낸 메일을 열고, <b class="k">인증 코드</b>를 가입 화면에 입력합니다.</p><p class="mini-note">메일이 없으면 스팸함을 보고, 다시 보냈다면 가장 최근 메일을 엽니다.</p></div><figure class="mock gh" aria-label="github.com/account_verifications 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/account_verifications</span></div><div class="screen"><div class="h">Confirm your email address</div><p class="muted">We sent a code to 내메일@gmail.com</p><div class="f"><label>Enter code</label><span class="hl" data-n="7" style="display:inline-block"><div class="box">1 2 3 4 5 6 7 8</div></span></div><span class="btn dark">Continue</span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">8</span>가입이 끝나면 오른쪽 위 동그란 프로필 그림을 누릅니다.</p><p><span class="num">9</span>맨 위에 보이는 <b class="k">내 Username</b>을 공책에 적어 둡니다. 배포할 때 다시 사용합니다.</p></div><figure class="mock gh" aria-label="github.com 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com</span></div><div class="screen"><div class="row" style="justify-content:flex-end"><span class="hl" data-n="8" style="display:inline-block"><span class="tag">👤</span></span></div><div class="menu" style="margin-left:auto"><span class="hl" data-n="9" style="display:inline-block"><div><b>dg-lunch-0123</b></div></span><div class="muted">Your profile</div><div class="muted">Your repositories</div><div class="muted">Sign out</div></div></div></figure></div></div></details><details><summary><span class="n">B</span>Streamlit 가입하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>새 탭에서 <a href="https://share.streamlit.io/" target="_blank" rel="noopener">share.streamlit.io</a>를 엽니다.</p><p><span class="num">2</span><b class="k">Continue to sign-in</b>을 누릅니다.</p></div><figure class="mock " aria-label="share.streamlit.io 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io</span></div><div class="screen"><div class="h">Streamlit Community Cloud</div><p class="muted">A place for the community to publicly share Streamlit apps and learn from each other!</p><span class="hl" data-n="2" style="display:inline-block"><span class="btn red">Continue to sign-in</span></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">3</span>처음이면 로그인 창 맨 아래의 <b class="k">Sign up</b>을 누릅니다.</p></div><figure class="mock"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io · 실제 화면</span></div><div class="screen"><img src="assets/img/streamlit-sign-in.png" alt="Streamlit 로그인 창. 맨 아래에 Sign up 링크가 있다." width="785" height="832" loading="lazy"></div></figure></div><div class="gstep"><div class="say"><p><span class="num">4</span>가입 방법 가운데 <b class="k">Continue with GitHub</b>를 누릅니다.</p><p><span class="num">5</span>GitHub 로그인 창이 나오면 A에서 만든 계정으로 로그인하고 <b class="k">Authorize</b>를 누릅니다.</p></div><figure class="mock"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io · 실제 화면</span></div><div class="screen"><img src="assets/img/streamlit-sign-up.png" alt="Streamlit 가입 창의 Continue with GitHub 버튼" width="745" height="404" loading="lazy"></div></figure></div><div class="gstep"><div class="say"><p><span class="num">6</span>처음 가입하면 정보 입력 양식이 나옵니다. <b class="k">Primary email</b>을 확인하고 필수 항목을 채웁니다.</p><p><span class="num">7</span>맨 아래 <b class="k">Continue</b>를 누릅니다.</p></div><figure class="mock " aria-label="share.streamlit.io/signup 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io/signup</span></div><div class="screen"><div class="h">Set up your account</div><div class="f"><label>Primary email</label><span class="hl" data-n="6" style="display:inline-block"><div class="box">내메일@gmail.com</div></span></div><div class="f"><label>First name</label><div class="box"></div></div><div class="f"><label>How will you use Streamlit?</label><div class="box">Learning</div></div><span class="hl" data-n="7" style="display:inline-block"><span class="btn red">Continue</span></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">8</span>왼쪽 위에 <b class="k">Workspaces</b>가 보이면 가입이 끝난 것입니다.</p></div><figure class="mock " aria-label="share.streamlit.io 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io</span></div><div class="screen"><div class="row"><span class="hl" data-n="8" style="display:inline-block"><span class="btn">Workspaces ▾</span></span><span class="muted" style="margin-left:auto">Create app</span></div><p class="muted" style="margin-top:14px">My apps</p></div></figure></div></div></details><details><summary><span class="n">C</span>Streamlit과 GitHub 연결하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>왼쪽 위 <b class="k">Workspaces</b>를 누릅니다.</p><p><span class="num">2</span><b class="k">Connect GitHub account</b>를 누릅니다.</p><p class="mini-note">처음부터 Workspaces 자리에 내 Username이 보이면 이 단계는 건너뜁니다.</p></div><figure class="mock " aria-label="share.streamlit.io 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io</span></div><div class="screen"><span class="hl" data-n="1" style="display:inline-block"><span class="btn">Workspaces ⚠ ▾</span></span><div class="menu" style="margin-top:10px"><span class="hl" data-n="2" style="display:inline-block"><div><b>Connect GitHub account</b></div></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">3</span>GitHub 권한 화면에서 계정 이름이 내 Username인지 확인합니다.</p><p><span class="num">4</span><b class="k">Authorize streamlit</b>을 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/login/oauth/authorize 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/login/oauth/authorize</span></div><div class="screen"><div class="h">Authorize Streamlit</div><p class="muted">Streamlit by streamlit wants to access your <b>dg-lunch-0123</b> account</p><span class="hl" data-n="3" style="display:inline-block"><span class="tag">dg-lunch-0123</span></span><div style="margin-top:12px"><span class="hl" data-n="4" style="display:inline-block"><span class="btn green">Authorize streamlit</span></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">5</span>Streamlit으로 돌아오면 왼쪽 위에 <b class="k">내 Username</b>이 보입니다.</p></div><figure class="mock " aria-label="share.streamlit.io 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io</span></div><div class="screen"><span class="hl" data-n="5" style="display:inline-block"><span class="btn">dg-lunch-0123 ▾</span></span><p class="muted" style="margin-top:14px">My apps</p></div></figure></div></div></details></div>
 
   <!-- 5 -->
-  <h2 id="first-app">5. 첫 앱: 하트 버튼 투표</h2>
-  <div class="menu-today" id="menuToday">
-    <div class="when" id="menuWhen">오늘 메뉴를 불러오는 중입니다.</div>
-    <div class="menu-grid" id="menuGrid"></div>
-  </div>
-
-  <ol class="steps">
-    <li><span class="st">① AI에게 요청하기</span>
-      <p>수업에서 사용하는 AI에 아래 요청을 붙여 넣으세요. 메뉴 목록은 오늘 메뉴로 자동으로 채워져 있습니다.</p>
-      <div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt1"></pre></div>
-      <details class="sample"><summary>② 기준 코드 (AI 답과 비교하기)</summary>
-        <div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre id="code1"></pre></div>
-        <div class="codewrap code"><span class="label">requirements.txt</span><button type="button" class="copy-btn">복사</button><pre>streamlit</pre></div>
-      </details>
-    </li>
-
-    <li><span class="st">② GitHub에 두 파일 만들기</span>
-      <ol>
-        <li><a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 만들기 ↗</a>에서 Repository name에 <code>lunch-app</code>을 적고 <b>Public</b>을 고른 뒤 <b>Create repository</b>를 누릅니다.</li>
-        <li>빈 저장소 화면의 <b>creating a new file</b>을 누릅니다. 파일 이름에 <code>app.py</code>를 적고 AI가 준 코드만 붙여 넣은 뒤 <b>Commit changes</b>를 두 번 누릅니다.</li>
-        <li><b>Add file → Create new file</b>을 누릅니다. 파일 이름 <code>requirements.txt</code>, 내용 <code>streamlit</code> 한 줄을 적고 <b>Commit changes</b>를 누릅니다.</li>
-      </ol>
-      <p class="ok">✓ 저장소 첫 화면에 <code>app.py</code>와 <code>requirements.txt</code>가 나란히 보입니다.</p>
-      <p class="mini-note">AI 답에서 <code>```python</code>과 <code>```</code> 줄, 설명 글은 붙여 넣지 않습니다.</p>
-    </li>
-
-    <li><span class="st">③ Streamlit에 배포하기</span>
-      <ol>
-        <li><a href="https://share.streamlit.io/" target="_blank" rel="noopener">Streamlit 작업 공간 ↗</a> 오른쪽 위 <b>Create app</b>을 누르고, 이미 만든 앱이 있는지 물으면 <b>Yup, I have an app</b>을 고릅니다.</li>
-        <li>세 칸을 채우고 <b>Deploy</b>를 누릅니다.</li>
-      </ol>
-      <dl class="fields">
-        <div><dt>Repository</dt><dd><code>내 Username/lunch-app</code></dd></div>
-        <div><dt>Branch</dt><dd><code>main</code></dd></div>
-        <div><dt>Main file path</dt><dd><code>app.py</code></dd></div>
-      </dl>
-      <p class="ok">✓ <code>.streamlit.app</code>으로 끝나는 내 앱 주소가 생기고, 메뉴와 하트 버튼이 보입니다. 짝에게 주소를 보내 하트를 눌러 보게 합니다.</p>
-      <p class="mini-note">저장소가 목록에 없으면 4절 3단계 연결과 Public 설정을 확인합니다.</p>
-    </li>
+  <h2 id="first-app">5. 세 줄짜리 첫 앱 배포하기</h2>
+  <div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import streamlit as st
+st.title("두근두근 급식실")
+st.write("오늘 우리 학교 점심")</pre></div>
+  <ol>
+    <li>GitHub에 <code>lunch-app</code> 저장소를 만들고, <code>app.py</code>에 위 세 줄을 넣어 저장합니다.</li>
+    <li>Streamlit에서 <b>Create app</b> → Repository <code>내 Username/lunch-app</code>, Branch <code>main</code>, Main file path <code>app.py</code> → <b>Deploy</b>.</li>
   </ol>
+  <p class="ok">✓ <code>.streamlit.app</code>으로 끝나는 주소에 “두근두근 급식실”과 “오늘 우리 학교 점심”이 보입니다.</p>
+  <div class="guide"><details><summary><span class="n">D</span>GitHub에 저장소 만들기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>새 탭에서 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>를 엽니다.</p><p><span class="num">2</span><b class="k">Owner</b>가 내 Username인지 봅니다.</p><p><span class="num">3</span><b class="k">Repository name</b>에 <code>lunch-app</code>을 적습니다.</p><p><span class="num">4</span>공개 범위는 <b class="k">Public</b>을 고릅니다.</p><p><span class="num">5</span>아래 <b class="k">Create repository</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/new 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/new</span></div><div class="screen"><div class="h">Create a new repository</div><div class="row"><span class="hl" data-n="2" style="display:inline-block"><div class="f" style="margin:0"><label>Owner</label><div class="box">dg-lunch-0123 ▾</div></div></span><span style="font-size:22px">/</span><span class="hl" data-n="3" style="display:inline-block"><div class="f" style="margin:0"><label>Repository name</label><div class="box">lunch-app</div></div></span></div><div style="margin:14px 0"><span class="hl" data-n="4" style="display:inline-block"><span class="btn">◉ Public</span></span><span class="btn muted">○ Private</span></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn green">Create repository</span></span></div></figure></div></div></details><details><summary><span class="n">E</span>app.py 파일 만들기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>빈 저장소 화면의 <b class="k">Quick setup</b> 아래 문장에서 <b class="k">creating a new file</b>을 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="h">dg-lunch-0123 / lunch-app</div><p><b>Quick setup</b></p><p class="muted">Get started by <span class="hl" data-n="1" style="display:inline-block"><span style="color:#0969da;font-weight:800">creating a new file</span></span> or uploading an existing file.</p></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span>파일 이름 칸에 <code>app.py</code>를 적습니다.</p><p><span class="num">3</span>아래 편집 칸에 세 줄을 붙여 넣습니다.</p><p><span class="num">4</span>오른쪽 위 <b class="k">Commit changes...</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/new/main 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/new/main</span></div><div class="screen"><div class="row">lunch-app / <span class="hl" data-n="2" style="display:inline-block"><span class="box" style="border:1px solid #c9ccd6;border-radius:6px;padding:4px 10px;background:#fff">app.py</span></span><span style="margin-left:auto"><span class="hl" data-n="4" style="display:inline-block"><span class="btn green">Commit changes...</span></span></span></div><div style="margin-top:12px"><span class="hl" data-n="3" style="display:inline-block"><div class="editor">import streamlit as st
+st.title("두근두근 급식실")
+st.write("오늘 우리 학교 점심")</div></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">5</span>작은 창이 뜨면 그대로 아래 <b class="k">Commit changes</b>를 한 번 더 누릅니다.</p><p><span class="num">6</span>저장소 첫 화면에 <code>app.py</code>가 보이면 됩니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="h">Commit changes</div><div class="f"><label>Commit message</label><div class="box">Create app.py</div></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn green">Commit changes</span></span><div style="margin-top:14px"><span class="hl" data-n="6" style="display:inline-block"><div class="file">📄 app.py</div></span></div></div></figure></div></div></details><details><summary><span class="n">F</span>Streamlit에 배포하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>Streamlit 작업 공간 오른쪽 위 <b class="k">Create app</b>을 누릅니다.</p></div><figure class="mock " aria-label="share.streamlit.io 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io</span></div><div class="screen"><div class="row"><span class="btn">dg-lunch-0123 ▾</span><span style="margin-left:auto"><span class="hl" data-n="1" style="display:inline-block"><span class="btn red">Create app</span></span></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span>이미 만든 앱이 있는지 물으면 <b class="k">Yup, I have an app</b>을 고릅니다.</p></div><figure class="mock " aria-label="share.streamlit.io/new 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io/new</span></div><div class="screen"><div class="h">Do you already have an app?</div><span class="hl" data-n="2" style="display:inline-block"><span class="btn ">Yup, I have an app</span></span><span class="btn ">Nope, create one from a template</span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">3</span><b class="k">Repository</b>에 <code>내 Username/lunch-app</code>을 고릅니다.</p><p><span class="num">4</span><b class="k">Branch</b>는 <code>main</code>입니다.</p><p><span class="num">5</span><b class="k">Main file path</b>에 <code>app.py</code>를 적습니다.</p><p><span class="num">6</span><b class="k">Deploy</b>를 누르고 1~2분 기다립니다.</p></div><figure class="mock " aria-label="share.streamlit.io/deploy 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">share.streamlit.io/deploy</span></div><div class="screen"><div class="h">Deploy an app</div><div class="f"><label>Repository</label><span class="hl" data-n="3" style="display:inline-block"><div class="box">dg-lunch-0123/lunch-app</div></span></div><div class="f"><label>Branch</label><span class="hl" data-n="4" style="display:inline-block"><div class="box">main</div></span></div><div class="f"><label>Main file path</label><span class="hl" data-n="5" style="display:inline-block"><div class="box">app.py</div></span></div><span class="hl" data-n="6" style="display:inline-block"><span class="btn red">Deploy</span></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">7</span>주소가 <code>.streamlit.app</code>으로 끝나는 화면에 두 문장이 보이면 배포가 끝난 것입니다.</p></div><figure class="mock " aria-label="dg-lunch-0123-lunch-app.streamlit.app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">dg-lunch-0123-lunch-app.streamlit.app</span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div></div></figure></div></div></details></div>
 
   <!-- 6 -->
-  <h2 id="image">6. 메뉴 그림 더하기</h2>
-  <ol class="steps">
-    <li><span class="st">① 같은 AI 대화에 이어서 요청하기</span>
-      <p>메뉴별 그림 주소가 들어 있습니다.</p>
-      <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt2"></pre></div>
-      <details class="sample"><summary>② 기준 코드 (AI 답과 비교하기)</summary>
-        <div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div>
-      </details>
-    </li>
-    <li><span class="st">② app.py만 고쳐서 다시 배포하기</span>
-      <ol>
-        <li>GitHub 저장소에서 <code>app.py</code>를 열고 연필 모양 <b>Edit</b>를 누릅니다.</li>
-        <li>내용을 모두 지우고 새 코드를 붙여 넣은 뒤 <b>Commit changes</b>를 누릅니다.</li>
-        <li>1분쯤 뒤 내 앱 주소를 새로고침합니다.</li>
-      </ol>
-      <p class="ok">✓ 같은 주소에서 메뉴 이름 옆에 그림이 보입니다.</p>
-    </li>
-  </ol>
-
-  <div class="callout warn">
-    <div class="h">🔎 해 보기</div>
-    <p>내 앱에서 하트를 몇 번 누른 뒤 새로고침하세요. 하트 수는 어떻게 될까요? 다음 시간에는 나이스에서 진짜 급식표를, 투표 서버에서 진짜 하트 수를 불러옵니다.</p>
-  </div>
+  <h2 id="submit">6. 과제 제출</h2>
+  <p>브라우저 주소창의 내 앱 주소를 복사해 구글 클래스룸 과제에 댓글로 답니다.</p>
+  <p class="ok">✓ 댓글에 <code>https://…streamlit.app</code> 주소가 있습니다.</p>
+  <div class="guide"><details><summary><span class="n">G</span>앱 주소 제출하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>내 앱 화면에서 브라우저 주소창을 누르고 주소 전체를 복사합니다.</p><p><span class="num">2</span>구글 클래스룸 과제를 열고 댓글 칸에 붙여 넣어 게시합니다.</p></div><figure class="mock " aria-label="https://dg-lunch-0123-lunch-app.streamlit.app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url"><span class="hl" data-n="1" style="display:inline-block"><span>https://dg-lunch-0123-lunch-app.streamlit.app</span></span></span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div></div></figure></div><div class="gstep"><div class="say"><p class="mini-note">짝의 화면에 파일 목록이 보이면 GitHub 주소를 복사한 것입니다. 앱 제목이 보이는 탭의 주소를 다시 복사합니다.</p></div><figure class="mock " aria-label="classroom.google.com 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">classroom.google.com</span></div><div class="screen"><div class="h">1차시 과제</div><div class="f"><label>수업 댓글 추가</label><span class="hl" data-n="2" style="display:inline-block"><div class="box">https://dg-lunch-0123-lunch-app.streamlit.app</div></span></div><span class="btn ">게시</span></div></figure></div></div></details></div>
 
   <h2>🎒 오늘의 체크</h2>
   <ul class="checklist">
     <li>좋아하는 메뉴에 하트를 보냈다.</li>
     <li>문제 정의를 클래스룸 댓글로 달았다.</li>
-    <li>짝이 내 앱 주소에서 하트 버튼을 눌렀다.</li>
-    <li>메뉴 그림을 더해 다시 배포했다.</li>
+    <li>세 줄짜리 앱을 배포했다.</li>
+    <li>앱 주소를 클래스룸 댓글로 제출했다.</li>
   </ul>
 
   <div class="pager">
     <a class="prev" href="index.html"><div class="dir">← 이전</div><div class="tt">목차</div></a>
-    <a class="next" href="lesson02.html"><div class="dir">다음 →</div><div class="tt">2차시 · 우리 학교 급식에 가장 자주 나온 반찬은?</div></a>
+    <a class="next" href="lesson02.html"><div class="dir">다음 →</div><div class="tt">2차시 · 바이브 코딩으로 하트 투표 앱 만들기</div></a>
   </div>
 </main>
 </div>
 <footer class="foot">두근두근 급식실 · 학생용 웹 교재</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://greatsong.github.io/screens/meal-dishes.js?v=20261201d"></script>
-<script src="https://greatsong.github.io/screens/meal-icons.js?v=20261201d"></script>
 <script src="assets/lesson01.js"></script>
 <script src="assets/copy.js"></script>
 <script src="assets/check.js"></script>

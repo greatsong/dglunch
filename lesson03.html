@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3차시 · 우리 반 투표를 어디에 남겨 둘까? · 두근두근 급식실</title>
+<title>3차시 · API로 우리 학교 급식 불러오기 · 두근두근 급식실</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/book.css">
@@ -15,171 +15,189 @@
   <a class="home" href="index.html">← 목차</a>
   <span class="badge">학생용</span>
 </div></div>
-
 <div class="wrap">
 <main>
-  <span class="eyebrow">공통 · 3차시 · 구글 시트</span>
-  <h1>우리 반 투표를 <span class="a">어디에 남겨 둘까?</span></h1>
+  <span class="eyebrow">공통 · 3차시 · API</span>
+  <h1>API로 <span class="a">우리 학교 급식 불러오기</span></h1>
   <div class="under"></div>
-
-  <div class="make-banner">
-    <div class="t">🎯 오늘 하는 것</div>
-    <ul>
-      <li>구글 시트와 Apps Script로 내 투표 저장소를 만듭니다.</li>
-      <li>저장소 주소를 Streamlit Secrets에 넣고, 하트 버튼이 시트에 저장되게 고칩니다.</li>
-      <li>참가 코드로 한 사람이 하루에 한 번만 투표하게 합니다.</li>
-    </ul>
-  </div>
-
-  <nav class="jump" aria-label="3차시 순서">
-    <a href="#why">0. 시작</a><a href="#sheet">1. 시트 만들기</a><a href="#deploy">2. 웹 앱 배포</a><a href="#secrets">3. Secrets</a><a href="#save">4. 시트에 저장</a><a href="#once">5. 한 사람 한 표</a><a href="#judge">6. 판단</a>
-  </nav>
-
-  <h2 id="why">0. 내 앱의 하트는 어디로 갔을까?</h2>
-  <p>내 앱에서 하트를 누르고 새로고침해 보세요. 짝에게 내 앱 주소를 열게 해서 짝의 화면에도 내 하트가 보이는지 확인합니다.</p>
-  <p class="ok">✓ 하트가 0으로 돌아가고, 짝의 화면에는 내 하트가 보이지 않습니다. 오늘은 하트를 시트에 남깁니다.</p>
-
-  <h2 id="sheet">1. 구글 시트와 Apps Script 만들기</h2>
-  <div class="setup">
-  <details open>
-    <summary><span class="n">1</span>시트에 코드 붙여 넣기</summary>
-    <div class="body">
-      <ol>
-        <li><a href="https://sheets.new" target="_blank" rel="noopener">sheets.new ↗</a>로 새 시트를 만들고 이름을 <b>급식 투표</b>로 바꿉니다.</li>
-        <li>메뉴 <b>확장 프로그램 → Apps Script</b>를 누릅니다.</li>
-        <li>편집기의 내용을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장(💾)합니다.</li>
-      </ol>
-      <details class="sample" open><summary>Code.gs</summary>
-        <div class="codewrap code"><span class="label">Code.gs</span><button type="button" class="copy-btn">복사</button><pre>// 두근두근 급식실 · 내 투표 저장소 (구글 시트의 Apps Script에 붙여 넣는다)
-const VOTE = '투표';
-const CODE = '참가코드';
-
-function sheet_(name, header) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = ss.getSheetByName(name);
-  if (!sh) {
-    sh = ss.insertSheet(name);
-    sh.appendRow(header);
-  }
-  return sh;
-}
-
-function json_(data) {
-  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
-}
-
-// 처음 한 번 실행한다: 참가 코드 30개를 '참가코드' 시트에 만든다(이름·학번은 저장하지 않는다)
-function makeCodes() {
-  const sh = sheet_(CODE, ['참가 코드']);
-  const letters = 'BCDFGHJKLMNPQRSTVWXZ';
-  for (let i = 0; i &lt; 30; i++) {
-    let code = '';
-    for (let j = 0; j &lt; 4; j++) code += letters[Math.floor(Math.random() * letters.length)];
-    sh.appendRow([code]);
-  }
-}
-
-// 읽기: ?date=20261201 이면 그날 메뉴별 하트 수
-function doGet(e) {
-  const day = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.date) || '';
-  const rows = sheet_(VOTE, ['시각', '날짜', '메뉴', '참가 코드']).getDataRange().getValues().slice(1);
-  const counts = {};
-  rows.forEach(function (r) {
-    if (!day || String(r[1]) === day) counts[r[2]] = (counts[r[2]] || 0) + 1;
-  });
-  return json_({ ok: true, counts: counts });
-}
-
-// 쓰기: {"date": "20261201", "menu": "제육볶음", "code": "BKQT"}
-function doPost(e) {
-  const body = JSON.parse(e.postData.contents);
-  const day = String(body.date || '');
-  const menu = String(body.menu || '');
-  const code = String(body.code || '').trim().toUpperCase();
-  const codes = sheet_(CODE, ['참가 코드']).getDataRange().getValues().slice(1).map(function (r) { return String(r[0]); });
-  if (codes.indexOf(code) &lt; 0) return json_({ ok: false, error: '없는 참가 코드입니다.' });
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const sh = sheet_(VOTE, ['시각', '날짜', '메뉴', '참가 코드']);
-    const used = sh.getDataRange().getValues().slice(1).some(function (r) { return String(r[1]) === day &amp;&amp; String(r[3]) === code; });
-    if (used) return json_({ ok: false, error: '이 참가 코드는 오늘 이미 투표했습니다.' });
-    sh.appendRow([new Date(), day, menu, code]);
-    return json_({ ok: true });
-  } finally {
-    lock.releaseLock();
-  }
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>나이스 급식 API의 요청 주소를 읽고 브라우저로 열어 봅니다.</li><li>내 앱에서 급식 데이터를 불러와 오늘 메뉴를 꺼냅니다.</li><li>날짜별 급식 화면과 자주 나온 메뉴 화면을 만들어 배포합니다.</li></ul></div>
+  <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 3차시)</p>
+  <nav class="jump" aria-label="3차시 순서"><a href="#s1">1. API란 무엇일까</a><a href="#s2">2. 요청 주소 읽기</a><a href="#s3">3. 브라우저로 응답 열기</a><a href="#s4">4. 앱에서 원본 보기</a><a href="#s5">5. 오늘 메뉴 꺼내기</a><a href="#s6">6. 날짜를 골라 보기</a><a href="#s7">7. 자주 나온 메뉴</a></nav>
+  <h2 id="s1">1. API란 무엇일까</h2>
+<p><b>API</b>는 관공서 민원창구와 같습니다. 정해진 주소로 요청하면 정해진 양식(JSON)으로 답이 옵니다.</p>
+<table class="daymap"><thead><tr><th>민원창구</th><th>API</th></tr></thead><tbody><tr><td>창구 주소</td><td>요청 주소</td></tr><tr><td>신청서에 적는 조건</td><td>요청변수</td></tr><tr><td>돌려받는 서류</td><td>응답(JSON)</td></tr></tbody></table>
+<p class="mini-note">나이스 급식 API는 인증키 없이도 한 번에 5건까지 답합니다. 오늘은 키 없이 진행합니다.</p><h2 id="s2">2. 요청 주소 읽기</h2>
+<div class="codewrap code"><span class="label">요청 주소의 구성</span><button type="button" class="copy-btn">복사</button><pre>https://open.neis.go.kr/hub/mealServiceDietInfo   ← 어디에: 요청 주소
+?Type=json                                        ← 응답 형식 (빠지면 XML로 온다)
+&amp;ATPT_OFCDC_SC_CODE=B10                           ← 교육청: 서울
+&amp;SD_SCHUL_CODE=7010073                            ← 학교: 당곡고
+&amp;MMEAL_SC_CODE=2                                  ← 식사: 중식
+&amp;MLSV_YMD=20261201                                ← 날짜: 하이픈 없는 여덟 자리</pre></div>
+<p>주소 한 줄이 곧 요청입니다. 날짜 값만 바꾸면 그날 급식이 옵니다.</p><h2 id="s3">3. 브라우저로 응답 열기</h2>
+<p><a id="neisLink" href="#" target="_blank" rel="noopener">오늘 당곡고 중식 응답 열기 ↗</a>를 눌러 아래와 비교합니다.</p>
+<div class="codewrap code"><span class="label">응답 (일부)</span><button type="button" class="copy-btn">복사</button><pre>{
+  "mealServiceDietInfo": [
+    { "head": [ { "list_total_count": 1 } ] },
+    { "row": [
+        {
+          "SCHUL_NM": "당곡고등학교",
+          "MLSV_YMD": "20261201",
+          "DDISH_NM": "친환경칼슘기장밥 &lt;br/&gt;아욱된장국 (5.6)&lt;br/&gt;부추무침 (5.6.13)&lt;br/&gt;제육볶음 (5.6.10.13)&lt;br/&gt;…",
+          "CAL_INFO": "752.8 Kcal"
+        }
+    ] }
+  ]
 }</pre></div>
-      </details>
-    </div>
-  </details>
-  <details>
-    <summary><span class="n">2</span>참가 코드 만들기</summary>
-    <div class="body">
-      <ol>
-        <li>편집기 위쪽 함수 목록에서 <code>makeCodes</code>를 고르고 <b>실행</b>을 누릅니다.</li>
-        <li><b>권한 검토</b> → 내 계정 → <b>고급</b> → <b>(안전하지 않음)으로 이동</b> → <b>허용</b>을 누릅니다. 내가 만든 코드라서 나오는 경고입니다.</li>
-      </ol>
-      <p class="ok">✓ 시트에 <b>참가코드</b> 탭이 생기고 네 글자 코드 30개가 보입니다.</p>
-    </div>
-  </details>
-  </div>
+<p>그날 메뉴 전체가 <code>DDISH_NM</code> 한 칸에 <code>&lt;br/&gt;</code>로 이어져 옵니다. 메뉴 뒤 괄호 속 숫자는 알레르기 번호입니다.</p>
+<p class="ok">✓ 내 화면의 응답에서 <code>DDISH_NM</code>을 찾았습니다.</p><h2 id="s4">4. 앱에서 원본 보기</h2>
+<p>아래 코드로 <code>app.py</code>를 통째로 바꾸고, 저장소에 <code>requirements.txt</code>를 만들어 <code>requests</code> 한 줄을 적습니다.</p>
+<div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import streamlit as st
+import requests
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-  <h2 id="deploy">2. 웹 앱으로 배포하기</h2>
-  <ol class="steps">
-    <li><span class="st">배포</span>
-      <ol>
-        <li>Apps Script 오른쪽 위 <b>배포 → 새 배포</b>를 누르고, 유형 선택(⚙)에서 <b>웹 앱</b>을 고릅니다.</li>
-        <li><b>다음 사용자 인증 정보로 실행</b>은 <b>나</b>, <b>액세스 권한이 있는 사용자</b>는 <b>모든 사용자</b>로 고르고 <b>배포</b>를 누릅니다.</li>
-        <li><b>웹 앱 URL</b>을 복사합니다.</li>
-      </ol>
-      <p class="ok">✓ 복사한 주소를 새 탭에서 열면 <code>{"ok": true, "counts": {}}</code>가 보입니다.</p>
-      <p class="mini-note">학교 계정에서 <b>모든 사용자</b>가 보이지 않으면 개인 구글 계정으로 1절부터 다시 만듭니다. 코드를 고친 뒤에는 <b>배포 관리 → 수정(연필) → 새 버전</b>으로 다시 배포해야 반영됩니다.</p>
-    </li>
-  </ol>
+st.title("🍱 나이스 급식 원본 JSON 보기")
 
-  <h2 id="secrets">3. 저장소 주소를 Secrets에 넣기</h2>
-  <p>이 주소를 아는 사람은 누구나 내 시트에 쓸 수 있습니다. GitHub에 올리는 <code>app.py</code>에 적지 않고 Streamlit의 <b>Secrets</b>에 보관합니다.</p>
-  <ol>
-    <li><a href="https://share.streamlit.io/" target="_blank" rel="noopener">Streamlit 작업 공간 ↗</a>에서 내 앱 오른쪽 <b>⋮ → Settings → Secrets</b>를 엽니다.</li>
-    <li>아래처럼 적고 따옴표 안을 내 웹 앱 URL로 바꾼 뒤 <b>Save changes</b>를 누릅니다.</li>
-  </ol>
-  <div class="codewrap code"><span class="label">Secrets</span><button type="button" class="copy-btn">복사</button><pre>SHEET_URL = "https://script.google.com/macros/s/내_웹_앱_주소/exec"</pre></div>
+# 한국 시간 기준 오늘 날짜를 여덟 자리(예: 20261201)로 만들기
+# (배포 서버의 시계는 외국 기준이라 한국 시간을 콕 집어 줘야 함)
+today = datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y%m%d")
 
-  <h2 id="save">4. 하트를 시트에 저장하기</h2>
-  <ol class="steps">
-    <li><span class="st">① 같은 AI 대화에 이어서 요청하기</span>
-      <div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>app.py의 하트 버튼을 바꿔서 투표가 내 구글 시트에 저장되게 해 줘.
-- 저장소 주소는 st.secrets["SHEET_URL"]에 있어. 코드에 주소를 적지 마.
-- 읽기: GET 주소?date=YYYYMMDD → {"ok": true, "counts": {"메뉴": 하트 수, ...}}
-- 쓰기: POST 주소에 JSON {"date": "YYYYMMDD", "menu": "메뉴", "code": "참가 코드"} → {"ok": true} 또는 {"ok": false, "error": "까닭"}
-- 메뉴 위에 참가 코드 입력칸을 두고, 버튼에는 시트에 저장된 하트 수를 보여 줘.
-- 참가 코드가 비어 있으면 경고를, 저장에 실패하면 error 내용을 보여 줘. 성공하면 하트 수를 다시 불러와 줘.
-- 읽기 결과는 st.cache_data로 10초만 저장해 줘. 아래 대시보드는 그대로 둬.
-고친 app.py 전체를 보여 줘.</pre></div>
-      <details class="sample"><summary>② 기준 코드 (AI 답과 비교하기)</summary>
-        <div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
-from collections import Counter
+url = "https://open.neis.go.kr/hub/mealServiceDietInfo"
+params = {
+    "Type": "json",
+    "ATPT_OFCDC_SC_CODE": "B10",   # 서울특별시교육청
+    "SD_SCHUL_CODE": "7010073",    # 당곡고등학교
+    "MMEAL_SC_CODE": "2",          # 중식
+    "MLSV_YMD": today,
+}
+response = requests.get(url, params=params)
+st.write("상태코드:", response.status_code)
+st.json(response.json())           # 응답 JSON을 접었다 펼 수 있게 표시</pre></div>
+<div class="codewrap code"><span class="label">requirements.txt</span><button type="button" class="copy-btn">복사</button><pre>requests</pre></div>
+<p class="ok">✓ 앱 화면에 상태코드 200과 펼쳐지는 JSON이 보입니다.</p><h2 id="s5">5. 오늘 메뉴 꺼내기</h2>
+<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 아래 코드로 <code>app.py</code>를 통째로 바꿉니다.</p>
+<div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
 from datetime import datetime, timedelta, timezone
 
-import pandas as pd
 import requests
 import streamlit as st
 
 NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo"
-VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes"
 KST = timezone(timedelta(hours=9))
-now = datetime.now(KST)
-today = now.strftime("%Y%m%d")
+today = datetime.now(KST).strftime("%Y%m%d")
 
 
-def clean(text):
+@st.cache_data(ttl=3600)
+def get_menus(day):
+    params = {
+        "Type": "json",
+        "ATPT_OFCDC_SC_CODE": "B10",
+        "SD_SCHUL_CODE": "7010073",
+        "MMEAL_SC_CODE": "2",
+        "MLSV_YMD": day,
+    }
+    data = requests.get(NEIS, params=params, timeout=10).json()
+    if "mealServiceDietInfo" not in data:
+        return []
+    text = data["mealServiceDietInfo"][1]["row"][0]["DDISH_NM"]
     menus = []
     for item in text.split("&lt;br/&gt;"):
         name = re.sub(r"\([0-9.\s]*\)", "", item).strip()
         if name:
             menus.append(name)
     return menus
+
+
+st.title("두근두근 급식실")
+menus = get_menus(today)
+
+if not menus:
+    st.info("오늘은 급식이 없습니다.")
+else:
+    st.write("오늘 점심에서 좋아하는 메뉴에 하트를 눌러 주세요.")
+    if "hearts" not in st.session_state:
+        st.session_state.hearts = {}
+    for menu in menus:
+        st.session_state.hearts.setdefault(menu, 0)
+        left, right = st.columns([3, 1])
+        left.write(menu)
+        if right.button(f"❤️ {st.session_state.hearts[menu]}", key=menu):
+            st.session_state.hearts[menu] += 1
+            st.rerun()</pre></div>
+<p class="ok">✓ 코드에 메뉴 이름을 적지 않았는데도 오늘 메뉴와 하트 버튼이 보입니다.</p><h2 id="s6">6. 날짜를 골라 보기</h2>
+<p>이번에는 문서를 붙여 AI에게 주문합니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>스트림릿 앱(app.py)을 만들어 줘. 스트림릿 클라우드에 올릴 거야.
+아래에 나이스 문서에서 복사한 내용을 붙였어. 인증키 없이 사용해.
+- 날짜를 달력에서 고르면 당곡고등학교의 그날 중식 메뉴를 카드로 보여 줘.
+- 날짜의 기본값은 한국 시간 기준 오늘로 해 줘(배포 서버 시계는 한국 시간이 아니야).
+- 메뉴 뒤 괄호 속 알레르기 번호는 떼고, 칼로리도 함께 보여 줘.
+- 급식이 없는 날은 오류 대신 안내 문구를 보여 줘.
+- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘.
+
+──── 아래는 나이스 교육정보 개방 포털 문서에서 복사한 부분 ────
+[급식식단정보] 요청 주소: https://open.neis.go.kr/hub/mealServiceDietInfo
+요청변수: Type=json · ATPT_OFCDC_SC_CODE=B10(서울시교육청) · SD_SCHUL_CODE=7010073(당곡고등학교) ·
+  MMEAL_SC_CODE=2(중식) · MLSV_YMD(하루) 또는 MLSV_FROM_YMD, MLSV_TO_YMD(기간), 날짜는 하이픈 없는 여덟 자리
+응답 구조: mealServiceDietInfo의 두 번째 상자 안 row 목록에 날짜별로
+  MLSV_YMD(급식일) · DDISH_NM(메뉴 전체 - &lt;br/&gt;로 구분되고, 메뉴 뒤 괄호 숫자는 알레르기 번호) · CAL_INFO(칼로리)
+  ※ 조회 데이터가 없으면 mealServiceDietInfo가 없고 RESULT의 CODE가 INFO-200이다.
+  ※ 인증키가 없으면 한 번에 5건까지만 온다.</pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import requests
+import streamlit as st
+
+st.title("🍱 날짜별 우리 학교 급식")
+
+# 날짜의 기본값은 한국 시간 기준 오늘
+today = datetime.now(ZoneInfo("Asia/Seoul")).date()
+picked = st.date_input("날짜를 고르세요", value=today)
+ymd = picked.strftime("%Y%m%d")
+
+url = "https://open.neis.go.kr/hub/mealServiceDietInfo"
+params = {
+    "Type": "json",
+    "ATPT_OFCDC_SC_CODE": "B10",   # 서울특별시교육청
+    "SD_SCHUL_CODE": "7010073",    # 당곡고등학교
+    "MMEAL_SC_CODE": "2",          # 중식
+    "MLSV_YMD": ymd,
+}
+data = requests.get(url, params=params, timeout=10).json()
+
+if "mealServiceDietInfo" not in data:
+    # 주말·방학처럼 급식이 없으면 RESULT의 CODE가 INFO-200
+    st.info("이날은 급식 정보가 없습니다.")
+else:
+    row = data["mealServiceDietInfo"][1]["row"][0]
+    # 메뉴 전체가 &lt;br/&gt;로 이어진 한 덩어리 → 낱개로 나누고 알레르기 번호 떼기
+    dishes = [re.sub(r"\s*\([0-9.\s]+\)", "", d).strip() for d in row["DDISH_NM"].split("&lt;br/&gt;") if d.strip()]
+    st.metric("칼로리", row["CAL_INFO"])
+    cols = st.columns(3)
+    for i, dish in enumerate(dishes):
+        with cols[i % 3].container(border=True):
+            st.write(dish)</pre></div></details>
+<p class="ok">✓ 날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.</p><h2 id="s7">7. 자주 나온 메뉴</h2>
+<div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 이번에는 app.py를 ‘최근 4주 동안 자주 나온 메뉴’ 화면으로 바꿔 줘.
+- 인증키 없이는 한 번에 5일치까지만 오니까 MLSV_FROM_YMD, MLSV_TO_YMD로 1주씩 나누어 4번 받아 줘.
+- 같은 날 같은 메뉴는 하루로 세고, 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘.
+- 급식이 있었던 날 수를 큰 숫자 카드로 보여 줘.
+- 메뉴를 하나 고르면 4주 중 며칠 나왔는지 보여 줘.
+- app.py 전체 코드를 한 번에 줘.</pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
+from collections import Counter
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import requests
+import streamlit as st
+
+st.title("🥇 최근 4주 동안 자주 나온 메뉴")
+
+URL = "https://open.neis.go.kr/hub/mealServiceDietInfo"
+now = datetime.now(ZoneInfo("Asia/Seoul"))
 
 
 @st.cache_data(ttl=3600)
@@ -192,118 +210,49 @@ def get_meals(start, end):
         "MLSV_FROM_YMD": start,
         "MLSV_TO_YMD": end,
     }
-    data = requests.get(NEIS, params=params, timeout=10).json()
+    data = requests.get(URL, params=params, timeout=10).json()
     if "mealServiceDietInfo" not in data:
         return {}
-    return {row["MLSV_YMD"]: clean(row["DDISH_NM"]) for row in data["mealServiceDietInfo"][1]["row"]}
+    meals = {}
+    for row in data["mealServiceDietInfo"][1]["row"]:
+        dishes = [re.sub(r"\s*\([0-9.\s]+\)", "", d).strip() for d in row["DDISH_NM"].split("&lt;br/&gt;") if d.strip()]
+        meals[row["MLSV_YMD"]] = dishes
+    return meals
 
 
-@st.cache_data(ttl=30)
-def get_votes():
-    return requests.get(VOTES, timeout=10).json()
-
-
-st.title("두근두근 급식실")
-
-# 1. 오늘 메뉴와 하트 버튼 (투표는 내 구글 시트에 저장)
-SHEET_URL = st.secrets["SHEET_URL"]
-
-
-@st.cache_data(ttl=10)
-def get_my_hearts(day):
-    return requests.get(SHEET_URL, params={"date": day}, timeout=10).json()["counts"]
-
-
-menus = get_meals(today, today).get(today, [])
-if not menus:
-    st.info("오늘은 급식이 없습니다.")
-else:
-    st.write("참가 코드를 넣고 좋아하는 메뉴 하나에 하트를 눌러 주세요. 하루에 한 번만 투표할 수 있습니다.")
-    code = st.text_input("참가 코드")
-    hearts = get_my_hearts(today)
-    for menu in menus:
-        left, right = st.columns([3, 1])
-        left.write(menu)
-        if right.button(f"❤️ {hearts.get(menu, 0)}", key=menu):
-            if not code:
-                st.warning("참가 코드를 먼저 넣어 주세요.")
-            else:
-                result = requests.post(SHEET_URL, json={"date": today, "menu": menu, "code": code}, timeout=10).json()
-                if result["ok"]:
-                    get_my_hearts.clear()
-                    st.rerun()
-                else:
-                    st.error(result["error"])
-
-# 2. 우리 학교 하트 대시보드
-votes = get_votes()
-st.header("우리 학교 하트")
-today_hearts = votes["days"].get(today, {})
-if today_hearts:
-    df = pd.DataFrame(today_hearts.items(), columns=["메뉴", "하트"]).sort_values("하트", ascending=False)
-    st.bar_chart(df, x="메뉴", y="하트", horizontal=True)
-else:
-    st.info("오늘은 아직 하트가 없습니다.")
-st.subheader("역대 인기 메뉴 TOP 10")
-best = pd.DataFrame(votes["best"]["list"]).rename(columns={"k": "메뉴", "n": "하트"}).head(10)
-st.bar_chart(best, x="메뉴", y="하트", horizontal=True)
-
-# 3. 최근 4주 동안 자주 나온 메뉴
-st.header("최근 4주 동안 자주 나온 메뉴")
+# 인증키 없이는 한 번에 5일치까지만 오므로 1주씩 4번 나누어 받는다
 meals = {}
 for week in range(4):
     end = now - timedelta(days=7 * week)
     start = end - timedelta(days=6)
     meals.update(get_meals(start.strftime("%Y%m%d"), end.strftime("%Y%m%d")))
-count = Counter(menu for day_menus in meals.values() for menu in set(day_menus))
+
+# 같은 날 같은 메뉴는 하루로 센다
+count = Counter(dish for dishes in meals.values() for dish in set(dishes))
 top = pd.DataFrame(count.most_common(10), columns=["메뉴", "나온 날"])
-st.caption(f"급식이 있었던 날 {len(meals)}일")
+
+st.metric("급식이 있었던 날", f"{len(meals)}일")
 st.bar_chart(top, x="메뉴", y="나온 날", horizontal=True)
-favorite = st.selectbox("내가 좋아하는 메뉴", sorted(count))
-st.write(f"{favorite}: 최근 4주 중 {count[favorite]}일 나왔습니다.")</pre></div>
-      </details>
-    </li>
-    <li><span class="st">② 고쳐서 다시 배포하기</span>
-      <p>GitHub에서 <code>app.py</code>를 바꿔 커밋하고, 1분 뒤 앱을 새로고침합니다.</p>
-      <p class="ok">✓ 참가 코드를 넣고 하트를 누르면 시트의 <b>투표</b> 탭에 한 줄이 생기고, 새로고침해도 하트 수가 남아 있습니다.</p>
-      <p class="mini-note"><code>KeyError: SHEET_URL</code>이 보이면 3절의 Secrets 이름과 따옴표를 확인합니다.</p>
-    </li>
-  </ol>
 
-  <h2 id="once">5. 한 사람 한 표 시험하기</h2>
-  <ol>
-    <li>참가코드 탭의 코드 하나를 짝에게 알려 주고, 짝이 내 앱 주소에서 하트를 누르게 합니다.</li>
-    <li>짝이 같은 코드로 다른 메뉴를 한 번 더 누르게 합니다.</li>
-    <li>목록에 없는 코드(예: <code>AAAA</code>)로도 눌러 봅니다.</li>
-  </ol>
-  <p class="ok">✓ 두 번째 투표와 없는 코드는 거부되고, 투표 탭에는 첫 투표 한 줄만 남습니다.</p>
-
-  <h2 id="judge">6. 무엇을 한 건으로 세었나</h2>
-  <p>내 시트의 투표 탭을 보고 구글 클래스룸 댓글로 답하세요.</p>
-  <div class="codewrap prompt"><span class="label">클래스룸 댓글</span><button type="button" class="copy-btn">복사</button><pre>1. 우리 앱은 무엇을 한 표로 세는가? 
-2. 시트에 저장하지 않은 정보와 그 까닭: 
-3. 참가 코드가 있어도 한 사람이 두 번 투표할 수 있는 방법과 막는 방법: </pre></div>
-
-  <div class="callout warn">
-    <div class="h">🔎 다음 시간</div>
-    <p>1차시 클래스룸 댓글로 모은 문제 가운데 하나를 골라 팀을 꾸립니다. 오늘까지 익힌 API, 시트 저장, 배포를 팀 앱에 사용합니다.</p>
-  </div>
-
+favorite = st.selectbox("메뉴를 고르면 며칠 나왔는지 보여 줍니다", sorted(count))
+st.write(f"{favorite}: 최근 4주 중 {count[favorite]}일")</pre></div></details>
+<p class="ok">✓ 최근 4주 동안 자주 나온 메뉴 TOP 10 막대그래프가 보입니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist">
-    <li>Apps Script 웹 앱 URL을 열어 <code>"ok": true</code>를 확인했다.</li>
-    <li>저장소 주소를 코드가 아니라 Secrets에 넣었다.</li>
-    <li>내 앱의 하트가 시트에 저장되고 새로고침해도 남는다.</li>
-    <li>같은 참가 코드의 두 번째 투표가 거부되는 것을 확인했다.</li>
-  </ul>
-
+  <ul class="checklist"><li>요청 주소를 브라우저로 열어 DDISH_NM을 찾았다.</li><li>내 앱에서 급식 JSON을 불러왔다.</li><li>날짜별 급식 화면을 배포했다.</li><li>자주 나온 메뉴 화면을 배포했다.</li></ul>
   <div class="pager">
-    <a class="prev" href="lesson02.html"><div class="dir">← 이전</div><div class="tt">2차시 · 우리 학교 급식에 가장 자주 나온 반찬은?</div></a>
-    <a class="next" href="lesson04.html"><div class="dir">다음 →</div><div class="tt">4차시 · 어떤 문제를 골라 누구를 돕고, 첫 화면에는 무엇이 필요할까?</div></a>
+    <a class="prev" href="lesson02.html"><div class="dir">← 이전</div><div class="tt">2차시 · 바이브 코딩으로 하트 투표 앱 만들기</div></a>
+    <a class="next" href="lesson04.html"><div class="dir">다음 →</div><div class="tt">4차시 · 구글 시트에 하트 저장하기</div></a>
   </div>
 </main>
 </div>
 <footer class="foot">두근두근 급식실 · 학생용 웹 교재</footer>
+<script>
+(function () {
+  var d = new Date(Date.now() + 9 * 3600000);
+  var k = d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
+  document.getElementById('neisLink').href = 'https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&ATPT_OFCDC_SC_CODE=B10&SD_SCHUL_CODE=7010073&MMEAL_SC_CODE=2&MLSV_YMD=' + k;
+})();
+</script>
 <script src="assets/copy.js"></script>
 <script src="assets/check.js"></script>
 </body>
