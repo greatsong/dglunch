@@ -143,7 +143,7 @@ L5 = page(5, "프로젝트 시작", [
     "파일 이름 칸에 <code>pages/1_날짜별_급식.py</code>를 적습니다. <code>pages/</code>까지 적으면 폴더가 저절로 만들어집니다.",
     "3차시 ‘날짜를 골라 보기’ 코드를 붙여 넣고 <b>Commit changes</b>를 누릅니다.",
     "같은 방법으로 <code>pages/2_자주_나온_메뉴.py</code>도 만듭니다.")}
-{table(["파일", "앱 왼쪽 메뉴에 보이는 이름"], [["<code>app.py</code>", "app (첫 화면)"], ["<code>pages/1_날짜별_급식.py</code>", "날짜별 급식"], ["<code>pages/2_자주_나온_메뉴.py</code>", "자주 나온 메뉴"]])}
+{table(["파일", "앱 왼쪽 메뉴에 보이는 이름"], [["<code>main.py</code>", "main (첫 화면)"], ["<code>pages/1_날짜별_급식.py</code>", "날짜별 급식"], ["<code>pages/2_자주_나온_메뉴.py</code>", "자주 나온 메뉴"]])}
 {ok("앱 왼쪽 메뉴에서 페이지를 바꿀 수 있습니다.")}
 {note("파일 이름 앞의 숫자는 메뉴 순서이고, 밑줄(_)은 메뉴에서 빈칸으로 보입니다.")}'''),
     ("GitHub Pages로 안내 페이지 만들기", f'''
@@ -193,17 +193,17 @@ L6 = page(6, "만들기", [
     "4차시처럼 웹 앱으로 배포하고 URL을 복사합니다.")}
 {sample("Code.gs (참가 코드 포함)", code("Code.gs", code_of("examples/sheet/Code_v2.gs")))}'''),
     ("기본 예제로 팀 앱 배포", f'''
-{ol("우리 갈래의 기본 예제를 팀 저장소의 <code>app.py</code>로 만들고, <code>requirements.txt</code>에 <code>requests</code>를 적어 커밋합니다.",
-    "Streamlit에서 <b>Create app</b> → 팀 저장소와 <code>app.py</code>를 고릅니다.",
+{ol("우리 갈래의 기본 예제를 팀 저장소의 <code>main.py</code>로 만들고, <code>requirements.txt</code>에 <code>requests</code>를 적어 커밋합니다.",
+    "Streamlit에서 <b>Create app</b> → 팀 저장소와 <code>main.py</code>를 고릅니다.",
     "<b>Advanced settings → Secrets</b>에 <code>SHEET_URL = &quot;…/exec&quot;</code>를 넣고 <b>Deploy</b>를 누릅니다.")}
-{sample("식단 팀 · 반찬 월드컵", code("app.py", code_of("examples/team/worldcup.py")))}
-{sample("배식 팀 · 담는 방식별 안내", code("app.py", code_of("examples/team/portion.py")))}
-{sample("자유 팀 · 날짜별 메뉴 보기", code("app.py", code_of("examples/team/menu_by_date.py")))}
+{sample("식단 팀 · 반찬 월드컵", code("main.py", code_of("examples/team/worldcup.py")))}
+{sample("배식 팀 · 담는 방식별 안내", code("main.py", code_of("examples/team/portion.py")))}
+{sample("자유 팀 · 날짜별 메뉴 보기", code("main.py", code_of("examples/team/menu_by_date.py")))}
 {ok("팀 앱 주소에서 기본 예제가 열립니다.")}'''),
     ("우리 팀 기능 붙이기", f'''
 <p>5차시 종이 시안의 버튼 하나만 요청합니다.</p>
-<p>프롬프트 아래에 지금 팀 저장소의 <code>app.py</code> 코드를 붙여 함께 보냅니다.</p>
-{prompt("① 프롬프트", "아래에 붙인 app.py의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘. 저장소 주소는 Streamlit Secrets의 SHEET_URL이야. app.py 전체 코드를 한 번에 줘.")}
+<p>프롬프트 아래에 지금 팀 저장소의 <code>main.py</code> 코드를 붙여 함께 보냅니다.</p>
+{prompt("① 프롬프트", "아래에 붙인 main.py의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘. 저장소 주소는 Streamlit Secrets의 SHEET_URL이야. main.py 전체 코드를 한 번에 줘.")}
 {ok("기존 기능과 새 기능이 모두 열립니다.")}'''),
     ("참가 코드로 한 번만", f'''
 <p>식단 팀과 배식 팀이 합니다. 자유 팀은 제출 기능을 붙였을 때 합니다.</p>
@@ -232,8 +232,8 @@ L7 = page(7, "측정하고 배우기", [
 {ol("짝 모둠과 과제 카드를 바꿉니다.", "만든 모둠은 설명하지 않고 지켜봅니다.", "멈춘 곳이 여럿이면 가장 먼저 멈춘 곳 하나를 기록합니다.")}
 {table(["적을 것", "예시", "우리 앱"], [["예상", "설명 없이 확정까지 누른다", ""], ["실제", "결승 다음 화면에서 멈춤", ""], ["고칠 곳", "확정 버튼 위의 안내 한 줄", ""]])}'''),
     ("멈춘 곳 고치기", f'''
-{prompt("① 프롬프트", "내 앱은 [예시 입력]일 때 [기대한 화면]이 나와야 하는데 실제로는 [실제 화면이나 오류 문구]가 나와. 아래에 관련 코드를 붙일게. 원인이 되는 줄을 알려 주고, 고친 app.py 전체 코드를 한 번에 줘.")}
-{ol("고친 <code>app.py</code>를 팀 저장소에 커밋합니다.", "멈췄던 입력을 그대로 다시 넣어 실행합니다.")}
+{prompt("① 프롬프트", "내 앱은 [예시 입력]일 때 [기대한 화면]이 나와야 하는데 실제로는 [실제 화면이나 오류 문구]가 나와. 아래에 관련 코드를 붙일게. 원인이 되는 줄을 알려 주고, 고친 main.py 전체 코드를 한 번에 줘.")}
+{ol("고친 <code>main.py</code>를 팀 저장소에 커밋합니다.", "멈췄던 입력을 그대로 다시 넣어 실행합니다.")}
 {ok("같은 입력에서 기대한 화면이 나옵니다.")}'''),
     ("건넬 것과 보관할 것", f'''
 {table(["건넬 것", "보관할 것"], [["앱 주소", "시트 주소(Secrets에만)"], ["시연용 참가 코드", "참가 코드 전체 목록"]])}'''),

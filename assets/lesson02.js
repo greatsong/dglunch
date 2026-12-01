@@ -24,12 +24,12 @@
     }).join('');
 
     document.getElementById('prompt1').textContent =
-      '스트림릿 앱 하나(app.py)를 만들어 줘. 스트림릿 클라우드에 올릴 거야. 조건:\n' +
+      '스트림릿 앱 하나(main.py)를 만들어 줘. 스트림릿 클라우드에 올릴 거야. 조건:\n' +
       '- 제목은 ‘두근두근 급식실’이야.\n' +
       '- ' + label(k) + ' 점심 메뉴는 다음과 같아.\n' + menus.map(function (m) { return '  - ' + m; }).join('\n') + '\n' +
       '- 메뉴 이름을 글자로 한 줄씩 보여 주고, 메뉴마다 하트 버튼을 달아 줘.\n' +
       '- 버튼을 누르면 그 메뉴의 하트 수가 1씩 올라가고, 버튼에 하트 수가 보이게 해 줘.\n' +
-      '- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘.';
+      '- 한국어 라벨, 초보자용 한국어 주석. main.py 전체 코드를 한 번에 줘.';
 
     var py = menus.map(function (m) { return JSON.stringify(m); });
     document.getElementById('code1').textContent =
@@ -50,7 +50,7 @@
       '좋아! 이어서 고쳐 줘.\n' +
       '- 메뉴 이름 왼쪽에 메뉴 그림을 보여 줘. 메뉴별 그림 주소는 아래와 같아.\n' +
       menus.map(function (m) { return '  - ' + m + ': ' + imgUrl(m); }).join('\n') + '\n' +
-      '- 하트 버튼은 그대로 두고, app.py 전체 코드를 한 번에 줘.';
+      '- 하트 버튼은 그대로 두고, main.py 전체 코드를 한 번에 줘.';
 
     document.getElementById('code2').textContent =
       'import streamlit as st\n\n' +

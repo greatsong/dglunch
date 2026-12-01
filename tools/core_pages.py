@@ -20,16 +20,16 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 <div class="menu-today"><div class="when" id="menuWhen">오늘 메뉴를 불러오는 중입니다.</div><div class="menu-grid" id="menuGrid"></div></div>
 <p>수업에서 사용하는 AI에 새 대화를 열고 붙여 넣습니다. 메뉴는 오늘 메뉴로 자동으로 채워져 있습니다.</p>
 <div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt1"></pre></div>
-{sample("② AI가 준 코드 (예시)", '<div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre id="code1"></pre></div>')}
+{sample("② AI가 준 코드 (예시)", '<div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre id="code1"></pre></div>')}
 {note("AI 답과 똑같지 않아도 됩니다. <code>```python</code>과 <code>```</code> 줄, 설명 글은 붙여 넣지 않습니다.")}'''),
         ("② 내 앱 바꾸기", f'''
-{ol("1차시에 만든 <code>lunch-app</code> 저장소에서 <code>app.py</code>를 열고 연필 모양 버튼(<b>Edit this file</b>)을 누릅니다.", "내용을 모두 지우고 AI가 준 코드를 붙여 넣습니다.", "<b>Commit changes...</b>를 누르고, 확인 창에서 <b>Commit changes</b>를 한 번 더 누릅니다.", "1분쯤 뒤 내 앱 주소를 새로고침합니다.")}
+{ol("1차시에 만든 <code>lunch-app</code> 저장소에서 <code>main.py</code>를 열고 연필 모양 버튼(<b>Edit this file</b>)을 누릅니다.", "내용을 모두 지우고 AI가 준 코드를 붙여 넣습니다.", "<b>Commit changes...</b>를 누르고, 확인 창에서 <b>Commit changes</b>를 한 번 더 누릅니다.", "1분쯤 뒤 내 앱 주소를 새로고침합니다.")}
 {ok("같은 주소에서 오늘 메뉴와 하트 버튼이 보이고, 버튼을 누르면 하트 수가 올라갑니다.")}
 {note("빨간 오류가 나오면 오류 문구를 통째로 복사해 같은 AI 대화에 붙여 넣고 고쳐 달라고 합니다.")}'''),
         ("③ 메뉴 그림 더하기", f'''
 <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt2"></pre></div>
-{sample("② AI가 준 코드 (예시)", '<div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div>')}
-{ol("같은 방법으로 <code>app.py</code>를 바꿔 커밋합니다.", "1분쯤 뒤 새로고침합니다.")}
+{sample("② AI가 준 코드 (예시)", '<div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div>')}
+{ol("같은 방법으로 <code>main.py</code>를 바꿔 커밋합니다.", "1분쯤 뒤 새로고침합니다.")}
 {ok("메뉴 이름 옆에 그림이 보입니다.")}'''),
     ], [
         "프롬프트에 맥락과 제약을 넣어 주문했다.",
@@ -68,19 +68,19 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
         "  MLSV_YMD(급식일) · DDISH_NM(메뉴 전체 - <br/>로 구분되고, 메뉴 뒤 괄호 숫자는 알레르기 번호) · CAL_INFO(칼로리)" + NL +
         "  ※ 조회 데이터가 없으면 mealServiceDietInfo가 없고 RESULT의 CODE가 INFO-200이다." + NL +
         "  ※ 인증키가 없으면 한 번에 5건(5일치)까지만 온다.")
-    p_date = ("스트림릿 앱(app.py)을 만들어 줘. 스트림릿 클라우드에 올릴 거야." + NL +
+    p_date = ("스트림릿 앱(main.py)을 만들어 줘. 스트림릿 클라우드에 올릴 거야." + NL +
         "아래에 나이스 문서에서 복사한 내용을 붙였어. 인증키 없이 사용해." + NL +
         "- 날짜를 달력에서 고르면 당곡고등학교의 그날 중식 메뉴를 카드로 보여 줘." + NL +
         "- 날짜의 기본값은 한국 시간 기준 오늘로 해 줘(배포 서버 시계는 한국 시간이 아니야)." + NL +
         "- 메뉴 뒤 괄호 속 알레르기 번호는 떼고, 칼로리도 함께 보여 줘." + NL +
         "- 급식이 없는 날은 오류 대신 안내 문구를 보여 줘." + NL +
-        "- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘." + NL + NL + doc)
-    p_often = ("좋아! 이번에는 app.py를 ‘최근 4주 동안 자주 나온 메뉴’ 화면으로 바꿔 줘." + NL +
+        "- 한국어 라벨, 초보자용 한국어 주석. main.py 전체 코드를 한 번에 줘." + NL + NL + doc)
+    p_often = ("좋아! 이번에는 main.py를 ‘최근 4주 동안 자주 나온 메뉴’ 화면으로 바꿔 줘." + NL +
         "- 인증키 없이는 한 번에 5건까지만 오니까 MLSV_FROM_YMD, MLSV_TO_YMD로 7일씩 나누어 4번 받아 줘." + NL +
         "- 같은 날 같은 메뉴는 하루로 세고, 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘." + NL +
         "- 급식이 있었던 날 수를 큰 숫자 카드로 보여 줘." + NL +
         "- 메뉴를 하나 고르면 4주 중 며칠 나왔는지 보여 줘." + NL +
-        "- app.py 전체 코드를 한 번에 줘.")
+        "- main.py 전체 코드를 한 번에 줘.")
     L3 = page(3, "API", [
         "나이스 급식 API의 요청 주소를 읽고 브라우저로 열어 봅니다.",
         "내 앱에서 급식 데이터를 불러와 오늘 메뉴를 꺼냅니다.",
@@ -100,22 +100,22 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 {ok("내 화면의 응답에서 <code>DDISH_NM</code>을 찾았습니다.")}
 {note("급식이 없는 날에는 메뉴 대신 INFO-200이 나옵니다. 주소 끝의 날짜를 20261201로 바꿔 엽니다.")}'''),
         ("앱에서 원본 보기", f'''
-<p>먼저 저장소에서 <b>Add file → Create new file</b>로 <code>requirements.txt</code>를 만들어 <code>requests</code> 한 줄을 적고 커밋합니다. 그다음 <code>app.py</code>를 아래 코드로 통째로 바꿉니다.</p>
-{code("app.py", code_of("examples/lesson03/step1_raw.py"))}
+<p>먼저 저장소에서 <b>Add file → Create new file</b>로 <code>requirements.txt</code>를 만들어 <code>requests</code> 한 줄을 적고 커밋합니다. 그다음 <code>main.py</code>를 아래 코드로 통째로 바꿉니다.</p>
+{code("main.py", code_of("examples/lesson03/step1_raw.py"))}
 {code("requirements.txt", "requests")}
 {ok("앱 화면에 상태코드 200과 펼쳐지는 JSON이 보입니다.")}'''),
         ("오늘 메뉴 꺼내기", f'''
-<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 아래 코드로 <code>app.py</code>를 통째로 바꿉니다.</p>
-{code("app.py", code_of("examples/lesson03/step2_menu.py"))}
+<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 아래 코드로 <code>main.py</code>를 통째로 바꿉니다.</p>
+{code("main.py", code_of("examples/lesson03/step2_menu.py"))}
 {ok("코드에 메뉴 이름을 적지 않았는데도 오늘 메뉴와 하트 버튼이 보입니다.")}'''),
         ("날짜를 골라 보기", f'''
 <p>이번에는 문서를 붙여 AI에게 주문합니다.</p>
 {prompt("① 프롬프트", p_date)}
-{sample("② AI가 준 코드 (예시)", code("app.py", code_of("examples/lesson03/step3_date.py")))}
+{sample("② AI가 준 코드 (예시)", code("main.py", code_of("examples/lesson03/step3_date.py")))}
 {ok("날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.")}'''),
         ("자주 나온 메뉴", f'''
 {prompt("③ 개선 프롬프트", p_often)}
-{sample("② AI가 준 코드 (예시)", code("app.py", code_of("examples/lesson03/step4_often.py")))}
+{sample("② AI가 준 코드 (예시)", code("main.py", code_of("examples/lesson03/step4_often.py")))}
 {ok("최근 4주 동안 자주 나온 메뉴 TOP 10 막대그래프가 보입니다.")}'''),
     ], [
         "요청 주소를 브라우저로 열어 DDISH_NM을 찾았다.",
@@ -129,14 +129,14 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 })();''')
 
     # ---------------- 4차시 · 구글 시트 ----------------
-    sheet_prompt = ("아래에 붙인 app.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 스트림릿 클라우드에 올릴 거야. 조건:" + NL +
+    sheet_prompt = ("아래에 붙인 main.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 스트림릿 클라우드에 올릴 거야. 조건:" + NL +
         "- 시트에 연결된 웹 앱 주소는 Streamlit Secrets의 SHEET_URL에서 불러와. (.../exec 로 끝나는 주소야)" + NL +
         "- 저장: SHEET_URL에 date(여덟 자리 날짜), menu 두 값을 파라미터로 붙여 GET 요청을 보내면 {\"ok\": true}가 와." + NL +
         "  한글이 깨지지 않게 주소에 직접 이어 붙이지 말고 params로 넘겨 줘." + NL +
         "- 읽기: SHEET_URL에 date만 붙여 GET 요청을 보내면 {\"ok\": true, \"counts\": {\"메뉴\": 하트 수}}가 와." + NL +
         "- 버튼에는 시트에 저장된 하트 수를 보여 주고, 누르면 저장한 뒤 화면을 새로 그려 줘." + NL +
         "- 오늘 메뉴는 지금 코드처럼 나이스 API로 불러와. 날짜는 한국 시간 기준." + NL +
-        "- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘.")
+        "- 한국어 라벨, 초보자용 한국어 주석. main.py 전체 코드를 한 번에 줘.")
     check_table = table(["새 탭에서 열 주소", "결과"], [["<code>웹앱URL?date=20261201&amp;menu=시험</code>", '<code>{"ok":true}</code>가 보이고 시트에 한 줄이 생깁니다.'], ["<code>웹앱URL?date=20261201</code>", '<code>{"ok":true,"counts":{"시험":1}}</code>가 보입니다.']])
     name_table = table(["어디에서", "어떻게"], [["Secrets", '<code>SHEET_URL = "…"</code>'], ["코드", '<code>st.secrets["SHEET_URL"]</code>'], ["프롬프트", "“Streamlit Secrets의 SHEET_URL에서 불러와”"]])
     L4 = page(4, "구글 시트", [
@@ -168,10 +168,10 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 {name_table}
 {note("따옴표 안에는 내가 복사한 <code>/exec</code> 주소 전체를 붙여 넣습니다. 주소를 아는 사람은 누구나 시트에 기록할 수 있으므로 코드에 직접 적어 GitHub에 올리지 않습니다.")}'''),
         ("AI에게 저장하는 앱 주문하기", f'''
-<p>아래 프롬프트를 복사하고, 그 밑에 3차시 ‘오늘 메뉴 꺼내기’의 <code>app.py</code> 코드를 붙여 함께 보냅니다.</p>
+<p>아래 프롬프트를 복사하고, 그 밑에 3차시 ‘오늘 메뉴 꺼내기’의 <code>main.py</code> 코드를 붙여 함께 보냅니다.</p>
 {prompt("① 프롬프트", sheet_prompt)}
 {prompt("③ 개선 프롬프트", "좋아! 이어서 고쳐 줘." + NL + "- 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘." + NL + "- 하트가 하나도 없으면 그래프 대신 안내 문구를 보여 줘.")}
-{sample("② AI가 준 코드 (③까지 반영한 예시)", code("app.py", code_of("examples/lesson04/app.py")))}
+{sample("② AI가 준 코드 (③까지 반영한 예시)", code("main.py", code_of("examples/lesson04/main.py")))}
 {ok("하트를 누르면 시트에 한 줄이 생기고, 새로고침하거나 다른 기기에서 열어도 하트 수가 남아 있습니다.")}
 {note("<code>KeyError: SHEET_URL</code>이 나오면 Secrets의 이름과 따옴표를 확인합니다.")}'''),
     ], [

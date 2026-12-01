@@ -51,8 +51,8 @@
 <p>그날 메뉴 전체가 <code>DDISH_NM</code> 한 칸에 <code>&lt;br/&gt;</code>로 이어져 옵니다. 메뉴 뒤 괄호 속 숫자는 알레르기 번호입니다.</p>
 <p class="ok">✓ 내 화면의 응답에서 <code>DDISH_NM</code>을 찾았습니다.</p>
 <p class="mini-note">급식이 없는 날에는 메뉴 대신 INFO-200이 나옵니다. 주소 끝의 날짜를 20261201로 바꿔 엽니다.</p><h2 id="s4">4. 앱에서 원본 보기</h2>
-<p>먼저 저장소에서 <b>Add file → Create new file</b>로 <code>requirements.txt</code>를 만들어 <code>requests</code> 한 줄을 적고 커밋합니다. 그다음 <code>app.py</code>를 아래 코드로 통째로 바꿉니다.</p>
-<div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import streamlit as st
+<p>먼저 저장소에서 <b>Add file → Create new file</b>로 <code>requirements.txt</code>를 만들어 <code>requests</code> 한 줄을 적고 커밋합니다. 그다음 <code>main.py</code>를 아래 코드로 통째로 바꿉니다.</p>
+<div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import streamlit as st
 import requests
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -76,8 +76,8 @@ st.write("상태코드:", response.status_code)
 st.json(response.json())           # 응답 JSON을 접었다 펼 수 있게 표시</pre></div>
 <div class="codewrap code"><span class="label">requirements.txt</span><button type="button" class="copy-btn">복사</button><pre>requests</pre></div>
 <p class="ok">✓ 앱 화면에 상태코드 200과 펼쳐지는 JSON이 보입니다.</p><h2 id="s5">5. 오늘 메뉴 꺼내기</h2>
-<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 아래 코드로 <code>app.py</code>를 통째로 바꿉니다.</p>
-<div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
+<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 아래 코드로 <code>main.py</code>를 통째로 바꿉니다.</p>
+<div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import re
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -127,13 +127,13 @@ else:
             st.rerun()</pre></div>
 <p class="ok">✓ 코드에 메뉴 이름을 적지 않았는데도 오늘 메뉴와 하트 버튼이 보입니다.</p><h2 id="s6">6. 날짜를 골라 보기</h2>
 <p>이번에는 문서를 붙여 AI에게 주문합니다.</p>
-<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>스트림릿 앱(app.py)을 만들어 줘. 스트림릿 클라우드에 올릴 거야.
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>스트림릿 앱(main.py)을 만들어 줘. 스트림릿 클라우드에 올릴 거야.
 아래에 나이스 문서에서 복사한 내용을 붙였어. 인증키 없이 사용해.
 - 날짜를 달력에서 고르면 당곡고등학교의 그날 중식 메뉴를 카드로 보여 줘.
 - 날짜의 기본값은 한국 시간 기준 오늘로 해 줘(배포 서버 시계는 한국 시간이 아니야).
 - 메뉴 뒤 괄호 속 알레르기 번호는 떼고, 칼로리도 함께 보여 줘.
 - 급식이 없는 날은 오류 대신 안내 문구를 보여 줘.
-- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘.
+- 한국어 라벨, 초보자용 한국어 주석. main.py 전체 코드를 한 번에 줘.
 
 ──── 아래는 나이스 교육정보 개방 포털 문서에서 복사한 부분 ────
 [급식식단정보] 요청 주소: https://open.neis.go.kr/hub/mealServiceDietInfo
@@ -143,7 +143,7 @@ else:
   MLSV_YMD(급식일) · DDISH_NM(메뉴 전체 - &lt;br/&gt;로 구분되고, 메뉴 뒤 괄호 숫자는 알레르기 번호) · CAL_INFO(칼로리)
   ※ 조회 데이터가 없으면 mealServiceDietInfo가 없고 RESULT의 CODE가 INFO-200이다.
   ※ 인증키가 없으면 한 번에 5건(5일치)까지만 온다.</pre></div>
-<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -184,13 +184,13 @@ else:
         with cols[i % 3].container(border=True):
             st.write(dish)</pre></div></details>
 <p class="ok">✓ 날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.</p><h2 id="s7">7. 자주 나온 메뉴</h2>
-<div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 이번에는 app.py를 ‘최근 4주 동안 자주 나온 메뉴’ 화면으로 바꿔 줘.
+<div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 이번에는 main.py를 ‘최근 4주 동안 자주 나온 메뉴’ 화면으로 바꿔 줘.
 - 인증키 없이는 한 번에 5건까지만 오니까 MLSV_FROM_YMD, MLSV_TO_YMD로 7일씩 나누어 4번 받아 줘.
 - 같은 날 같은 메뉴는 하루로 세고, 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘.
 - 급식이 있었던 날 수를 큰 숫자 카드로 보여 줘.
 - 메뉴를 하나 고르면 4주 중 며칠 나왔는지 보여 줘.
-- app.py 전체 코드를 한 번에 줘.</pre></div>
-<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
+- main.py 전체 코드를 한 번에 줘.</pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import re
 from collections import Counter
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo

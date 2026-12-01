@@ -120,20 +120,20 @@ repo = stage("D", "GitHub에 저장소 만들기",
               '<div style="margin:14px 0">' + hl(4, '<span class="btn">◉ Public</span>') + '<span class="btn muted">○ Private</span></div>'
               + btn("Create repository", "green", 5))))
 
-newfile = stage("E", "app.py 파일 만들기",
+newfile = stage("E", "main.py 파일 만들기",
     step(f'<p>{num(1)}빈 저장소 화면의 <b class="k">Quick setup</b> 아래 문장에서 <b class="k">creating a new file</b>을 누릅니다.</p>',
          mock("github.com/dg-lunch-0123/lunch-app", '<div class="h">dg-lunch-0123 / lunch-app</div><p><b>Quick setup</b></p>'
               '<p class="muted">Get started by ' + hl(1, '<span style="color:#0969da;font-weight:800">creating a new file</span>') + ' or uploading an existing file.</p>')),
-    step(f'<p>{num(2)}파일 이름 칸에 <code>app.py</code>를 적습니다.</p>'
+    step(f'<p>{num(2)}파일 이름 칸에 <code>main.py</code>를 적습니다.</p>'
          f'<p>{num(3)}아래 편집 칸에 세 줄을 붙여 넣습니다.</p>'
          f'<p>{num(4)}오른쪽 위 <b class="k">Commit changes...</b>를 누릅니다.</p>',
-         mock("github.com/dg-lunch-0123/lunch-app/new/main", '<div class="row">lunch-app / ' + hl(2, '<span class="box" style="border:1px solid #c9ccd6;border-radius:6px;padding:4px 10px;background:#fff">app.py</span>')
+         mock("github.com/dg-lunch-0123/lunch-app/new/main", '<div class="row">lunch-app / ' + hl(2, '<span class="box" style="border:1px solid #c9ccd6;border-radius:6px;padding:4px 10px;background:#fff">main.py</span>')
               + '<span style="margin-left:auto">' + btn("Commit changes...", "green", 4) + '</span></div>'
               '<div style="margin-top:12px">' + hl(3, '<div class="editor">import streamlit as st\nst.title("두근두근 급식실")\nst.write("오늘 우리 학교 점심")</div>') + '</div>')),
     step(f'<p>{num(5)}작은 창이 표시되면 그대로 아래 <b class="k">Commit changes</b>를 한 번 더 누릅니다.</p>'
-         f'<p>{num(6)}저장소 첫 화면에 <code>app.py</code>가 보이면 됩니다.</p>',
-         mock("github.com/dg-lunch-0123/lunch-app", '<div class="h">Commit changes</div>' + field("Commit message", "Create app.py")
-              + btn("Commit changes", "green", 5) + '<div style="margin-top:14px">' + hl(6, '<div class="file">📄 app.py</div>') + '</div>')))
+         f'<p>{num(6)}저장소 첫 화면에 <code>main.py</code>가 보이면 됩니다.</p>',
+         mock("github.com/dg-lunch-0123/lunch-app", '<div class="h">Commit changes</div>' + field("Commit message", "Create main.py")
+              + btn("Commit changes", "green", 5) + '<div style="margin-top:14px">' + hl(6, '<div class="file">📄 main.py</div>') + '</div>')))
 
 deploy = stage("F", "Streamlit에 배포하기",
     step(f'<p>{num(1)}Streamlit 작업 공간 오른쪽 위 <b class="k">Create app</b>을 누릅니다.</p>',
@@ -142,21 +142,21 @@ deploy = stage("F", "Streamlit에 배포하기",
          mock("share.streamlit.io/new", '<div class="h">Do you already have an app?</div>' + btn("Yup, I have an app", "", 2) + btn("Nope, create one from a template"), "")),
     step(f'<p>{num(3)}<b class="k">Repository</b>에 <code>내 Username/lunch-app</code>을 고릅니다.</p>'
          f'<p>{num(4)}<b class="k">Branch</b>는 <code>main</code>입니다.</p>'
-         f'<p>{num(5)}<b class="k">Main file path</b>에 <code>app.py</code>를 적습니다.</p>'
+         f'<p>{num(5)}<b class="k">Main file path</b>에 <code>main.py</code>를 적습니다.</p>'
          f'<p>{num(6)}<b class="k">Deploy</b>를 누르고 1~2분 기다립니다.</p>',
          mock("share.streamlit.io/deploy", '<div class="h">Deploy an app</div>' + field("Repository", "dg-lunch-0123/lunch-app", 3)
-              + field("Branch", "main", 4) + field("Main file path", "app.py", 5) + btn("Deploy", "red", 6), "")),
+              + field("Branch", "main", 4) + field("Main file path", "main.py", 5) + btn("Deploy", "red", 6), "")),
     step(f'<p>{num(7)}주소가 <code>.streamlit.app</code>으로 끝나는 화면에 두 문장이 보이면 배포가 끝난 것입니다. 주소 앞부분은 사람마다 다릅니다.</p>',
          mock("lunch-app-a1b2c3.streamlit.app", '<div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div>', "")))
 
 first_app = f'''  <!-- 5 -->
   <h2 id="first-app">5. 세 줄짜리 첫 앱 배포하기</h2>
-  <div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import streamlit as st
+  <div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import streamlit as st
 st.title("두근두근 급식실")
 st.write("오늘 우리 학교 점심")</pre></div>
   <ol>
-    <li>GitHub에 <code>lunch-app</code> 저장소를 만들고, <code>app.py</code>에 위 세 줄을 넣어 저장합니다.</li>
-    <li>Streamlit에서 <b>Create app</b> → Repository <code>내 Username/lunch-app</code>, Branch <code>main</code>, Main file path <code>app.py</code> → <b>Deploy</b>.</li>
+    <li>GitHub에 <code>lunch-app</code> 저장소를 만들고, <code>main.py</code>에 위 세 줄을 넣어 저장합니다.</li>
+    <li>Streamlit에서 <b>Create app</b> → Repository <code>내 Username/lunch-app</code>, Branch <code>main</code>, Main file path <code>main.py</code> → <b>Deploy</b>.</li>
   </ol>
   <p class="ok">✓ <code>.streamlit.app</code>으로 끝나는 주소에 “두근두근 급식실”과 “오늘 우리 학교 점심”이 보입니다.</p>
   <div class="guide">{repo}{newfile}{deploy}</div>

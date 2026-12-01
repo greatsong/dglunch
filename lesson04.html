@@ -56,19 +56,19 @@ function json_(data) {
 <p>이름은 세 곳에서 한 글자도 다르면 안 됩니다.</p>
 <table class="daymap"><thead><tr><th>어디에서</th><th>어떻게</th></tr></thead><tbody><tr><td>Secrets</td><td><code>SHEET_URL = "…"</code></td></tr><tr><td>코드</td><td><code>st.secrets["SHEET_URL"]</code></td></tr><tr><td>프롬프트</td><td>“Streamlit Secrets의 SHEET_URL에서 불러와”</td></tr></tbody></table>
 <p class="mini-note">따옴표 안에는 내가 복사한 <code>/exec</code> 주소 전체를 붙여 넣습니다. 주소를 아는 사람은 누구나 시트에 기록할 수 있으므로 코드에 직접 적어 GitHub에 올리지 않습니다.</p><h2 id="s5">5. AI에게 저장하는 앱 주문하기</h2>
-<p>아래 프롬프트를 복사하고, 그 밑에 3차시 ‘오늘 메뉴 꺼내기’의 <code>app.py</code> 코드를 붙여 함께 보냅니다.</p>
-<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 app.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 스트림릿 클라우드에 올릴 거야. 조건:
+<p>아래 프롬프트를 복사하고, 그 밑에 3차시 ‘오늘 메뉴 꺼내기’의 <code>main.py</code> 코드를 붙여 함께 보냅니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 main.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 스트림릿 클라우드에 올릴 거야. 조건:
 - 시트에 연결된 웹 앱 주소는 Streamlit Secrets의 SHEET_URL에서 불러와. (.../exec 로 끝나는 주소야)
 - 저장: SHEET_URL에 date(여덟 자리 날짜), menu 두 값을 파라미터로 붙여 GET 요청을 보내면 {"ok": true}가 와.
   한글이 깨지지 않게 주소에 직접 이어 붙이지 말고 params로 넘겨 줘.
 - 읽기: SHEET_URL에 date만 붙여 GET 요청을 보내면 {"ok": true, "counts": {"메뉴": 하트 수}}가 와.
 - 버튼에는 시트에 저장된 하트 수를 보여 주고, 누르면 저장한 뒤 화면을 새로 그려 줘.
 - 오늘 메뉴는 지금 코드처럼 나이스 API로 불러와. 날짜는 한국 시간 기준.
-- 한국어 라벨, 초보자용 한국어 주석. app.py 전체 코드를 한 번에 줘.</pre></div>
+- 한국어 라벨, 초보자용 한국어 주석. main.py 전체 코드를 한 번에 줘.</pre></div>
 <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 이어서 고쳐 줘.
 - 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘.
 - 하트가 하나도 없으면 그래프 대신 안내 문구를 보여 줘.</pre></div>
-<details class="sample"><summary>② AI가 준 코드 (③까지 반영한 예시)</summary><div class="codewrap code"><span class="label">app.py</span><button type="button" class="copy-btn">복사</button><pre>import re
+<details class="sample"><summary>② AI가 준 코드 (③까지 반영한 예시)</summary><div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 

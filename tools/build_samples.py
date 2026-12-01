@@ -51,11 +51,11 @@ def sheet_sample(src, demo_body):
 
 
 PAGES = [
-    ("1_1차시_첫_앱.py", (ROOT / "examples/lesson01/app.py").read_text(encoding="utf-8")),
+    ("1_1차시_첫_앱.py", (ROOT / "examples/lesson01/main.py").read_text(encoding="utf-8")),
     ("2_2차시_하트_투표.py", (ROOT / "examples/lesson02/app_image.py").read_text(encoding="utf-8")),
     ("3_3차시_날짜별_급식.py", (ROOT / "examples/lesson03/step3_date.py").read_text(encoding="utf-8")),
     ("4_3차시_자주_나온_메뉴.py", (ROOT / "examples/lesson03/step4_often.py").read_text(encoding="utf-8")),
-    ("5_4차시_하트_저장.py", sheet_sample("examples/lesson04/app.py", "")),
+    ("5_4차시_하트_저장.py", sheet_sample("examples/lesson04/main.py", "")),
     ("6_6차시_반찬_월드컵.py", sheet_sample("examples/team/worldcup.py", "")),
     ("7_6차시_배식_안내.py", sheet_sample("examples/team/portion.py", "")),
     ("8_6차시_날짜별_메뉴.py", (ROOT / "examples/team/menu_by_date.py").read_text(encoding="utf-8")),
