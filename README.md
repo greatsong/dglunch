@@ -14,3 +14,9 @@
 - 빌드 없는 정적 사이트입니다. 2~8차시는 `python3 tools/build_pages.py`, 1차시 단계별 안내는 `python3 tools/lesson01_guide.py`, 샘플 앱은 `python3 tools/build_samples.py`로 다시 만듭니다.
 - `examples/`의 코드는 Streamlit AppTest로 실행을 확인했습니다. 구글 시트 코드는 `examples/sheet/mock_test.js`(모의 시트)와 `mock_server.py`(모의 웹 앱)로 확인했습니다.
 - 설계: `DESIGN.md`
+
+라이선스와 가져가 쓰기
+- 코드는 MIT, 교재는 CC BY-NC-SA 4.0입니다. 적용 범위와 제외 항목은 `LICENSE-CONTENT.md`에 있습니다.
+- 다른 학교에서 사용할 때는 이 저장소를 포크해 주세요. 원본과 연결이 남아 서로 고친 내용을 참고할 수 있습니다.
+- 학교에 맞게 바꾸는 방법은 정보교사 에이전트 허브(https://informatic-hub.github.io/hub/)의 「우리 학교 급식으로 두근두근 급식실 바꾸기」 노트에 있습니다.
+- 수업에 사용한 뒤 허브 노트에 🚀와 짧은 후기를 남겨 주시면 교재를 고치는 데 반영하겠습니다.
