@@ -24,7 +24,7 @@
     }).join('');
 
     document.getElementById('prompt1').textContent =
-      '스트림릿 앱 하나(main.py)를 만들어 줘. 스트림릿 클라우드에 올릴 거야. 조건:\n' +
+      '스트림릿 앱 하나(main.py)를 만들어 줘. GitHub Pages에서 stlite로 실행할 거야. 조건:\n' +
       '- 제목은 ‘두근두근 급식실’이야.\n' +
       '- ' + label(k) + ' 점심 메뉴는 다음과 같아.\n' + menus.map(function (m) { return '  - ' + m; }).join('\n') + '\n' +
       '- 메뉴 이름을 글자로 한 줄씩 보여 주고, 메뉴마다 하트 버튼을 달아 줘.\n' +

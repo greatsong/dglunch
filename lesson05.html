@@ -20,25 +20,28 @@
   <span class="eyebrow">팀 프로젝트 · 5차시 · 프로젝트 시작</span>
   <h1>여러 페이지 앱과 <span class="a">프로젝트 시작</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>지금까지 만든 화면을 여러 페이지 앱으로 묶습니다.</li><li>GitHub Pages로 내 앱의 안내 페이지를 공개합니다.</li><li>린 스타트업 방식으로 프로젝트를 시작해 팀의 문제를 정의합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>지금까지 만든 화면을 여러 페이지 앱으로 묶습니다.</li><li>내 앱 옆에 소개 페이지 하나를 더 공개합니다.</li><li>린 스타트업 방식으로 프로젝트를 시작해 팀의 문제를 정의합니다.</li></ul></div>
   
-  <nav class="jump" aria-label="5차시 순서"><a href="#s1">1. 여러 페이지 앱 만들기</a><a href="#s2">2. GitHub Pages로 안내 페이지 만들기</a><a href="#s3">3. 린 스타트업</a><a href="#s4">4. 모둠과 갈래 정하기</a><a href="#s5">5. 문제 정의</a><a href="#s6">6. MVP 정하기</a><a href="#s7">7. 종이 시안 두 장</a></nav>
+  <nav class="jump" aria-label="5차시 순서"><a href="#s1">1. 여러 페이지 앱 만들기</a><a href="#s2">2. 소개 페이지 만들기</a><a href="#s3">3. 린 스타트업</a><a href="#s4">4. 모둠과 갈래 정하기</a><a href="#s5">5. 문제 정의</a><a href="#s6">6. MVP 정하기</a><a href="#s7">7. 종이 시안 두 장</a></nav>
   <h2 id="s1">1. 여러 페이지 앱 만들기</h2>
 <p>저장소에 <code>pages</code> 폴더를 만들고 파이썬 파일을 넣으면, 앱 왼쪽에 페이지 메뉴가 생깁니다.</p>
 <ol><li><code>lunch-app</code> 저장소에서 <b>Add file → Create new file</b>을 누릅니다.</li><li>파일 이름 칸에 <code>pages/1_날짜별_급식.py</code>를 적습니다. <code>pages/</code>까지 적으면 폴더가 저절로 만들어집니다.</li><li>3차시 ‘날짜를 골라 보기’ 코드를 붙여 넣고 <b>Commit changes</b>를 누릅니다.</li><li>같은 방법으로 <code>pages/2_자주_나온_메뉴.py</code>도 만듭니다.</li></ol>
 <table class="daymap"><thead><tr><th>파일</th><th>앱 왼쪽 메뉴에 보이는 이름</th></tr></thead><tbody><tr><td><code>main.py</code></td><td>main (첫 화면)</td></tr><tr><td><code>pages/1_날짜별_급식.py</code></td><td>날짜별 급식</td></tr><tr><td><code>pages/2_자주_나온_메뉴.py</code></td><td>자주 나온 메뉴</td></tr></tbody></table>
 <p class="ok">✓ 앱 왼쪽 메뉴에서 페이지를 바꿀 수 있습니다.</p>
-<p class="mini-note">파일 이름 앞의 숫자는 메뉴 순서이고, 밑줄(_)은 메뉴에서 빈칸으로 보입니다.</p><h2 id="s2">2. GitHub Pages로 안내 페이지 만들기</h2>
-<ol><li><code>lunch-app</code> 저장소에 <code>index.html</code>을 새로 만들고 아래 내용을 붙여 넣습니다. 링크 주소는 내 앱 주소로 바꿉니다.</li><li><b>Settings → Pages</b>에서 Source는 <b>Deploy from a branch</b>, Branch는 <code>main</code>과 <code>/ (root)</code>로 고르고 <b>Save</b>를 누릅니다.</li><li>1~2분 뒤 <code>https://내Username.github.io/lunch-app/</code>을 엽니다.</li></ol>
-<div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+<p class="mini-note">파일 이름 앞의 숫자는 메뉴 순서이고, 밑줄(_)은 메뉴에서 빈칸으로 보입니다.</p><h2 id="s2">2. 소개 페이지 만들기</h2>
+<p>1차시에 켠 GitHub Pages는 저장소의 다른 HTML 파일도 함께 공개합니다. <code>index.html</code>은 앱을 여는 파일이니 그대로 두고, 소개 페이지는 새 파일로 만듭니다.</p>
+<ol><li><code>lunch-app</code> 저장소에서 <b>Add file → Create new file</b>로 <code>about.html</code>을 만들고 아래 내용을 붙여 넣어 커밋합니다.</li><li>1~2분 뒤 <code>https://내Username.github.io/lunch-app/about.html</code>을 엽니다.</li></ol>
+<div class="codewrap code"><span class="label">about.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;
 &lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;두근두근 급식실&lt;/title&gt;&lt;/head&gt;
 &lt;body&gt;
   &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
-  &lt;p&gt;&lt;a href="https://내-앱-주소.streamlit.app"&gt;내 급식 앱 열기&lt;/a&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;a href="./"&gt;내 급식 앱 열기&lt;/a&gt;&lt;/p&gt;
+  &lt;p&gt;우리 학교 급식 데이터로 만든 앱입니다.&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre></div>
-<p class="ok">✓ 안내 페이지의 링크를 누르면 내 앱이 열립니다.</p><h2 id="s3">3. 린 스타트업</h2>
+<p class="ok">✓ 소개 페이지의 링크를 누르면 내 앱이 열립니다.</p>
+<p class="mini-note">링크의 <code>./</code>는 ‘같은 폴더의 첫 화면’, 곧 내 앱이라는 뜻입니다.</p><h2 id="s3">3. 린 스타트업</h2>
 <p>이제 기능 설명은 끝났습니다. 오늘부터 팀 프로젝트를 <b>린 스타트업</b> 방식으로 진행합니다. 꼭 필요한 기능만 넣은 첫 판(<b>MVP</b>, 최소 기능 제품)을 빨리 만들고, 써 보고, 고치는 일을 반복합니다.</p>
 <table class="daymap"><thead><tr><th>단계</th><th>하는 일</th><th>차시</th></tr></thead><tbody><tr><td>문제 정의</td><td>누구의 어떤 문제를 풀지 정한다</td><td>5차시</td></tr><tr><td>만들기</td><td>MVP를 만들어 배포한다</td><td>6차시</td></tr><tr><td>측정하기</td><td>다른 모둠이 써 본다</td><td>7차시</td></tr><tr><td>배우기</td><td>멈춘 곳을 고친다</td><td>7차시</td></tr><tr><td>발표</td><td>시연하고 제출한다</td><td>8차시</td></tr></tbody></table><h2 id="s4">4. 모둠과 갈래 정하기</h2>
 <table class="daymap"><thead><tr><th>갈래</th><th>도울 일</th><th>6차시 기본 예제</th></tr></thead><tbody><tr><td>식단 팀</td><td>다시 먹고 싶은 반찬 알아보기</td><td>반찬 월드컵</td></tr><tr><td>배식 팀</td><td>반찬을 얼마나 담을지 안내하기</td><td>담는 방식별 안내</td></tr><tr><td>자유 팀</td><td>모둠이 직접 고른 급식 문제</td><td>날짜별 메뉴 보기</td></tr></tbody></table>
@@ -52,7 +55,7 @@
 <div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>우리 앱을 사용할 사람은 [사람], 사용할 곳은 [장면]이야. 종이 시안에는 [버튼]이 있고 누르면 [결과]가 보여. 내가 그린 두 화면의 순서를 정리해 줘. 구현 전에 빠진 조건 한 가지만 물어봐 줘.</pre></div>
 <p class="ok">✓ AI가 물은 빠진 조건 하나를 시안에 적었습니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>앱 왼쪽 메뉴에 페이지가 생겼습니다.</li><li>GitHub Pages 안내 페이지에서 내 앱이 열립니다.</li><li>모둠, 갈래, 맡은 일을 정했습니다.</li><li>팀 주제 한 줄을 댓글로 달았습니다.</li><li>MVP와 종이 시안 두 장을 정했습니다.</li></ul>
+  <ul class="checklist"><li>앱 왼쪽 메뉴에 페이지가 생겼습니다.</li><li>소개 페이지에서 내 앱이 열립니다.</li><li>모둠, 갈래, 맡은 일을 정했습니다.</li><li>팀 주제 한 줄을 댓글로 달았습니다.</li><li>MVP와 종이 시안 두 장을 정했습니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson04.html"><div class="dir">← 이전</div><div class="tt">4차시 · 구글 시트에 하트 저장하기</div></a>
     <a class="next" href="lesson06.html"><div class="dir">다음 →</div><div class="tt">6차시 · 팀 앱 만들기</div></a>

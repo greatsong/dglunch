@@ -1,0 +1,102 @@
+---
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두근두근 급식실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.4.0/build/stlite.css">
+<style>body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#2c3e50}#msg{padding:24px}#msg:empty{display:none}</style>
+</head>
+<body>
+<!--
+  두근두근 급식실 · 앱을 여는 파일 (이 파일은 고치지 않습니다)
+  - 같은 저장소의 main.py를 브라우저 안의 파이썬(stlite)으로 실행합니다.
+  - pages 폴더의 .py, requirements.txt, csv 파일도 함께 불러옵니다.
+  - 이 저장소는 누구나 볼 수 있습니다. 이름 · 학번 · 비밀번호 · 인증키는 코드에 적지 않습니다.
+  - 맨 위의 --- 두 줄은 GitHub Pages가 저장소 파일 목록을 채우는 데 씁니다. 지우지 않습니다.
+-->
+<p id="msg" role="status">앱을 준비하고 있습니다. 처음 열 때는 30초쯤 걸립니다.</p>
+<div id="root"></div>
+<script type="application/json" id="repo-files">{{ site.static_files | map: "path" | jsonify }}</script>
+<script type="module">
+const msg = document.getElementById("msg");
+const KEEP = /\.(py|csv|tsv|json|txt|png|jpe?g|gif|webp|svg)$/i;
+const BINARY = /\.(png|jpe?g|gif|webp)$/i;
+const SKIP = /^(index\.html|README\.md|LICENSE.*|requirements\.txt)$/i;
+const PYPI = {requests: "requests", pandas: "pandas", numpy: "numpy", matplotlib: "matplotlib",
+  plotly: "plotly", seaborn: "seaborn", scipy: "scipy", PIL: "pillow", sklearn: "scikit-learn",
+  bs4: "beautifulsoup4", openpyxl: "openpyxl"};
+
+function listFrom(text) {
+  try {
+    const list = JSON.parse(text);
+    return Array.isArray(list) ? list.map(p => String(p).replace(/^\//, "")) : null;
+  } catch (e) { return null; }
+}
+
+async function fileList() {
+  // 고친 뒤 새로고침하면 바로 반영되도록 이 페이지를 한 번 더 새로 읽어 목록을 꺼낸다.
+  try {
+    const r = await fetch("./?v=" + Date.now(), {cache: "no-store"});
+    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+    const fresh = listFrom(doc.getElementById("repo-files")?.textContent || "");
+    if (fresh) return fresh;
+  } catch (e) { /* 아래 목록을 쓴다 */ }
+  return listFrom(document.getElementById("repo-files").textContent) || [];
+}
+
+async function read(name, binary) {
+  const r = await fetch(encodeURI(name) + "?v=" + Date.now(), {cache: "no-store"});
+  if (!r.ok) return null;
+  return binary ? new Uint8Array(await r.arrayBuffer()) : await r.text();
+}
+
+try {
+  const names = (await fileList()).filter(n => KEEP.test(n) && !SKIP.test(n));
+  for (const n of ["main.py", "app.py"]) if (!names.includes(n)) names.push(n);
+  const files = {};
+  const queue = [...names];
+  while (queue.length) {
+    const name = queue.shift();
+    if (name in files) continue;
+    const body = await read(name, BINARY.test(name));
+    if (body === null) continue;
+    files[name] = BINARY.test(name) ? {data: body} : body;
+    if (name.endsWith(".py")) {          // 코드가 이름으로 부르는 파일(st.Page("pages/…py"), 'data.csv')도 가져온다
+      for (const m of body.matchAll(/["']([\w가-힣./-]+\.(?:py|csv|tsv|json|txt))["']/g)) {
+        const ref = m[1].replace(/^\.\//, "");
+        if (!(ref in files) && !queue.includes(ref)) queue.push(ref);
+      }
+    }
+  }
+  const entry = files["main.py"] !== undefined ? "main.py" : files["app.py"] !== undefined ? "app.py" : null;
+  if (!entry) {
+    msg.textContent = "main.py를 찾지 못했습니다. 저장소 첫 화면에 main.py와 index.html이 나란히 있는지 확인합니다.";
+  } else {
+    const reqs = new Set(["tzdata"]);
+    const txt = await read("requirements.txt", false);
+    for (const line of (txt || "").split("\n")) {
+      const pkg = line.replace(/#.*/, "").trim();
+      if (pkg && !/^streamlit\b/i.test(pkg)) reqs.add(pkg);
+    }
+    for (const [name, body] of Object.entries(files)) {
+      if (!name.endsWith(".py")) continue;
+      for (const m of body.matchAll(/^\s*(?:import|from)\s+([A-Za-z_]\w*)/gm)) {
+        if (PYPI[m[1]]) reqs.add(PYPI[m[1]]);
+      }
+    }
+    const {mount} = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.4.0/build/stlite.js");
+    mount({entrypoint: entry, files, requirements: [...reqs],
+           streamlitConfig: {"theme.base": "light", "client.toolbarMode": "minimal"}},
+          document.getElementById("root"));
+    msg.textContent = "";
+  }
+} catch (e) {
+  console.error(e);
+  msg.textContent = "앱을 열지 못했습니다. 잠시 뒤 새로고침합니다.";
+}
+</script>
+</body>
+</html>

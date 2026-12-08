@@ -6,8 +6,8 @@ import pandas as pd
 import requests
 import streamlit as st
 
-# 구글 시트 웹 앱 주소 (Streamlit Secrets에서 불러오기)
-SHEET_URL = st.secrets["SHEET_URL"]
+# 구글 시트 웹 앱 주소 (앱 코드는 누구나 볼 수 있으니 시트에는 날짜 · 메뉴만 저장한다)
+SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec"  # 4차시에 복사한 웹 앱 URL로 바꾼다
 NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo"
 today = datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y%m%d")
 

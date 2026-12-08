@@ -1,11 +1,10 @@
 [두근두근 급식실] 4차시 · 구글 시트에 하트 저장하기
 [수업 준비 안내]
 0. 번호대로 앉아 주세요! PC가 잘 안되면 디벗을 지금 바로 가지러 다녀오세요!(3분 컷)
-1. 수업을 위한 준비: 깃헙, 스트림릿, 생성형 AI 도구에 미리 로그인해 주세요!
+1. 수업을 위한 준비: 깃헙, 생성형 AI 도구에 미리 로그인해 주세요!
 
 [웹앱 개발용 도구]
 - https://github.com/
-- https://share.streamlit.io/ * 깃허브 아이디로 로그인
 
 [생성형 AI 도구]
 - https://chatgpt.com/
@@ -21,13 +20,13 @@
 [수업 안내]
 0. 학습목표
 - 구글 시트와 Apps Script로 데이터를 저장하는 웹 앱을 만들 수 있다.
-- 웹 앱 주소를 Streamlit Secrets에 넣어 사용할 수 있다.
+- 웹 앱 주소를 내 앱 코드에 넣어 사용할 수 있다.
 
 1. 수업내용 (교재: https://greatsong.github.io/dglunch/lesson04.html)
 1) sheets.new로 새 시트 만들기, A1 시각 / B1 날짜 / C1 메뉴
 2) 확장 프로그램 → Apps Script에 교재 코드 붙여 넣기 → 웹 앱으로 배포(모든 사용자)
 3) 중간 점검 주소 두 개 열어 보기
-4) Streamlit Settings → Secrets에 SHEET_URL 넣기
+4) main.py 맨 위에 SHEET_URL = "…/exec" 한 줄 넣기(시트에는 이름·학번 저장 안 함)
 5) 하트가 시트에 저장되는 앱 주문하고 배포하기
 
 2. 댓글로 제출하기

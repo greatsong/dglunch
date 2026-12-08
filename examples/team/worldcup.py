@@ -5,7 +5,7 @@ import requests
 import streamlit as st
 
 VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes"
-SHEET_URL = st.secrets["SHEET_URL"]
+SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec"  # 4차시에 복사한 웹 앱 URL로 바꾼다
 today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
 
 

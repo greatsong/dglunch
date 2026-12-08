@@ -20,9 +20,9 @@
   <span class="eyebrow">공통 · 4차시 · 구글 시트</span>
   <h1>구글 시트에 <span class="a">하트 저장하기</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.</li><li>웹 앱 주소를 Streamlit Secrets에 넣습니다.</li><li>하트가 시트에 저장되는 앱으로 바꿔 배포합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.</li><li>웹 앱 주소를 <code>main.py</code> 맨 위에 적습니다.</li><li>하트가 시트에 저장되는 앱으로 바꿔 배포합니다.</li></ul></div>
   <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 4차시)</p>
-  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 중간 점검</a><a href="#s4">4. Secrets에 주소 넣기</a><a href="#s5">5. AI에게 저장하는 앱 주문하기</a></nav>
+  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 중간 점검</a><a href="#s4">4. 코드에 웹 앱 주소 넣기</a><a href="#s5">5. AI에게 저장하는 앱 주문하기</a></nav>
   <h2 id="s1">1. 왜 저장이 필요할까</h2>
 <p>2·3차시에 만든 하트 버튼의 하트는 <code>st.session_state</code>에 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
 <p class="mini-note">학교 구글 계정으로 진행합니다. 배포할 때 <b>모든 사용자</b>가 보이지 않으면 개인 @gmail.com 계정으로 다시 만듭니다.</p><h2 id="s2">2. 시트와 웹 앱 만들기</h2>
@@ -32,6 +32,8 @@ function doGet(e) {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   const p = e.parameter;
   if (p.menu) {                                  // 메뉴가 붙어 오면 → 한 줄 저장
+    // 웹 앱 주소는 앱 코드에 보이므로, 날짜(여덟 자리)와 짧은 메뉴 이름만 받는다
+    if (!/^\d{8}$/.test(p.date || "") || String(p.menu).length &gt; 30) return json_({ ok: false, error: "날짜나 메뉴 형식이 맞지 않습니다." });
     const now = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
     sh.appendRow(["'" + now, "'" + p.date, p.menu]);   // 작은따옴표 = 글자 그대로 저장
     return json_({ ok: true });
@@ -50,15 +52,15 @@ function json_(data) {
 <p>앱을 고치기 전에 웹 앱부터 시험합니다.</p>
 <table class="daymap"><thead><tr><th>새 탭에서 열 주소</th><th>결과</th></tr></thead><tbody><tr><td><code>웹앱URL?date=20261201&amp;menu=시험</code></td><td><code>{"ok":true}</code>가 보이고 시트에 한 줄이 생깁니다.</td></tr><tr><td><code>웹앱URL?date=20261201</code></td><td><code>{"ok":true,"counts":{"시험":1}}</code>가 보입니다.</td></tr></tbody></table>
 <p class="ok">✓ 두 주소가 모두 위처럼 나오면 구글 쪽은 완성입니다. 시험으로 넣은 2행은 행 번호를 오른쪽 클릭해 <b>행 삭제</b>로 지웁니다.</p>
-<div class="callout warn"><div class="h">🧯 로그인 화면이 나오거나 앱에서 JSONDecodeError가 나면</div><p>액세스 권한이 <b>모든 사용자</b>인지, 주소가 <code>/exec</code>까지 모두 복사되었는지 확인합니다. 권한은 <b>배포 → 배포 관리 → 편집(연필)</b>에서 바꾸고, 버전을 <b>새 버전</b>으로 골라 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div><h2 id="s4">4. Secrets에 주소 넣기</h2>
-<p><a href="https://share.streamlit.io/" target="_blank" rel="noopener">Streamlit 작업 공간 ↗</a>에서 내 앱 오른쪽 <b>⋮ → Settings → Secrets</b>에 아래 한 줄을 넣고 <b>Save changes</b>를 누릅니다.</p>
-<div class="codewrap code"><span class="label">Secrets</span><button type="button" class="copy-btn">복사</button><pre>SHEET_URL = "https://script.google.com/macros/s/…/exec"</pre></div>
-<p>이름은 세 곳에서 한 글자도 다르면 안 됩니다.</p>
-<table class="daymap"><thead><tr><th>어디에서</th><th>어떻게</th></tr></thead><tbody><tr><td>Secrets</td><td><code>SHEET_URL = "…"</code></td></tr><tr><td>코드</td><td><code>st.secrets["SHEET_URL"]</code></td></tr><tr><td>프롬프트</td><td>“Streamlit Secrets의 SHEET_URL에서 불러와”</td></tr></tbody></table>
-<p class="mini-note">따옴표 안에는 내가 복사한 <code>/exec</code> 주소 전체를 붙여 넣습니다. 주소를 아는 사람은 누구나 시트에 기록할 수 있으므로 코드에 직접 적어 GitHub에 올리지 않습니다.</p><h2 id="s5">5. AI에게 저장하는 앱 주문하기</h2>
+<div class="callout warn"><div class="h">🧯 로그인 화면이 나오거나 앱에서 JSONDecodeError가 나면</div><p>액세스 권한이 <b>모든 사용자</b>인지, 주소가 <code>/exec</code>까지 모두 복사되었는지 확인합니다. 권한은 <b>배포 → 배포 관리 → 편집(연필)</b>에서 바꾸고, 버전을 <b>새 버전</b>으로 골라 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div><h2 id="s4">4. 코드에 웹 앱 주소 넣기</h2>
+<p>복사한 웹 앱 URL은 <code>main.py</code> 맨 위에 한 줄로 적습니다. AI에게 주문할 때도 이 한 줄을 그대로 두라고 합니다.</p>
+<div class="codewrap code"><span class="label">main.py 맨 위</span><button type="button" class="copy-btn">복사</button><pre>SHEET_URL = "https://script.google.com/macros/s/…/exec"</pre></div>
+<p>내 앱 저장소는 공개(Public)라서 <b>이 주소는 누구나 볼 수 있습니다.</b> 그래서 시트에는 아래 왼쪽만 저장합니다. Apps Script도 여덟 자리 날짜와 짧은 메뉴 이름만 받게 되어 있습니다.</p>
+<table class="daymap"><thead><tr><th>시트에 저장해도 되는 것</th><th>저장하지 않는 것</th></tr></thead><tbody><tr><td>날짜, 메뉴, 하트 수, 참가 코드</td><td>이름, 학번, 전화번호, 비밀번호, 인증키</td></tr></tbody></table>
+<p class="mini-note">따옴표 안에는 내가 복사한 <code>/exec</code> 주소 전체를 붙여 넣습니다. 앞뒤에 빈칸이 들어가지 않게 합니다.</p><h2 id="s5">5. AI에게 저장하는 앱 주문하기</h2>
 <p>아래 프롬프트를 복사하고, 그 밑에 3차시 ‘오늘 메뉴 꺼내기’의 <code>main.py</code> 코드를 붙여 함께 보냅니다.</p>
-<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 main.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 스트림릿 클라우드에 올릴 거야. 조건:
-- 시트에 연결된 웹 앱 주소는 Streamlit Secrets의 SHEET_URL에서 불러와. (.../exec 로 끝나는 주소야)
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 main.py의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. GitHub Pages에서 stlite로 실행할 거야. 조건:
+- 시트에 연결된 웹 앱 주소는 main.py 맨 위의 SHEET_URL = "…/exec" 한 줄에 적어 둘게. st.secrets는 쓰지 마.
 - 저장: SHEET_URL에 date(여덟 자리 날짜), menu 두 값을 파라미터로 붙여 GET 요청을 보내면 {"ok": true}가 와.
   한글이 깨지지 않게 주소에 직접 이어 붙이지 말고 params로 넘겨 줘.
 - 읽기: SHEET_URL에 date만 붙여 GET 요청을 보내면 {"ok": true, "counts": {"메뉴": 하트 수}}가 와.
@@ -76,8 +78,8 @@ import pandas as pd
 import requests
 import streamlit as st
 
-# 구글 시트 웹 앱 주소 (Streamlit Secrets에서 불러오기)
-SHEET_URL = st.secrets["SHEET_URL"]
+# 구글 시트 웹 앱 주소 (앱 코드는 누구나 볼 수 있으니 시트에는 날짜 · 메뉴만 저장한다)
+SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec"  # 4차시에 복사한 웹 앱 URL로 바꾼다
 NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo"
 today = datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y%m%d")
 
@@ -123,9 +125,9 @@ else:
     else:
         st.write("아직 하트가 없습니다.")</pre></div></details>
 <p class="ok">✓ 하트를 누르면 시트에 한 줄이 생기고, 새로고침하거나 다른 기기에서 열어도 하트 수가 남아 있습니다.</p>
-<p class="mini-note"><code>KeyError: SHEET_URL</code>이 나오면 Secrets의 이름과 따옴표를 확인합니다.</p>
+<p class="mini-note"><code>JSONDecodeError</code>가 나오면 <code>SHEET_URL</code>의 주소가 <code>/exec</code>까지 모두 들어갔는지, 웹 앱의 액세스 권한이 <b>모든 사용자</b>인지 확인합니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>중간 점검 주소 두 개로 저장과 읽기를 확인했습니다.</li><li>웹 앱 주소를 코드가 아니라 Secrets에 넣었습니다.</li><li>하트가 시트에 저장되고 새로고침해도 남습니다.</li></ul>
+  <ul class="checklist"><li>중간 점검 주소 두 개로 저장과 읽기를 확인했습니다.</li><li>웹 앱 주소를 main.py 맨 위에 적었습니다.</li><li>하트가 시트에 저장되고 새로고침해도 남습니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson03.html"><div class="dir">← 이전</div><div class="tt">3차시 · API로 우리 학교 급식 불러오기</div></a>
     <a class="next" href="lesson05.html"><div class="dir">다음 →</div><div class="tt">5차시 · 여러 페이지 앱과 프로젝트 시작</div></a>

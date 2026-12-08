@@ -3,6 +3,8 @@ function doGet(e) {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   const p = e.parameter;
   if (p.menu) {                                  // 메뉴가 붙어 오면 → 한 줄 저장
+    // 웹 앱 주소는 앱 코드에 보이므로, 날짜(여덟 자리)와 짧은 메뉴 이름만 받는다
+    if (!/^\d{8}$/.test(p.date || "") || String(p.menu).length > 30) return json_({ ok: false, error: "날짜나 메뉴 형식이 맞지 않습니다." });
     const now = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
     sh.appendRow(["'" + now, "'" + p.date, p.menu]);   // 작은따옴표 = 글자 그대로 저장
     return json_({ ok: true });

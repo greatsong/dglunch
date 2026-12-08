@@ -6,8 +6,8 @@ import pandas as pd
 import requests
 import streamlit as st
 
-# 구글 시트 웹 앱 주소 (Streamlit Secrets에서 불러오기)
-SHEET_URL = ""  # 샘플: 실제 앱에서는 st.secrets["SHEET_URL"]
+# 구글 시트 웹 앱 주소 (앱 코드는 누구나 볼 수 있으니 시트에는 날짜 · 메뉴만 저장한다)
+SHEET_URL = ""  # 샘플: 실제 앱에서는 내 웹 앱 URL
 if not SHEET_URL:
     # 샘플 전용: 시트 대신 이 브라우저 안에 저장한다(새로고침하면 사라짐). 실제 앱에는 이 부분이 없다
     st.caption("샘플 화면입니다. 실제 앱은 구글 시트에 저장하지만, 이 샘플은 브라우저 안에만 저장합니다.")

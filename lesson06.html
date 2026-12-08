@@ -20,11 +20,11 @@
   <span class="eyebrow">팀 프로젝트 · 6차시 · 만들기</span>
   <h1>팀 앱 <span class="a">만들기</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>팀 저장소와 팀 시트를 만들고 팀 앱을 배포합니다.</li><li>갈래별 기본 예제에서 시작해 우리 팀 기능을 붙입니다.</li><li>참가 코드로 한 사람이 한 번만 제출하게 합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>팀 저장소와 팀 시트를 만들고 팀 앱 주소를 엽니다.</li><li>갈래별 기본 예제에서 시작해 우리 팀 기능을 붙입니다.</li><li>참가 코드로 한 사람이 한 번만 제출하게 합니다.</li></ul></div>
   <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 6차시)</p>
-  <nav class="jump" aria-label="6차시 순서"><a href="#s1">1. 팀 저장소 만들기</a><a href="#s2">2. 팀 시트 만들기</a><a href="#s3">3. 기본 예제로 팀 앱 배포</a><a href="#s4">4. 우리 팀 기능 붙이기</a><a href="#s5">5. 참가 코드로 한 번만</a><a href="#s6">6. 예시 입력 기록</a></nav>
+  <nav class="jump" aria-label="6차시 순서"><a href="#s1">1. 팀 저장소 만들기</a><a href="#s2">2. 팀 시트 만들기</a><a href="#s3">3. 기본 예제로 팀 앱 열기</a><a href="#s4">4. 우리 팀 기능 붙이기</a><a href="#s5">5. 참가 코드로 한 번만</a><a href="#s6">6. 예시 입력 기록</a></nav>
   <h2 id="s1">1. 팀 저장소 만들기</h2>
-<ol><li>저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.</li><li><b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.</li><li>팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.</li></ol>
+<ol><li>저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.</li><li><b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.</li><li>팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.</li><li>1차시처럼 팀 저장소에도 <code>index.html</code>(앱을 여는 파일)을 넣고, <b>Settings → Pages</b>에서 <code>main</code> · <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다.</li></ol>
 <p class="ok">✓ 팀원 모두 팀 저장소에서 파일을 고칠 수 있습니다.</p><h2 id="s2">2. 팀 시트 만들기</h2>
 <ol><li>저장소 담당은 4차시처럼 새 시트를 만들고 A1~D1에 <b>시각 · 날짜 · 메뉴 · 참가 코드</b>를 적습니다.</li><li>Apps Script에 아래 코드를 붙여 넣고 저장합니다.</li><li>함수 목록에서 <code>makeCodes</code>를 골라 <b>실행</b>합니다. 권한 승인 창이 나오면 4차시처럼 승인합니다. <b>참가코드</b> 탭에 코드 30개가 생깁니다.</li><li>4차시처럼 웹 앱으로 배포하고 URL을 복사합니다.</li></ol>
 <details class="sample"><summary>Code.gs (참가 코드 포함)</summary><div class="codewrap code"><span class="label">Code.gs</span><button type="button" class="copy-btn">복사</button><pre>// 두근두근 급식실 · 투표 저장소 + 참가 코드 (시트 1행 머리글: 시각 | 날짜 | 메뉴 | 참가 코드)
@@ -33,6 +33,7 @@ function doGet(e) {
   const sh = ss.getSheets()[0];
   const p = e.parameter;
   if (p.menu) {                                  // 저장: 참가 코드마다 하루 한 번
+    if (!/^\d{8}$/.test(p.date || "") || String(p.menu).length &gt; 30) return json_({ ok: false, error: "날짜나 메뉴 형식이 맞지 않습니다." });
     const code = String(p.code || '').trim().toUpperCase();
     const codeSheet = ss.getSheetByName('참가코드');
     const codes = codeSheet ? codeSheet.getDataRange().getValues().map(function (r) { return String(r[0]); }) : [];
@@ -70,8 +71,8 @@ function makeCodes() {
 
 function json_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
-}</pre></div></details><h2 id="s3">3. 기본 예제로 팀 앱 배포</h2>
-<ol><li>우리 갈래의 기본 예제를 팀 저장소의 <code>main.py</code>로 만들고, <code>requirements.txt</code>에 <code>requests</code>를 적어 커밋합니다.</li><li>Streamlit에서 <b>Create app</b> → 팀 저장소와 <code>main.py</code>를 고릅니다.</li><li><b>Advanced settings → Secrets</b>에 <code>SHEET_URL = &quot;…/exec&quot;</code>를 넣고 <b>Deploy</b>를 누릅니다.</li></ol>
+}</pre></div></details><h2 id="s3">3. 기본 예제로 팀 앱 열기</h2>
+<ol><li>우리 갈래의 기본 예제를 팀 저장소의 <code>main.py</code>로 만들고, <code>requirements.txt</code>에 <code>requests</code>를 적어 커밋합니다.</li><li><code>main.py</code> 맨 위의 <code>SHEET_URL = &quot;…/exec&quot;</code>에 팀 시트의 웹 앱 URL을 넣고 커밋합니다.</li><li>1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.</li></ol>
 <details class="sample"><summary>식단 팀 · 반찬 월드컵</summary><div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import random
 from datetime import datetime, timedelta, timezone
 
@@ -79,7 +80,7 @@ import requests
 import streamlit as st
 
 VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes"
-SHEET_URL = st.secrets["SHEET_URL"]
+SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec"  # 4차시에 복사한 웹 앱 URL로 바꾼다
 today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
 
 
@@ -139,7 +140,7 @@ if st.button("처음부터 다시"):
 import requests
 import streamlit as st
 
-SHEET_URL = st.secrets["SHEET_URL"]
+SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec"  # 4차시에 복사한 웹 앱 URL로 바꾼다
 today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
 
 st.title("오늘은 얼마나 담을까?")
@@ -200,7 +201,7 @@ if st.button("메뉴 보기"):
 <p class="ok">✓ 팀 앱 주소에서 기본 예제가 열립니다.</p><h2 id="s4">4. 우리 팀 기능 붙이기</h2>
 <p>5차시 종이 시안의 버튼 하나만 요청합니다.</p>
 <p>프롬프트 아래에 지금 팀 저장소의 <code>main.py</code> 코드를 붙여 함께 보냅니다.</p>
-<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 main.py의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘. 저장소 주소는 Streamlit Secrets의 SHEET_URL이야. main.py 전체 코드를 한 번에 줘.</pre></div>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 main.py의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘. 시트 웹 앱 주소는 main.py 맨 위의 SHEET_URL 한 줄이야. 그 줄은 그대로 두고 st.secrets는 쓰지 마. main.py 전체 코드를 한 번에 줘.</pre></div>
 <p class="ok">✓ 기존 기능과 새 기능이 모두 열립니다.</p><h2 id="s5">5. 참가 코드로 한 번만</h2>
 <p>식단 팀과 배식 팀이 합니다. 자유 팀은 제출 기능을 붙였을 때 합니다.</p>
 <ol><li>참가코드 탭을 인쇄해 한 장씩 잘라 섞습니다.</li><li>참가자는 코드 한 장을 직접 뽑습니다. 이름과 코드를 함께 적지 않습니다.</li><li>같은 코드로 두 번 제출해 봅니다. 월드컵은 <b>처음부터 다시</b>를 눌러 결승까지 다시 진행한 뒤 확정하고, 배식 안내는 <b>배식받기</b>에서 다시 제출합니다.</li></ol>
@@ -208,7 +209,7 @@ if st.button("메뉴 보기"):
 <table class="daymap"><thead><tr><th>예시 입력</th><th>기대한 화면</th><th>실제 화면</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>
 <p class="ok">✓ 예시 입력 하나와 기대한 화면, 실제 화면을 나란히 적었습니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>팀원 모두 팀 저장소에 들어왔습니다.</li><li>팀 시트와 참가 코드를 만들었습니다.</li><li>팀 앱을 배포하고 SHEET_URL을 넣었습니다.</li><li>우리 팀 기능을 붙였습니다.</li><li>같은 참가 코드의 두 번째 제출이 거부되었습니다.</li></ul>
+  <ul class="checklist"><li>팀원 모두 팀 저장소에 들어왔습니다.</li><li>팀 시트와 참가 코드를 만들었습니다.</li><li>팀 앱 주소를 열고 SHEET_URL을 넣었습니다.</li><li>우리 팀 기능을 붙였습니다.</li><li>같은 참가 코드의 두 번째 제출이 거부되었습니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson05.html"><div class="dir">← 이전</div><div class="tt">5차시 · 여러 페이지 앱과 프로젝트 시작</div></a>
     <a class="next" href="lesson07.html"><div class="dir">다음 →</div><div class="tt">7차시 · 다른 모둠과 앱 시험하고 고치기</div></a>

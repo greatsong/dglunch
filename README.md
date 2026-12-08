@@ -2,12 +2,13 @@
 
 고등학교 정보 8차시 「두근두근 급식실」 학생용 웹 교재입니다.
 
-- 1~4차시(공통): 문제 정의와 첫 Streamlit 배포 → 바이브 코딩 → 나이스 급식 API → 구글 시트 저장
+- 1~4차시(공통): 문제 정의와 첫 Streamlit 앱 공개(GitHub Pages + stlite) → 바이브 코딩 → 나이스 급식 API → 구글 시트 저장
 - 5~8차시(팀 프로젝트): 여러 페이지 앱·GitHub Pages·린 스타트업으로 시작 → 만들기 → 다른 모둠이 사용해 보고 고치기 → 시연·제출
 
 주소
 - 교재: https://greatsong.github.io/dglunch/
 - 차시별 샘플 앱(stlite): https://greatsong.github.io/dglunch/samples/
+- 학생 앱을 여는 파일: `starter/index.html` (학생 저장소에 그대로 넣고 GitHub Pages를 켠다. Streamlit Community Cloud는 만 18세 이상이라 쓰지 않는다)
 - 하트 투표: [오늘 메뉴](https://greatsong.github.io/screens/vote.html?view=today) · [이번 주 메뉴](https://greatsong.github.io/screens/vote.html?view=week) (screens 프로젝트와 같은 데이터)
 
 만드는 법

@@ -4,6 +4,7 @@ function doGet(e) {
   const sh = ss.getSheets()[0];
   const p = e.parameter;
   if (p.menu) {                                  // 저장: 참가 코드마다 하루 한 번
+    if (!/^\d{8}$/.test(p.date || "") || String(p.menu).length > 30) return json_({ ok: false, error: "날짜나 메뉴 형식이 맞지 않습니다." });
     const code = String(p.code || '').trim().toUpperCase();
     const codeSheet = ss.getSheetByName('참가코드');
     const codes = codeSheet ? codeSheet.getDataRange().getValues().map(function (r) { return String(r[0]); }) : [];

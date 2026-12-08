@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import streamlit as st
 
-SHEET_URL = st.secrets["SHEET_URL"]
+SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec"  # 4차시에 복사한 웹 앱 URL로 바꾼다
 today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
 
 st.title("오늘은 얼마나 담을까?")
