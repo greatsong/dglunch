@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나이스 급식 원본 보기</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    pre { background: #f6f7f9; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>🍱 나이스 급식 원본 JSON 보기</h1>
+  <p id="status">불러오는 중…</p>
+  <pre id="raw"></pre>
+
+  <script>
+    // 한국 시간 기준 오늘 날짜를 여덟 자리(예: 20261201)로 만든다
+    // (어느 나라 기기에서 열어도 한국 날짜가 되도록 Asia/Seoul을 지정한다)
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+
+    const params = new URLSearchParams({
+      Type: "json",
+      ATPT_OFCDC_SC_CODE: "B10",   // 서울특별시교육청
+      SD_SCHUL_CODE: "7010073",    // 당곡고등학교
+      MMEAL_SC_CODE: "2",          // 중식
+      MLSV_YMD: today,
+    });
+
+    fetch("https://open.neis.go.kr/hub/mealServiceDietInfo?" + params)
+      .then(response => {
+        document.getElementById("status").textContent = "상태코드: " + response.status;
+        return response.json();
+      })
+      .then(data => {
+        // 받은 JSON을 보기 좋게 줄을 맞춰 보여 준다
+        document.getElementById("raw").textContent = JSON.stringify(data, null, 2);
+      });
+  </script>
+</body>
+</html>

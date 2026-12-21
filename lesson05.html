@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5차시 · 여러 페이지 앱과 프로젝트 시작 · 두근두근 급식실</title>
+<title>5차시 · 한 파일 두 화면과 프로젝트 시작 · 두근두근 급식실</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/book.css">
@@ -18,44 +18,143 @@
 <div class="wrap">
 <main>
   <span class="eyebrow">팀 프로젝트 · 5차시 · 프로젝트 시작</span>
-  <h1>여러 페이지 앱과 <span class="a">프로젝트 시작</span></h1>
+  <h1>한 파일 두 화면과 <span class="a">프로젝트 시작</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>지금까지 만든 화면을 여러 페이지 앱으로 묶습니다.</li><li>내 앱 옆에 소개 페이지 하나를 더 공개합니다.</li><li>린 스타트업 방식으로 프로젝트를 시작해 팀의 문제를 정의합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>지금까지 만든 두 화면을 <code>index.html</code> 하나로 묶습니다.</li><li>린 스타트업 방식으로 프로젝트를 시작해 팀의 문제를 정의합니다.</li></ul></div>
   
-  <nav class="jump" aria-label="5차시 순서"><a href="#s1">1. 여러 페이지 앱 만들기</a><a href="#s2">2. 소개 페이지 만들기</a><a href="#s3">3. 린 스타트업</a><a href="#s4">4. 모둠과 갈래 정하기</a><a href="#s5">5. 문제 정의</a><a href="#s6">6. MVP 정하기</a><a href="#s7">7. 종이 시안 두 장</a></nav>
-  <h2 id="s1">1. 여러 페이지 앱 만들기</h2>
-<p>저장소에 <code>pages</code> 폴더를 만들고 파이썬 파일을 넣으면, 앱 왼쪽에 페이지 메뉴가 생깁니다.</p>
-<ol><li><code>lunch-app</code> 저장소에서 <b>Add file → Create new file</b>을 누릅니다.</li><li>파일 이름 칸에 <code>pages/1_날짜별_급식.py</code>를 적습니다. <code>pages/</code>까지 적으면 폴더가 저절로 만들어집니다.</li><li>3차시 ‘날짜를 골라 보기’ 코드를 붙여 넣고 <b>Commit changes</b>를 누릅니다.</li><li>같은 방법으로 <code>pages/2_자주_나온_메뉴.py</code>도 만듭니다.</li></ol>
-<table class="daymap"><thead><tr><th>파일</th><th>앱 왼쪽 메뉴에 보이는 이름</th></tr></thead><tbody><tr><td><code>main.py</code></td><td>main (첫 화면)</td></tr><tr><td><code>pages/1_날짜별_급식.py</code></td><td>날짜별 급식</td></tr><tr><td><code>pages/2_자주_나온_메뉴.py</code></td><td>자주 나온 메뉴</td></tr></tbody></table>
-<p class="ok">✓ 앱 왼쪽 메뉴에서 페이지를 바꿀 수 있습니다.</p>
-<p class="mini-note">파일 이름 앞의 숫자는 메뉴 순서이고, 밑줄(_)은 메뉴에서 빈칸으로 보입니다.</p><h2 id="s2">2. 소개 페이지 만들기</h2>
-<p>1차시에 켠 GitHub Pages는 저장소의 다른 HTML 파일도 함께 공개합니다. <code>index.html</code>은 앱을 여는 파일이니 그대로 두고, 소개 페이지는 새 파일로 만듭니다.</p>
-<ol><li><code>lunch-app</code> 저장소에서 <b>Add file → Create new file</b>로 <code>about.html</code>을 만들고 아래 내용을 붙여 넣어 커밋합니다.</li><li>1~2분 뒤 <code>https://내Username.github.io/lunch-app/about.html</code>을 엽니다.</li></ol>
-<div class="codewrap code"><span class="label">about.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+  <nav class="jump" aria-label="5차시 순서"><a href="#s1">1. 한 파일에 두 화면 만들기</a><a href="#s2">2. 린 스타트업</a><a href="#s3">3. 모둠과 갈래 정하기</a><a href="#s4">4. 문제 정의</a><a href="#s5">5. MVP 정하기</a><a href="#s6">6. 종이 시안 두 장</a></nav>
+  <h2 id="s1">1. 한 파일에 두 화면 만들기</h2>
+<p>3차시의 ‘날짜별 급식’과 ‘자주 나온 메뉴’를 버튼으로 바꿔 보는 앱 하나로 합칩니다. 파일은 여전히 <code>index.html</code> 하나입니다.</p>
+<p>아래 프롬프트를 복사하고, 그 밑에 3차시 두 화면의 코드를 차례로 붙여 함께 보냅니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 두 index.html 코드(날짜별 급식, 자주 나온 메뉴)를 index.html 하나로 합쳐 줘.
+- index.html 파일 하나로 만들어 줘. HTML · CSS · 자바스크립트를 모두 이 파일 안에 넣고, 다른 파일(.js · .css · .py)은 만들지 마. 외부 라이브러리 없이, 설치나 배포 설명도 빼 줘.
+- 위쪽에 버튼 두 개(📅 날짜별 급식, 🥇 자주 나온 메뉴)를 두고, 누른 버튼의 화면만 보이게 해 줘.
+- 화면을 바꿔도 주소(URL)는 바뀌지 않게 해 줘. 파일을 나누거나 #주소 · 다른 페이지로 이동하지 마.
+- 나이스에서 급식을 불러오는 함수는 하나로 만들어 두 화면이 같이 쓰게 해 줘.
+- 한국어 라벨, 초보자용 한국어 주석. index.html 전체 코드를 한 번에 줘.</pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;
-&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;두근두근 급식실&lt;/title&gt;&lt;/head&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;두근두근 급식실&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 24px auto; padding: 0 16px; }
+    nav button { font-size: 16px; padding: 8px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    nav button.on { background: #f28c8c; color: #fff; border-color: #f28c8c; }
+    .cal, .big { font-size: 28px; font-weight: 700; margin: 12px 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+    .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+    .bar .name { width: 150px; text-align: right; font-size: 14px; }
+    .bar .fill { background: #f28c8c; height: 18px; border-radius: 4px; }
+  &lt;/style&gt;
+&lt;/head&gt;
 &lt;body&gt;
-  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
-  &lt;p&gt;&lt;a href="./"&gt;내 급식 앱 열기&lt;/a&gt;&lt;/p&gt;
-  &lt;p&gt;우리 학교 급식 데이터로 만든 앱입니다.&lt;/p&gt;
+  &lt;h1&gt;🍱 두근두근 급식실&lt;/h1&gt;
+  &lt;!-- 화면 고르기 버튼: 화면을 바꿔도 주소는 그대로다 --&gt;
+  &lt;nav&gt;
+    &lt;button data-screen="byDate" class="on"&gt;📅 날짜별 급식&lt;/button&gt;
+    &lt;button data-screen="often"&gt;🥇 자주 나온 메뉴&lt;/button&gt;
+  &lt;/nav&gt;
+
+  &lt;section id="byDate"&gt;
+    &lt;h2&gt;날짜별 우리 학교 급식&lt;/h2&gt;
+    &lt;label&gt;날짜를 고르세요 &lt;input type="date" id="day"&gt;&lt;/label&gt;
+    &lt;div id="result"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id="often" hidden&gt;
+    &lt;h2&gt;최근 4주 동안 자주 나온 메뉴&lt;/h2&gt;
+    &lt;p&gt;급식이 있었던 날 &lt;span class="big" id="days"&gt;…&lt;/span&gt;&lt;/p&gt;
+    &lt;div id="chart"&gt;불러오는 중…&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;script&gt;
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+    const DAY = 24 * 60 * 60 * 1000;
+    const ymd = date =&gt; date.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+
+    // 두 화면이 같이 쓰는 함수: start~end 급식을 { 날짜: { dishes, cal } }로 돌려준다
+    async function getMeals(start, end) {
+      const params = new URLSearchParams({
+        Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2",
+        MLSV_FROM_YMD: start, MLSV_TO_YMD: end,
+      });
+      const data = await (await fetch(NEIS + "?" + params)).json();
+      const meals = {};
+      if (!data.mealServiceDietInfo) return meals;
+      for (const row of data.mealServiceDietInfo[1].row) {
+        const dishes = row.DDISH_NM.split("&lt;br/&gt;").map(d =&gt; d.replace(/\s*\([0-9.\s]+\)/g, "").trim()).filter(d =&gt; d);
+        meals[row.MLSV_YMD] = { dishes, cal: row.CAL_INFO };
+      }
+      return meals;
+    }
+
+    // ---------- 화면 1: 날짜별 급식 ----------
+    const dayInput = document.getElementById("day");
+    dayInput.value = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+    async function showByDate() {
+      const key = dayInput.value.replaceAll("-", "");
+      const result = document.getElementById("result");
+      result.textContent = "불러오는 중…";
+      const meal = (await getMeals(key, key))[key];
+      result.innerHTML = meal
+        ? `&lt;div class="cal"&gt;칼로리 ${meal.cal}&lt;/div&gt;&lt;div class="cards"&gt;${meal.dishes.map(d =&gt; `&lt;div class="card"&gt;${d}&lt;/div&gt;`).join("")}&lt;/div&gt;`
+        : "이날은 급식 정보가 없습니다.";
+    }
+    dayInput.addEventListener("change", showByDate);
+
+    // ---------- 화면 2: 자주 나온 메뉴 ----------
+    let oftenDone = false;
+    async function showOften() {
+      if (oftenDone) return;      // 한 번 그렸으면 다시 불러오지 않는다
+      oftenDone = true;
+      const meals = {};
+      for (let week = 0; week &lt; 4; week++) {     // 5일치 제한 때문에 1주씩 4번
+        const end = new Date(Date.now() - 7 * week * DAY);
+        Object.assign(meals, await getMeals(ymd(new Date(end.getTime() - 6 * DAY)), ymd(end)));
+      }
+      const count = {};
+      for (const meal of Object.values(meals)) {
+        for (const dish of new Set(meal.dishes)) count[dish] = (count[dish] || 0) + 1;
+      }
+      document.getElementById("days").textContent = Object.keys(meals).length + "일";
+      const top = Object.entries(count).sort((a, b) =&gt; b[1] - a[1]).slice(0, 10);
+      const max = top.length ? top[0][1] : 1;
+      document.getElementById("chart").innerHTML = top.map(([menu, n]) =&gt;
+        `&lt;div class="bar"&gt;&lt;span class="name"&gt;${menu}&lt;/span&gt;&lt;span class="fill" style="width:${n / max * 300}px"&gt;&lt;/span&gt;${n}일&lt;/div&gt;`).join("");
+    }
+
+    // ---------- 화면 바꾸기 ----------
+    for (const button of document.querySelectorAll("nav button")) {
+      button.addEventListener("click", () =&gt; {
+        for (const b of document.querySelectorAll("nav button")) b.classList.toggle("on", b === button);
+        for (const s of document.querySelectorAll("section")) s.hidden = s.id !== button.dataset.screen;
+        if (button.dataset.screen === "often") showOften();
+      });
+    }
+    showByDate();
+  &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</pre></div>
-<p class="ok">✓ 소개 페이지의 링크를 누르면 내 앱이 열립니다.</p>
-<p class="mini-note">링크의 <code>./</code>는 ‘같은 폴더의 첫 화면’, 곧 내 앱이라는 뜻입니다.</p><h2 id="s3">3. 린 스타트업</h2>
+&lt;/html&gt;</pre></div></details>
+<ol><li><code>lunch-app</code> 저장소의 <code>index.html</code>을 AI가 준 코드로 바꿔 커밋합니다.</li><li>1~2분 뒤 내 앱 주소를 새로고침합니다.</li></ol>
+<p class="ok">✓ 위쪽 버튼으로 두 화면을 오가고, 화면을 바꾼 뒤 새로고침해도 앱이 그대로 열립니다.</p>
+<p class="mini-note">파일을 여러 개로 나누거나 주소가 바뀌는 방식으로 만들면, 바뀐 주소에서 새로고침할 때 GitHub Pages가 404를 낼 수 있습니다. 그래서 한 파일 안에서 화면만 바꿉니다.</p><h2 id="s2">2. 린 스타트업</h2>
 <p>이제 기능 설명은 끝났습니다. 오늘부터 팀 프로젝트를 <b>린 스타트업</b> 방식으로 진행합니다. 꼭 필요한 기능만 넣은 첫 판(<b>MVP</b>, 최소 기능 제품)을 빨리 만들고, 써 보고, 고치는 일을 반복합니다.</p>
-<table class="daymap"><thead><tr><th>단계</th><th>하는 일</th><th>차시</th></tr></thead><tbody><tr><td>문제 정의</td><td>누구의 어떤 문제를 풀지 정한다</td><td>5차시</td></tr><tr><td>만들기</td><td>MVP를 만들어 배포한다</td><td>6차시</td></tr><tr><td>측정하기</td><td>다른 모둠이 써 본다</td><td>7차시</td></tr><tr><td>배우기</td><td>멈춘 곳을 고친다</td><td>7차시</td></tr><tr><td>발표</td><td>시연하고 제출한다</td><td>8차시</td></tr></tbody></table><h2 id="s4">4. 모둠과 갈래 정하기</h2>
+<table class="daymap"><thead><tr><th>단계</th><th>하는 일</th><th>차시</th></tr></thead><tbody><tr><td>문제 정의</td><td>누구의 어떤 문제를 풀지 정한다</td><td>5차시</td></tr><tr><td>만들기</td><td>MVP를 만들어 배포한다</td><td>6차시</td></tr><tr><td>측정하기</td><td>다른 모둠이 써 본다</td><td>7차시</td></tr><tr><td>배우기</td><td>멈춘 곳을 고친다</td><td>7차시</td></tr><tr><td>발표</td><td>시연하고 제출한다</td><td>8차시</td></tr></tbody></table><h2 id="s3">3. 모둠과 갈래 정하기</h2>
 <table class="daymap"><thead><tr><th>갈래</th><th>도울 일</th><th>6차시 기본 예제</th></tr></thead><tbody><tr><td>식단 팀</td><td>다시 먹고 싶은 반찬 알아보기</td><td>반찬 월드컵</td></tr><tr><td>배식 팀</td><td>반찬을 얼마나 담을지 안내하기</td><td>담는 방식별 안내</td></tr><tr><td>자유 팀</td><td>모둠이 직접 고른 급식 문제</td><td>날짜별 메뉴 보기</td></tr></tbody></table>
 <table class="daymap"><thead><tr><th>맡은 일</th><th>하는 일</th></tr></thead><tbody><tr><td>저장소</td><td>팀 GitHub 저장소와 배포</td></tr><tr><td>요청</td><td>AI에 보낼 요청문 작성</td></tr><tr><td>시험</td><td>예시 입력으로 앱 시험하기</td></tr><tr><td>기록</td><td>모둠 기록지와 제출</td></tr></tbody></table>
-<p class="ok">✓ 모둠 이름, 갈래, 맡은 일이 정해졌습니다.</p><h2 id="s5">5. 문제 정의</h2>
+<p class="ok">✓ 모둠 이름, 갈래, 맡은 일이 정해졌습니다.</p><h2 id="s4">4. 문제 정의</h2>
 <p>1차시에 단 질문 댓글 가운데 하나를 골라 팀 주제로 다듬고, 클래스룸 댓글로 답니다.</p>
-<div class="codewrap prompt"><span class="label">클래스룸 댓글</span><button type="button" class="copy-btn">복사</button><pre>우리 팀은 (누가) (언제) (무엇을) 하도록 돕는다.</pre></div><h2 id="s6">6. MVP 정하기</h2>
+<div class="codewrap prompt"><span class="label">클래스룸 댓글</span><button type="button" class="copy-btn">복사</button><pre>우리 팀은 (누가) (언제) (무엇을) 하도록 돕는다.</pre></div><h2 id="s5">5. MVP 정하기</h2>
 <p>앱을 연 사람이 가장 먼저 누를 버튼 하나만 정합니다.</p>
-<table class="daymap"><thead><tr><th>정할 것</th><th>예시</th><th>우리 팀</th></tr></thead><tbody><tr><td>사용자</td><td>처음 보는 반찬 앞에 선 학생</td><td></td></tr><tr><td>입력</td><td>반찬과 담는 방식 고르기</td><td></td></tr><tr><td>화면에 보일 것</td><td>그 방식에 맞는 안내</td><td></td></tr></tbody></table><h2 id="s7">7. 종이 시안 두 장</h2>
+<table class="daymap"><thead><tr><th>정할 것</th><th>예시</th><th>우리 팀</th></tr></thead><tbody><tr><td>사용자</td><td>처음 보는 반찬 앞에 선 학생</td><td></td></tr><tr><td>입력</td><td>반찬과 담는 방식 고르기</td><td></td></tr><tr><td>화면에 보일 것</td><td>그 방식에 맞는 안내</td><td></td></tr></tbody></table><h2 id="s6">6. 종이 시안 두 장</h2>
 <ol><li>첫 장에는 앱을 처음 연 화면, 둘째 장에는 버튼을 누른 뒤의 화면을 그립니다.</li><li>두 장을 겹쳐 놓고, 짝이 버튼을 짚으면 둘째 장을 보여 줍니다.</li></ol>
 <div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>우리 앱을 사용할 사람은 [사람], 사용할 곳은 [장면]이야. 종이 시안에는 [버튼]이 있고 누르면 [결과]가 보여. 내가 그린 두 화면의 순서를 정리해 줘. 구현 전에 빠진 조건 한 가지만 물어봐 줘.</pre></div>
 <p class="ok">✓ AI가 물은 빠진 조건 하나를 시안에 적었습니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>앱 왼쪽 메뉴에 페이지가 생겼습니다.</li><li>소개 페이지에서 내 앱이 열립니다.</li><li>모둠, 갈래, 맡은 일을 정했습니다.</li><li>팀 주제 한 줄을 댓글로 달았습니다.</li><li>MVP와 종이 시안 두 장을 정했습니다.</li></ul>
+  <ul class="checklist"><li>한 index.html에서 두 화면을 오갑니다.</li><li>모둠, 갈래, 맡은 일을 정했습니다.</li><li>팀 주제 한 줄을 댓글로 달았습니다.</li><li>MVP와 종이 시안 두 장을 정했습니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson04.html"><div class="dir">← 이전</div><div class="tt">4차시 · 구글 시트에 하트 저장하기</div></a>
     <a class="next" href="lesson06.html"><div class="dir">다음 →</div><div class="tt">6차시 · 팀 앱 만들기</div></a>

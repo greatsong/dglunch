@@ -27,7 +27,7 @@
     <ul>
       <li>급식 메뉴에 하트를 보내 우리 학교 데이터를 직접 만듭니다.</li>
       <li>당곡고 급식 데이터를 살펴보고, 급식 데이터에 대한 질문을 만들어 공유합니다.</li>
-      <li>세 줄짜리 첫 Streamlit 앱을 GitHub Pages로 공개하고, 앱 주소를 클래스룸 댓글로 제출합니다.</li>
+      <li><code>index.html</code> 한 파일짜리 첫 웹 앱을 GitHub Pages로 공개하고, 앱 주소를 클래스룸 댓글로 제출합니다.</li>
     </ul>
   </div>
 
@@ -77,126 +77,30 @@
   <div class="guide"><details open><summary><span class="n">A</span>GitHub 가입하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>새 탭에서 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>을 엽니다.</p><p><span class="num">2</span><b class="k">Email</b>에 지금 열어 볼 수 있는 메일 주소를 적습니다.</p><p><span class="num">3</span><b class="k">Password</b>에 비밀번호를 적습니다.</p><p><span class="num">4</span><b class="k">Username</b>에 영어로 된 내 사용자 이름을 적습니다. 학번과 실명은 넣지 않습니다.</p><p><span class="num">5</span><b class="k">Continue</b>(또는 <b class="k">Create account</b>)를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/signup 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/signup</span></div><div class="screen"><div class="h">Sign up to GitHub</div><div class="f"><label>Email</label><span class="hl" data-n="2" style="display:inline-block"><div class="box">내메일@gmail.com</div></span></div><div class="f"><label>Password</label><span class="hl" data-n="3" style="display:inline-block"><div class="box">••••••••</div></span></div><div class="f"><label>Username</label><span class="hl" data-n="4" style="display:inline-block"><div class="box">dg-lunch-0123</div></span></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn dark">Continue ›</span></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">6</span>본인 확인 퍼즐이 나오면 화면 안내대로 풉니다.</p><p><span class="num">7</span>메일함에서 GitHub가 보낸 메일을 열고, <b class="k">인증 코드</b>를 가입 화면에 입력합니다.</p><p class="mini-note">메일이 없으면 스팸함을 보고, 다시 보냈다면 가장 최근 메일을 엽니다.</p></div><figure class="mock gh" aria-label="github.com/account_verifications 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/account_verifications</span></div><div class="screen"><div class="h">Confirm your email address</div><p class="muted">We sent a code to 내메일@gmail.com</p><div class="f"><label>Enter code</label><span class="hl" data-n="7" style="display:inline-block"><div class="box">1 2 3 4 5 6 7 8</div></span></div><span class="btn dark">Continue</span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">8</span>가입이 끝나면 오른쪽 위 동그란 프로필 그림을 누릅니다.</p><p><span class="num">9</span>맨 위에 보이는 <b class="k">내 Username</b>을 공책에 적어 둡니다. 배포할 때 다시 사용합니다.</p></div><figure class="mock gh" aria-label="github.com 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com</span></div><div class="screen"><div class="row" style="justify-content:flex-end"><span class="hl" data-n="8" style="display:inline-block"><span class="tag">👤</span></span></div><div class="menu" style="margin-left:auto"><span class="hl" data-n="9" style="display:inline-block"><div><b>dg-lunch-0123</b></div></span><div class="muted">Your profile</div><div class="muted">Your repositories</div><div class="muted">Sign out</div></div></div></figure></div></div></details></div>
 
   <!-- 5 -->
-  <h2 id="first-app">5. 세 줄짜리 첫 앱 공개하기</h2>
-  <div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import streamlit as st
-st.title("두근두근 급식실")
-st.write("오늘 우리 학교 점심")</pre></div>
-  <details class="sample"><summary>index.html (앱을 여는 파일 · 고치지 않음) 펼쳐서 복사하기</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>---
----
-&lt;!doctype html&gt;
+  <h2 id="first-app">5. 첫 웹 앱 공개하기</h2>
+  <div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;
 &lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
-&lt;title&gt;두근두근 급식실&lt;/title&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.4.0/build/stlite.css"&gt;
-&lt;style&gt;body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#2c3e50}#msg{padding:24px}#msg:empty{display:none}&lt;/style&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;두근두근 급식실&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;!--
-  두근두근 급식실 · 앱을 여는 파일 (이 파일은 고치지 않습니다)
-  - 같은 저장소의 main.py를 브라우저 안의 파이썬(stlite)으로 실행합니다.
-  - pages 폴더의 .py, requirements.txt, csv 파일도 함께 불러옵니다.
-  - 이 저장소는 누구나 볼 수 있습니다. 이름 · 학번 · 비밀번호 · 인증키는 코드에 적지 않습니다.
-  - 맨 위의 --- 두 줄은 GitHub Pages가 저장소 파일 목록을 채우는 데 씁니다. 지우지 않습니다.
---&gt;
-&lt;p id="msg" role="status"&gt;앱을 준비하고 있습니다. 처음 열 때는 30초쯤 걸립니다.&lt;/p&gt;
-&lt;div id="root"&gt;&lt;/div&gt;
-&lt;script type="application/json" id="repo-files"&gt;{{ site.static_files | map: "path" | jsonify }}&lt;/script&gt;
-&lt;script type="module"&gt;
-const msg = document.getElementById("msg");
-const KEEP = /\.(py|csv|tsv|json|txt|png|jpe?g|gif|webp|svg)$/i;
-const BINARY = /\.(png|jpe?g|gif|webp)$/i;
-const SKIP = /^(index\.html|README\.md|LICENSE.*|requirements\.txt)$/i;
-const PYPI = {requests: "requests", pandas: "pandas", numpy: "numpy", matplotlib: "matplotlib",
-  plotly: "plotly", seaborn: "seaborn", scipy: "scipy", PIL: "pillow", sklearn: "scikit-learn",
-  bs4: "beautifulsoup4", openpyxl: "openpyxl"};
-
-function listFrom(text) {
-  try {
-    const list = JSON.parse(text);
-    return Array.isArray(list) ? list.map(p =&gt; String(p).replace(/^\//, "")) : null;
-  } catch (e) { return null; }
-}
-
-async function fileList() {
-  // 고친 뒤 새로고침하면 바로 반영되도록 이 페이지를 한 번 더 새로 읽어 목록을 꺼낸다.
-  try {
-    const r = await fetch("./?v=" + Date.now(), {cache: "no-store"});
-    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
-    const fresh = listFrom(doc.getElementById("repo-files")?.textContent || "");
-    if (fresh) return fresh;
-  } catch (e) { /* 아래 목록을 쓴다 */ }
-  return listFrom(document.getElementById("repo-files").textContent) || [];
-}
-
-async function read(name, binary) {
-  const r = await fetch(encodeURI(name) + "?v=" + Date.now(), {cache: "no-store"});
-  if (!r.ok) return null;
-  return binary ? new Uint8Array(await r.arrayBuffer()) : await r.text();
-}
-
-try {
-  const names = (await fileList()).filter(n =&gt; KEEP.test(n) &amp;&amp; !SKIP.test(n));
-  for (const n of ["main.py", "app.py"]) if (!names.includes(n)) names.push(n);
-  const files = {};
-  const queue = [...names];
-  while (queue.length) {
-    const name = queue.shift();
-    if (name in files) continue;
-    const body = await read(name, BINARY.test(name));
-    if (body === null) continue;
-    files[name] = BINARY.test(name) ? {data: body} : body;
-    if (name.endsWith(".py")) {          // 코드가 이름으로 부르는 파일(st.Page("pages/…py"), 'data.csv')도 가져온다
-      for (const m of body.matchAll(/["']([\w가-힣./-]+\.(?:py|csv|tsv|json|txt))["']/g)) {
-        const ref = m[1].replace(/^\.\//, "");
-        if (!(ref in files) &amp;&amp; !queue.includes(ref)) queue.push(ref);
-      }
-    }
-  }
-  const entry = files["main.py"] !== undefined ? "main.py" : files["app.py"] !== undefined ? "app.py" : null;
-  if (!entry) {
-    msg.textContent = "main.py를 찾지 못했습니다. 저장소 첫 화면에 main.py와 index.html이 나란히 있는지 확인합니다.";
-  } else {
-    const reqs = new Set(["tzdata"]);
-    const txt = await read("requirements.txt", false);
-    for (const line of (txt || "").split("\n")) {
-      const pkg = line.replace(/#.*/, "").trim();
-      if (pkg &amp;&amp; !/^streamlit\b/i.test(pkg)) reqs.add(pkg);
-    }
-    for (const [name, body] of Object.entries(files)) {
-      if (!name.endsWith(".py")) continue;
-      for (const m of body.matchAll(/^\s*(?:import|from)\s+([A-Za-z_]\w*)/gm)) {
-        if (PYPI[m[1]]) reqs.add(PYPI[m[1]]);
-      }
-    }
-    const {mount} = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.4.0/build/stlite.js");
-    mount({entrypoint: entry, files, requirements: [...reqs],
-           streamlitConfig: {"theme.base": "light", "client.toolbarMode": "minimal"}},
-          document.getElementById("root"));
-    msg.textContent = "";
-  }
-} catch (e) {
-  console.error(e);
-  msg.textContent = "앱을 열지 못했습니다. 잠시 뒤 새로고침합니다.";
-}
-&lt;/script&gt;
+  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
+  &lt;p&gt;오늘 우리 학교 점심&lt;/p&gt;
 &lt;/body&gt;
-&lt;/html&gt;</pre></div></details>
+&lt;/html&gt;</pre></div>
   <ol>
-    <li>GitHub에 <code>lunch-app</code> 저장소(Public)를 만들고, <code>main.py</code>에 위 세 줄을 넣어 저장합니다.</li>
-    <li>같은 저장소에 <code>index.html</code>을 만들고 위 상자의 내용을 그대로 붙여 넣어 저장합니다.</li>
+    <li>GitHub에 <code>lunch-app</code> 저장소(Public)를 만들고, <code>index.html</code> 파일에 위 코드를 넣어 저장합니다.</li>
     <li><b>Settings → Pages</b>에서 Branch <code>main</code> · <code>/ (root)</code> → <b>Save</b>를 누르고 1~2분 기다립니다.</li>
   </ol>
   <p class="ok">✓ <code>github.io/lunch-app/</code>으로 끝나는 주소에 “두근두근 급식실”과 “오늘 우리 학교 점심”이 보입니다.</p>
-  <p class="mini-note"><code>index.html</code>은 내 <code>main.py</code>를 브라우저 안의 파이썬(stlite)으로 실행합니다. 저장소는 누구나 볼 수 있으니 이름 · 학번 · 비밀번호는 코드에 적지 않습니다.</p>
-  <div class="guide"><details><summary><span class="n">B</span>GitHub에 저장소 만들기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>새 탭에서 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>를 엽니다.</p><p><span class="num">2</span><b class="k">Owner</b>가 내 Username인지 봅니다.</p><p><span class="num">3</span><b class="k">Repository name</b>에 <code>lunch-app</code>을 적습니다.</p><p><span class="num">4</span>공개 범위는 <b class="k">Public</b>을 고릅니다. 나머지 항목은 그대로 둡니다.</p><p><span class="num">5</span>아래 <b class="k">Create repository</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/new 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/new</span></div><div class="screen"><div class="h">Create a new repository</div><div class="row"><span class="hl" data-n="2" style="display:inline-block"><div class="f" style="margin:0"><label>Owner</label><div class="box">dg-lunch-0123 ▾</div></div></span><span style="font-size:22px">/</span><span class="hl" data-n="3" style="display:inline-block"><div class="f" style="margin:0"><label>Repository name</label><div class="box">lunch-app</div></div></span></div><div style="margin:14px 0"><span class="hl" data-n="4" style="display:inline-block"><span class="btn">◉ Public</span></span><span class="btn muted">○ Private</span></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn green">Create repository</span></span></div></figure></div></div></details><details><summary><span class="n">C</span>main.py 파일 만들기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>빈 저장소 화면의 <b class="k">Quick setup</b> 아래 문장에서 <b class="k">creating a new file</b>을 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="h">dg-lunch-0123 / lunch-app</div><p><b>Quick setup</b></p><p class="muted">Get started by <span class="hl" data-n="1" style="display:inline-block"><span style="color:#0969da;font-weight:800">creating a new file</span></span> or uploading an existing file.</p></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span>파일 이름 칸에 <code>main.py</code>를 적습니다.</p><p><span class="num">3</span>아래 편집 칸에 세 줄을 붙여 넣습니다.</p><p><span class="num">4</span>오른쪽 위 <b class="k">Commit changes...</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/new/main 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/new/main</span></div><div class="screen"><div class="row">lunch-app / <span class="hl" data-n="2" style="display:inline-block"><span class="box" style="border:1px solid #c9ccd6;border-radius:6px;padding:4px 10px;background:#fff">main.py</span></span><span style="margin-left:auto"><span class="hl" data-n="4" style="display:inline-block"><span class="btn green">Commit changes...</span></span></span></div><div style="margin-top:12px"><span class="hl" data-n="3" style="display:inline-block"><div class="editor">import streamlit as st
-st.title("두근두근 급식실")
-st.write("오늘 우리 학교 점심")</div></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">5</span>작은 창이 표시되면 그대로 아래 <b class="k">Commit changes</b>를 한 번 더 누릅니다.</p><p><span class="num">6</span>저장소 첫 화면에 <code>main.py</code>가 보이면 됩니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="h">Commit changes</div><div class="f"><label>Commit message</label><div class="box">Create main.py</div></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn green">Commit changes</span></span><div style="margin-top:14px"><span class="hl" data-n="6" style="display:inline-block"><div class="file">📄 main.py</div></span></div></div></figure></div></div></details><details><summary><span class="n">D</span>index.html 파일 넣기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>저장소 첫 화면에서 <b class="k">Add file → Create new file</b>을 누릅니다.</p><p><span class="num">2</span>파일 이름 칸에 <code>index.html</code>을 적습니다.</p><p><span class="num">3</span>위 <b class="k">index.html … 펼쳐서 복사하기</b>를 펼치고 <b class="k">복사</b>를 눌러 편집 칸에 붙여 넣습니다. 고치지 않습니다.</p><p><span class="num">4</span><b class="k">Commit changes...</b> → <b class="k">Commit changes</b>를 누릅니다.</p><p class="mini-note">맨 위의 <code>---</code> 두 줄도 그대로 둡니다. 붙여 넣기가 어려우면 <a href="starter/index.html" download>index.html 받기</a>로 받은 파일을 <b>Add file → Upload files</b>로 올립니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/new/main 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/new/main</span></div><div class="screen"><div class="row">lunch-app / <span class="hl" data-n="2" style="display:inline-block"><span class="box" style="border:1px solid #c9ccd6;border-radius:6px;padding:4px 10px;background:#fff">index.html</span></span><span style="margin-left:auto"><span class="hl" data-n="4" style="display:inline-block"><span class="btn green">Commit changes...</span></span></span></div><div style="margin-top:12px"><span class="hl" data-n="3" style="display:inline-block"><div class="editor">---
----
-&lt;!doctype html&gt;
+  <p class="mini-note">앞으로 8차시까지 고치는 파일은 이 <code>index.html</code> 하나뿐입니다. 저장소는 누구나 볼 수 있으니 이름 · 학번 · 비밀번호는 코드에 적지 않습니다.</p>
+  <div class="guide"><details><summary><span class="n">B</span>GitHub에 저장소 만들기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>새 탭에서 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>를 엽니다.</p><p><span class="num">2</span><b class="k">Owner</b>가 내 Username인지 봅니다.</p><p><span class="num">3</span><b class="k">Repository name</b>에 <code>lunch-app</code>을 적습니다.</p><p><span class="num">4</span>공개 범위는 <b class="k">Public</b>을 고릅니다. 나머지 항목은 그대로 둡니다.</p><p><span class="num">5</span>아래 <b class="k">Create repository</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/new 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/new</span></div><div class="screen"><div class="h">Create a new repository</div><div class="row"><span class="hl" data-n="2" style="display:inline-block"><div class="f" style="margin:0"><label>Owner</label><div class="box">dg-lunch-0123 ▾</div></div></span><span style="font-size:22px">/</span><span class="hl" data-n="3" style="display:inline-block"><div class="f" style="margin:0"><label>Repository name</label><div class="box">lunch-app</div></div></span></div><div style="margin:14px 0"><span class="hl" data-n="4" style="display:inline-block"><span class="btn">◉ Public</span></span><span class="btn muted">○ Private</span></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn green">Create repository</span></span></div></figure></div></div></details><details><summary><span class="n">C</span>index.html 파일 만들기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>빈 저장소 화면의 <b class="k">Quick setup</b> 아래 문장에서 <b class="k">creating a new file</b>을 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="h">dg-lunch-0123 / lunch-app</div><p><b>Quick setup</b></p><p class="muted">Get started by <span class="hl" data-n="1" style="display:inline-block"><span style="color:#0969da;font-weight:800">creating a new file</span></span> or uploading an existing file.</p></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span>파일 이름 칸에 <code>index.html</code>을 적습니다.</p><p><span class="num">3</span>아래 편집 칸에 위 상자의 코드를 붙여 넣습니다.</p><p><span class="num">4</span>오른쪽 위 <b class="k">Commit changes...</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/new/main 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/new/main</span></div><div class="screen"><div class="row">lunch-app / <span class="hl" data-n="2" style="display:inline-block"><span class="box" style="border:1px solid #c9ccd6;border-radius:6px;padding:4px 10px;background:#fff">index.html</span></span><span style="margin-left:auto"><span class="hl" data-n="4" style="display:inline-block"><span class="btn green">Commit changes...</span></span></span></div><div style="margin-top:12px"><span class="hl" data-n="3" style="display:inline-block"><div class="editor">&lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;
-…</div></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">5</span>저장소 첫 화면에 <code>index.html</code>과 <code>main.py</code>가 나란히 보이면 됩니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><span class="hl" data-n="5" style="display:inline-block"><div class="file">📄 index.html</div><div class="file">📄 main.py</div></span></div></figure></div></div></details><details><summary><span class="n">E</span>GitHub Pages 켜기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>저장소 위쪽 메뉴의 <b class="k">Settings</b>(톱니바퀴)를 누릅니다.</p><p><span class="num">2</span>왼쪽 목록의 <b class="k">Pages</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/settings 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/settings</span></div><div class="screen"><div class="row"><span class="muted">Code</span><span class="muted">Issues</span><span class="hl" data-n="1" style="display:inline-block"><span class="btn">⚙ Settings</span></span></div><div class="menu" style="margin-top:10px"><div class="muted">General</div><div class="muted">Code and automation</div><span class="hl" data-n="2" style="display:inline-block"><div><b>Pages</b></div></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">3</span><b class="k">Source</b>가 <b class="k">Deploy from a branch</b>인지 봅니다.</p><p><span class="num">4</span><b class="k">Branch</b>에서 <code>main</code>, 옆 칸은 <code>/ (root)</code>를 고릅니다.</p><p><span class="num">5</span><b class="k">Save</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/settings/pages 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/settings/pages</span></div><div class="screen"><div class="h">GitHub Pages</div><div class="f"><label>Source</label><span class="hl" data-n="3" style="display:inline-block"><div class="box">Deploy from a branch</div></span></div><div class="row"><span class="hl" data-n="4" style="display:inline-block"><span class="btn">main ▾</span><span class="btn">/ (root) ▾</span></span><span class="hl" data-n="5" style="display:inline-block"><span class="btn ">Save</span></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">6</span>1~2분 기다렸다가 새로고침합니다. 위쪽에 <b class="k">Your site is live at</b>이 나오면 <b class="k">Visit site</b>를 누릅니다.</p><p><span class="num">7</span>처음 열 때 30초쯤 준비한 뒤 두 문장이 보이면 끝입니다. 주소는 <code>https://내Username.github.io/lunch-app/</code>입니다.</p><p class="mini-note">404 화면이 나오면 1~2분 더 기다립니다. 그래도 같으면 저장소가 Public인지, <code>index.html</code>이 저장소 첫 화면에 있는지 봅니다.</p></div><figure class="mock " aria-label="dg-lunch-0123.github.io/lunch-app/ 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">dg-lunch-0123.github.io/lunch-app/</span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div></div></figure></div></div></details></div>
+…
+  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
+…</div></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">5</span>작은 창이 표시되면 그대로 아래 <b class="k">Commit changes</b>를 한 번 더 누릅니다.</p><p><span class="num">6</span>저장소 첫 화면에 <code>index.html</code>이 보이면 됩니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="h">Commit changes</div><div class="f"><label>Commit message</label><div class="box">Create index.html</div></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn green">Commit changes</span></span><div style="margin-top:14px"><span class="hl" data-n="6" style="display:inline-block"><div class="file">📄 index.html</div></span></div></div></figure></div></div></details><details><summary><span class="n">E</span>GitHub Pages 켜기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>저장소 위쪽 메뉴의 <b class="k">Settings</b>(톱니바퀴)를 누릅니다.</p><p><span class="num">2</span>왼쪽 목록의 <b class="k">Pages</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/settings 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/settings</span></div><div class="screen"><div class="row"><span class="muted">Code</span><span class="muted">Issues</span><span class="hl" data-n="1" style="display:inline-block"><span class="btn">⚙ Settings</span></span></div><div class="menu" style="margin-top:10px"><div class="muted">General</div><div class="muted">Code and automation</div><span class="hl" data-n="2" style="display:inline-block"><div><b>Pages</b></div></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">3</span><b class="k">Source</b>가 <b class="k">Deploy from a branch</b>인지 봅니다.</p><p><span class="num">4</span><b class="k">Branch</b>에서 <code>main</code>, 옆 칸은 <code>/ (root)</code>를 고릅니다.</p><p><span class="num">5</span><b class="k">Save</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/settings/pages 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/settings/pages</span></div><div class="screen"><div class="h">GitHub Pages</div><div class="f"><label>Source</label><span class="hl" data-n="3" style="display:inline-block"><div class="box">Deploy from a branch</div></span></div><div class="row"><span class="hl" data-n="4" style="display:inline-block"><span class="btn">main ▾</span><span class="btn">/ (root) ▾</span></span><span class="hl" data-n="5" style="display:inline-block"><span class="btn ">Save</span></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">6</span>1~2분 기다렸다가 새로고침합니다. 위쪽에 <b class="k">Your site is live at</b>이 나오면 <b class="k">Visit site</b>를 누릅니다.</p><p><span class="num">7</span>두 문장이 보이면 끝입니다. 주소는 <code>https://내Username.github.io/lunch-app/</code>입니다.</p><p class="mini-note">404 화면이 나오면 1~2분 더 기다립니다. 그래도 같으면 저장소가 Public인지, <code>index.html</code>이 저장소 첫 화면에 있는지(파일 이름이 정확한지) 봅니다.</p></div><figure class="mock " aria-label="dg-lunch-0123.github.io/lunch-app/ 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">dg-lunch-0123.github.io/lunch-app/</span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div></div></figure></div></div></details></div>
 
   <!-- 6 -->
   <h2 id="submit">6. 과제 제출</h2>

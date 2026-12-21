@@ -21,10 +21,10 @@
   <h1>팀 앱 <span class="a">만들기</span></h1>
   <div class="under"></div>
   <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>팀 저장소와 팀 시트를 만들고 팀 앱 주소를 엽니다.</li><li>갈래별 기본 예제에서 시작해 우리 팀 기능을 붙입니다.</li><li>참가 코드로 한 사람이 한 번만 제출하게 합니다.</li></ul></div>
-  <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 6차시)</p>
+  <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (6차시 항목)</p>
   <nav class="jump" aria-label="6차시 순서"><a href="#s1">1. 팀 저장소 만들기</a><a href="#s2">2. 팀 시트 만들기</a><a href="#s3">3. 기본 예제로 팀 앱 열기</a><a href="#s4">4. 우리 팀 기능 붙이기</a><a href="#s5">5. 참가 코드로 한 번만</a><a href="#s6">6. 예시 입력 기록</a></nav>
   <h2 id="s1">1. 팀 저장소 만들기</h2>
-<ol><li>저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.</li><li><b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.</li><li>팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.</li><li>1차시처럼 팀 저장소에도 <code>index.html</code>(앱을 여는 파일)을 넣고, <b>Settings → Pages</b>에서 <code>main</code> · <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다.</li></ol>
+<ol><li>저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.</li><li><b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.</li><li>팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.</li><li><b>Settings → Pages</b>에서 <code>main</code> · <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다.</li></ol>
 <p class="ok">✓ 팀원 모두 팀 저장소에서 파일을 고칠 수 있습니다.</p><h2 id="s2">2. 팀 시트 만들기</h2>
 <ol><li>저장소 담당은 4차시처럼 새 시트를 만들고 A1~D1에 <b>시각 · 날짜 · 메뉴 · 참가 코드</b>를 적습니다.</li><li>Apps Script에 아래 코드를 붙여 넣고 저장합니다.</li><li>함수 목록에서 <code>makeCodes</code>를 골라 <b>실행</b>합니다. 권한 승인 창이 나오면 4차시처럼 승인합니다. <b>참가코드</b> 탭에 코드 30개가 생깁니다.</li><li>4차시처럼 웹 앱으로 배포하고 URL을 복사합니다.</li></ol>
 <details class="sample"><summary>Code.gs (참가 코드 포함)</summary><div class="codewrap code"><span class="label">Code.gs</span><button type="button" class="copy-btn">복사</button><pre>// 두근두근 급식실 · 투표 저장소 + 참가 코드 (시트 1행 머리글: 시각 | 날짜 | 메뉴 | 참가 코드)
@@ -72,136 +72,184 @@ function makeCodes() {
 function json_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }</pre></div></details><h2 id="s3">3. 기본 예제로 팀 앱 열기</h2>
-<ol><li>우리 갈래의 기본 예제를 팀 저장소의 <code>main.py</code>로 만들고, <code>requirements.txt</code>에 <code>requests</code>를 적어 커밋합니다.</li><li><code>main.py</code> 맨 위의 <code>SHEET_URL = &quot;…/exec&quot;</code>에 팀 시트의 웹 앱 URL을 넣고 커밋합니다.</li><li>1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.</li></ol>
-<details class="sample"><summary>식단 팀 · 반찬 월드컵</summary><div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import random
-from datetime import datetime, timedelta, timezone
+<ol><li>우리 갈래의 기본 예제를 복사해 팀 저장소에 <code>index.html</code>로 만듭니다(<b>Add file → Create new file</b>).</li><li><code>&lt;script&gt;</code> 맨 위의 <code>const SHEET_URL = &quot;…/exec&quot;;</code>에 팀 시트의 웹 앱 URL을 넣고 커밋합니다.</li><li>1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.</li></ol>
+<details class="sample"><summary>식단 팀 · 반찬 월드컵</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;반찬 월드컵&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    .match { display: flex; gap: 12px; margin: 12px 0; }
+    .match button { flex: 1; font-size: 20px; padding: 24px 8px; border-radius: 12px; border: 2px solid #f28c8c; background: #fff; cursor: pointer; }
+    input, .go { font-size: 16px; padding: 6px 12px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;반찬 월드컵&lt;/h1&gt;
+  &lt;p&gt;다시 먹고 싶은 반찬을 둘 중 하나씩 고르세요. 마지막에 확정한 우승 반찬만 한 표로 셉니다.&lt;/p&gt;
+  &lt;div id="game"&gt;후보를 불러오는 중…&lt;/div&gt;
+  &lt;p&gt;&lt;button class="go" id="restart"&gt;처음부터 다시&lt;/button&gt;&lt;/p&gt;
 
-import requests
-import streamlit as st
+  &lt;script&gt;
+    const VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes";
+    const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";  // 4차시에 복사한 웹 앱 URL로 바꾼다
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+    const game = document.getElementById("game");
 
-VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes"
-SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec"  # 4차시에 복사한 웹 앱 URL로 바꾼다
-today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
+    let candidates = [];   // 하트를 많이 받은 반찬 8개
+    let round = [];        // 이번 라운드에 남은 반찬
+    let winners = [];      // 이번 라운드에서 이긴 반찬
 
+    function start() {
+      round = [...candidates].sort(() =&gt; Math.random() - 0.5);   // 순서를 섞는다
+      winners = [];
+      draw();
+    }
 
-@st.cache_data(ttl=3600)
-def get_candidates():
-    best = requests.get(VOTES, timeout=10).json()["best"]["list"]
-    return [item["k"] for item in best[:8]]
+    function draw() {
+      if (round.length === 1) { drawChampion(round[0]); return; }
+      const stage = { 8: "8강", 4: "4강", 2: "결승" }[round.length];
+      const match = winners.length;
+      const left = round[2 * match], right = round[2 * match + 1];
+      game.innerHTML = `&lt;h2&gt;${stage} ${match + 1}경기&lt;/h2&gt;&lt;div class="match"&gt;&lt;/div&gt;`;
+      for (const menu of [left, right]) {
+        const button = document.createElement("button");
+        button.textContent = menu;
+        button.onclick = () =&gt; {
+          winners.push(menu);
+          if (winners.length === round.length / 2) { round = winners; winners = []; }
+          draw();
+        };
+        game.querySelector(".match").append(button);
+      }
+    }
 
+    function drawChampion(champion) {
+      game.innerHTML = `&lt;h2&gt;내가 고른 우승 반찬: ${champion}&lt;/h2&gt;
+        &lt;p&gt;참가 코드 &lt;input id="code"&gt; &lt;button class="go" id="save"&gt;우승 반찬 확정&lt;/button&gt;&lt;/p&gt;&lt;p id="msg"&gt;&lt;/p&gt;`;
+      document.getElementById("save").onclick = async () =&gt; {
+        const code = document.getElementById("code").value.trim();
+        const msg = document.getElementById("msg");
+        if (!code) { msg.textContent = "참가 코드를 넣어 주세요."; return; }
+        const params = new URLSearchParams({ date: today, menu: champion, code: code });
+        const result = await (await fetch(SHEET_URL + "?" + params)).json();
+        msg.textContent = result.ok ? "우승표를 저장했습니다." : result.error;
+        if (result.ok) document.getElementById("save").disabled = true;
+      };
+    }
 
-st.title("반찬 월드컵")
-st.write("다시 먹고 싶은 반찬을 둘 중 하나씩 고르세요. 마지막에 확정한 우승 반찬만 한 표로 셉니다.")
+    document.getElementById("restart").onclick = start;
+    fetch(VOTES).then(r =&gt; r.json()).then(data =&gt; {
+      candidates = data.best.list.slice(0, 8).map(item =&gt; item.k);
+      start();
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></details>
+<details class="sample"><summary>배식 팀 · 담는 방식별 안내</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;오늘은 얼마나 담을까?&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    fieldset { border: 1px solid #ddd; border-radius: 10px; margin: 12px 0; }
+    select, input, button { font-size: 16px; padding: 6px 12px; }
+    .info { background: #eef6ff; padding: 12px; border-radius: 8px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;오늘은 얼마나 담을까?&lt;/h1&gt;
+  &lt;p&gt;반찬 &lt;select id="dish"&gt;&lt;option&gt;버섯잡채&lt;/option&gt;&lt;option&gt;시금치나물&lt;/option&gt;&lt;option&gt;제육볶음&lt;/option&gt;&lt;/select&gt;&lt;/p&gt;
+  &lt;fieldset&gt;&lt;legend&gt;이 반찬은 누가 담나요?&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="mode" value="직접 담기"&gt; 직접 담기&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="mode" value="배식받기"&gt; 배식받기&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;div id="next"&gt;담는 방식을 먼저 고르세요.&lt;/div&gt;
 
-if "round" not in st.session_state:
-    menus = get_candidates()
-    random.shuffle(menus)
-    st.session_state.round = menus
-    st.session_state.winners = []
-    st.session_state.done = False
+  &lt;script&gt;
+    const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";  // 4차시에 복사한 웹 앱 URL로 바꾼다
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+    const next = document.getElementById("next");
+    const dish = () =&gt; document.getElementById("dish").value;
 
-current = st.session_state.round
-if len(current) == 1:
-    champion = current[0]
-    st.subheader(f"내가 고른 우승 반찬: {champion}")
-    code = st.text_input("참가 코드")
-    if st.session_state.done:
-        st.success("우승표를 저장했습니다.")
-    elif st.button("우승 반찬 확정", type="primary"):
-        if not code:
-            st.warning("참가 코드를 넣어 주세요.")
-        else:
-            result = requests.get(SHEET_URL, params={"date": today, "menu": champion, "code": code}, timeout=10).json()
-            if result["ok"]:
-                st.session_state.done = True
-                st.rerun()
-            else:
-                st.error(result["error"])
-else:
-    stage = {8: "8강", 4: "4강", 2: "결승"}[len(current)]
-    match = len(st.session_state.winners)
-    left_menu, right_menu = current[2 * match], current[2 * match + 1]
-    st.subheader(f"{stage} {match + 1}경기")
-    left, right = st.columns(2)
-    for col, menu in ((left, left_menu), (right, right_menu)):
-        if col.button(menu, key=f"{stage}-{match}-{menu}", width="stretch"):
-            st.session_state.winners.append(menu)
-            if len(st.session_state.winners) == len(current) // 2:
-                st.session_state.round = st.session_state.winners
-                st.session_state.winners = []
-            st.rerun()
+    for (const radio of document.querySelectorAll("input[name=mode]")) {
+      radio.addEventListener("change", () =&gt; radio.value === "직접 담기" ? showSelf() : showServed());
+    }
 
-if st.button("처음부터 다시"):
-    for key in ("round", "winners", "done"):
-        st.session_state.pop(key, None)
-    st.rerun()</pre></div></details>
-<details class="sample"><summary>배식 팀 · 담는 방식별 안내</summary><div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>from datetime import datetime, timedelta, timezone
+    function showSelf() {
+      next.innerHTML = `&lt;p class="info"&gt;${dish()}: 처음이면 집게로 한 번 담아 보세요. 더 먹고 싶으면 다시 와도 됩니다.&lt;/p&gt;`;
+    }
 
-import requests
-import streamlit as st
+    function showServed() {
+      next.innerHTML = `&lt;fieldset&gt;&lt;legend&gt;원하는 양&lt;/legend&gt;
+          ${["조금", "보통", "건너뛰기", "기억 안 남"].map(a =&gt; `&lt;label&gt;&lt;input type="radio" name="amount" value="${a}"&gt; ${a}&lt;/label&gt;`).join(" ")}
+        &lt;/fieldset&gt;
+        &lt;p&gt;참가 코드 &lt;input id="code"&gt; &lt;button id="send"&gt;제출&lt;/button&gt;&lt;/p&gt;&lt;p id="msg"&gt;&lt;/p&gt;`;
+      document.getElementById("send").onclick = async () =&gt; {
+        const amount = document.querySelector("input[name=amount]:checked");
+        const code = document.getElementById("code").value.trim();
+        const msg = document.getElementById("msg");
+        if (!amount) { msg.textContent = "원하는 양을 골라 주세요."; return; }
+        if (!code) { msg.textContent = "참가 코드를 넣어 주세요."; return; }
+        const params = new URLSearchParams({ date: today, menu: `${dish()}|${amount.value}`, code: code });
+        const result = await (await fetch(SHEET_URL + "?" + params)).json();
+        msg.textContent = result.ok ? "응답을 저장했습니다." : result.error;
+      };
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></details>
+<details class="sample"><summary>자유 팀 · 날짜별 메뉴 보기</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;내일 뭐 먹지?&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    input, button { font-size: 16px; padding: 6px 12px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;내일 뭐 먹지?&lt;/h1&gt;
+  &lt;p&gt;쉬는 시간에 다음 급식을 미리 확인하는 학생을 위한 앱입니다.&lt;/p&gt;
+  &lt;p&gt;날짜 &lt;input type="date" id="day"&gt; &lt;button id="show"&gt;메뉴 보기&lt;/button&gt;&lt;/p&gt;
+  &lt;div id="result"&gt;&lt;/div&gt;
 
-SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec"  # 4차시에 복사한 웹 앱 URL로 바꾼다
-today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y%m%d")
+  &lt;script&gt;
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
 
-st.title("오늘은 얼마나 담을까?")
-dish = st.selectbox("반찬", ["버섯잡채", "시금치나물", "제육볶음"])
-mode = st.radio("이 반찬은 누가 담나요?", ["직접 담기", "배식받기"], index=None, horizontal=True)
+    async function getMenus(day) {
+      const params = new URLSearchParams({ Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2", MLSV_YMD: day });
+      const data = await (await fetch(NEIS + "?" + params)).json();
+      if (!data.mealServiceDietInfo) return [];
+      return data.mealServiceDietInfo[1].row[0].DDISH_NM.split("&lt;br/&gt;")
+        .map(item =&gt; item.replace(/\([0-9.\s]*\)/g, "").trim()).filter(item =&gt; item);
+    }
 
-if mode == "직접 담기":
-    st.info(f"{dish}: 처음이면 집게로 한 번 담아 보세요. 더 먹고 싶으면 다시 와도 됩니다.")
-elif mode == "배식받기":
-    amount = st.radio("원하는 양", ["조금", "보통", "건너뛰기", "기억 안 남"], index=None, horizontal=True)
-    code = st.text_input("참가 코드")
-    if st.button("제출", type="primary"):
-        if amount is None:
-            st.warning("원하는 양을 골라 주세요.")
-        elif not code:
-            st.warning("참가 코드를 넣어 주세요.")
-        else:
-            answer = f"{dish}|{amount}"
-            result = requests.get(SHEET_URL, params={"date": today, "menu": answer, "code": code}, timeout=10).json()
-            if result["ok"]:
-                st.success("응답을 저장했습니다.")
-            else:
-                st.error(result["error"])
-else:
-    st.write("담는 방식을 먼저 고르세요.")</pre></div></details>
-<details class="sample"><summary>자유 팀 · 날짜별 메뉴 보기</summary><div class="codewrap code"><span class="label">main.py</span><button type="button" class="copy-btn">복사</button><pre>import re
-from datetime import datetime, timedelta, timezone
-
-import requests
-import streamlit as st
-
-NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo"
-
-
-@st.cache_data(ttl=3600)
-def get_menus(day):
-    params = {"Type": "json", "ATPT_OFCDC_SC_CODE": "B10", "SD_SCHUL_CODE": "7010073", "MMEAL_SC_CODE": "2", "MLSV_YMD": day}
-    data = requests.get(NEIS, params=params, timeout=10).json()
-    if "mealServiceDietInfo" not in data:
-        return []
-    text = data["mealServiceDietInfo"][1]["row"][0]["DDISH_NM"]
-    return [re.sub(r"\([0-9.\s]*\)", "", item).strip() for item in text.split("&lt;br/&gt;") if item.strip()]
-
-
-st.title("내일 뭐 먹지?")
-st.write("쉬는 시간에 다음 급식을 미리 확인하는 학생을 위한 앱입니다.")
-day = st.date_input("날짜", value=None)
-if st.button("메뉴 보기"):
-    if day is None:
-        st.warning("날짜를 먼저 골라 주세요.")
-    else:
-        menus = get_menus(day.strftime("%Y%m%d"))
-        if menus:
-            for menu in menus:
-                st.write(f"- {menu}")
-        else:
-            st.info("이날은 급식 정보가 없습니다.")</pre></div></details>
+    document.getElementById("show").onclick = async () =&gt; {
+      const day = document.getElementById("day").value;
+      const result = document.getElementById("result");
+      if (!day) { result.textContent = "날짜를 먼저 골라 주세요."; return; }
+      const menus = await getMenus(day.replaceAll("-", ""));
+      result.innerHTML = menus.length ? "&lt;ul&gt;" + menus.map(m =&gt; `&lt;li&gt;${m}&lt;/li&gt;`).join("") + "&lt;/ul&gt;" : "이날은 급식 정보가 없습니다.";
+    };
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></details>
 <p class="ok">✓ 팀 앱 주소에서 기본 예제가 열립니다.</p><h2 id="s4">4. 우리 팀 기능 붙이기</h2>
 <p>5차시 종이 시안의 버튼 하나만 요청합니다.</p>
-<p>프롬프트 아래에 지금 팀 저장소의 <code>main.py</code> 코드를 붙여 함께 보냅니다.</p>
-<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 main.py의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘. 시트 웹 앱 주소는 main.py 맨 위의 SHEET_URL 한 줄이야. 그 줄은 그대로 두고 st.secrets는 쓰지 마. main.py 전체 코드를 한 번에 줘.</pre></div>
+<p>프롬프트 아래에 지금 팀 저장소의 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래에 붙인 index.html의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘.
+- index.html 파일 하나로 만들어 줘. HTML · CSS · 자바스크립트를 모두 이 파일 안에 넣고, 다른 파일(.js · .css · .py)은 만들지 마. 외부 라이브러리 없이, 설치나 배포 설명도 빼 줘.
+- 데이터는 자바스크립트 fetch의 GET으로만 불러와(POST는 쓰지 마). 주소에 붙이는 값은 URLSearchParams로 붙여 줘.
+- 시트 웹 앱 주소는 &lt;script&gt; 맨 위의 const SHEET_URL 한 줄이야. 그 줄은 그대로 둬. 저장은 SHEET_URL에 date, menu, code를 붙여 GET으로 보내면 {"ok": true} 또는 {"ok": false, "error": "…"}가 와.
+- menu 값은 30자 이내로 보내 줘(넘으면 시트가 받지 않아). 여러 값을 붙여 보낼 때도 합쳐서 30자를 넘지 않게 해 줘.
+- index.html 전체 코드를 한 번에 줘.</pre></div>
 <p class="ok">✓ 기존 기능과 새 기능이 모두 열립니다.</p><h2 id="s5">5. 참가 코드로 한 번만</h2>
 <p>식단 팀과 배식 팀이 합니다. 자유 팀은 제출 기능을 붙였을 때 합니다.</p>
 <ol><li>참가코드 탭을 인쇄해 한 장씩 잘라 섞습니다.</li><li>참가자는 코드 한 장을 직접 뽑습니다. 이름과 코드를 함께 적지 않습니다.</li><li>같은 코드로 두 번 제출해 봅니다. 월드컵은 <b>처음부터 다시</b>를 눌러 결승까지 다시 진행한 뒤 확정하고, 배식 안내는 <b>배식받기</b>에서 다시 제출합니다.</li></ol>
@@ -211,7 +259,7 @@ if st.button("메뉴 보기"):
   <h2>🎒 오늘의 체크</h2>
   <ul class="checklist"><li>팀원 모두 팀 저장소에 들어왔습니다.</li><li>팀 시트와 참가 코드를 만들었습니다.</li><li>팀 앱 주소를 열고 SHEET_URL을 넣었습니다.</li><li>우리 팀 기능을 붙였습니다.</li><li>같은 참가 코드의 두 번째 제출이 거부되었습니다.</li></ul>
   <div class="pager">
-    <a class="prev" href="lesson05.html"><div class="dir">← 이전</div><div class="tt">5차시 · 여러 페이지 앱과 프로젝트 시작</div></a>
+    <a class="prev" href="lesson05.html"><div class="dir">← 이전</div><div class="tt">5차시 · 한 파일 두 화면과 프로젝트 시작</div></a>
     <a class="next" href="lesson07.html"><div class="dir">다음 →</div><div class="tt">7차시 · 다른 모둠과 앱 시험하고 고치기</div></a>
   </div>
 </main>

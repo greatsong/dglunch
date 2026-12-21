@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘은 얼마나 담을까?</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    fieldset { border: 1px solid #ddd; border-radius: 10px; margin: 12px 0; }
+    select, input, button { font-size: 16px; padding: 6px 12px; }
+    .info { background: #eef6ff; padding: 12px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+<script>
+  // 샘플 전용: 구글 시트 대신 이 브라우저 안에 저장한다. 실제 앱에는 이 부분이 없다
+  (function () {
+    const realFetch = window.fetch, rows = [];
+    window.fetch = function (url, opts) {
+      if (!String(url).startsWith("demo://sheet")) return realFetch(url, opts);
+      const p = new URL(String(url).replace("demo://sheet", "https://demo.invalid/")).searchParams;
+      let body;
+      if (p.get("menu")) {
+        const code = (p.get("code") || "").trim().toUpperCase();
+        if (p.has("code") && rows.some(r => r[0] === p.get("date") && r[2] === code)) body = { ok: false, error: "이 참가 코드는 오늘 이미 투표했습니다." };
+        else { rows.push([p.get("date"), p.get("menu"), code]); body = { ok: true }; }
+      } else {
+        const counts = {};
+        for (const [d, m] of rows) if (!p.get("date") || d === p.get("date")) counts[m] = (counts[m] || 0) + 1;
+        body = { ok: true, counts };
+      }
+      return Promise.resolve(new Response(JSON.stringify(body)));
+    };
+  })();
+</script>
+<p style="font:13px system-ui;color:#777;text-align:center">샘플 화면입니다. 실제 앱은 구글 시트에 저장하지만, 이 샘플은 브라우저 안에만 저장합니다.</p>
+
+  <h1>오늘은 얼마나 담을까?</h1>
+  <p>반찬 <select id="dish"><option>버섯잡채</option><option>시금치나물</option><option>제육볶음</option></select></p>
+  <fieldset><legend>이 반찬은 누가 담나요?</legend>
+    <label><input type="radio" name="mode" value="직접 담기"> 직접 담기</label>
+    <label><input type="radio" name="mode" value="배식받기"> 배식받기</label>
+  </fieldset>
+  <div id="next">담는 방식을 먼저 고르세요.</div>
+
+  <script>
+    const SHEET_URL = "demo://sheet";  // 샘플: 실제 앱에서는 내 웹 앱 URL
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+    const next = document.getElementById("next");
+    const dish = () => document.getElementById("dish").value;
+
+    for (const radio of document.querySelectorAll("input[name=mode]")) {
+      radio.addEventListener("change", () => radio.value === "직접 담기" ? showSelf() : showServed());
+    }
+
+    function showSelf() {
+      next.innerHTML = `<p class="info">${dish()}: 처음이면 집게로 한 번 담아 보세요. 더 먹고 싶으면 다시 와도 됩니다.</p>`;
+    }
+
+    function showServed() {
+      next.innerHTML = `<fieldset><legend>원하는 양</legend>
+          ${["조금", "보통", "건너뛰기", "기억 안 남"].map(a => `<label><input type="radio" name="amount" value="${a}"> ${a}</label>`).join(" ")}
+        </fieldset>
+        <p>참가 코드 <input id="code"> <button id="send">제출</button></p><p id="msg"></p>`;
+      document.getElementById("send").onclick = async () => {
+        const amount = document.querySelector("input[name=amount]:checked");
+        const code = document.getElementById("code").value.trim();
+        const msg = document.getElementById("msg");
+        if (!amount) { msg.textContent = "원하는 양을 골라 주세요."; return; }
+        if (!code) { msg.textContent = "참가 코드를 넣어 주세요."; return; }
+        const params = new URLSearchParams({ date: today, menu: `${dish()}|${amount.value}`, code: code });
+        const result = await (await fetch(SHEET_URL + "?" + params)).json();
+        msg.textContent = result.ok ? "응답을 저장했습니다." : result.error;
+      };
+    }
+  </script>
+</body>
+</html>

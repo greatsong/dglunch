@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>반찬 월드컵</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    .match { display: flex; gap: 12px; margin: 12px 0; }
+    .match button { flex: 1; font-size: 20px; padding: 24px 8px; border-radius: 12px; border: 2px solid #f28c8c; background: #fff; cursor: pointer; }
+    input, .go { font-size: 16px; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+<script>
+  // 샘플 전용: 구글 시트 대신 이 브라우저 안에 저장한다. 실제 앱에는 이 부분이 없다
+  (function () {
+    const realFetch = window.fetch, rows = [];
+    window.fetch = function (url, opts) {
+      if (!String(url).startsWith("demo://sheet")) return realFetch(url, opts);
+      const p = new URL(String(url).replace("demo://sheet", "https://demo.invalid/")).searchParams;
+      let body;
+      if (p.get("menu")) {
+        const code = (p.get("code") || "").trim().toUpperCase();
+        if (p.has("code") && rows.some(r => r[0] === p.get("date") && r[2] === code)) body = { ok: false, error: "이 참가 코드는 오늘 이미 투표했습니다." };
+        else { rows.push([p.get("date"), p.get("menu"), code]); body = { ok: true }; }
+      } else {
+        const counts = {};
+        for (const [d, m] of rows) if (!p.get("date") || d === p.get("date")) counts[m] = (counts[m] || 0) + 1;
+        body = { ok: true, counts };
+      }
+      return Promise.resolve(new Response(JSON.stringify(body)));
+    };
+  })();
+</script>
+<p style="font:13px system-ui;color:#777;text-align:center">샘플 화면입니다. 실제 앱은 구글 시트에 저장하지만, 이 샘플은 브라우저 안에만 저장합니다.</p>
+
+  <h1>반찬 월드컵</h1>
+  <p>다시 먹고 싶은 반찬을 둘 중 하나씩 고르세요. 마지막에 확정한 우승 반찬만 한 표로 셉니다.</p>
+  <div id="game">후보를 불러오는 중…</div>
+  <p><button class="go" id="restart">처음부터 다시</button></p>
+
+  <script>
+    const VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes";
+    const SHEET_URL = "demo://sheet";  // 샘플: 실제 앱에서는 내 웹 앱 URL
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+    const game = document.getElementById("game");
+
+    let candidates = [];   // 하트를 많이 받은 반찬 8개
+    let round = [];        // 이번 라운드에 남은 반찬
+    let winners = [];      // 이번 라운드에서 이긴 반찬
+
+    function start() {
+      round = [...candidates].sort(() => Math.random() - 0.5);   // 순서를 섞는다
+      winners = [];
+      draw();
+    }
+
+    function draw() {
+      if (round.length === 1) { drawChampion(round[0]); return; }
+      const stage = { 8: "8강", 4: "4강", 2: "결승" }[round.length];
+      const match = winners.length;
+      const left = round[2 * match], right = round[2 * match + 1];
+      game.innerHTML = `<h2>${stage} ${match + 1}경기</h2><div class="match"></div>`;
+      for (const menu of [left, right]) {
+        const button = document.createElement("button");
+        button.textContent = menu;
+        button.onclick = () => {
+          winners.push(menu);
+          if (winners.length === round.length / 2) { round = winners; winners = []; }
+          draw();
+        };
+        game.querySelector(".match").append(button);
+      }
+    }
+
+    function drawChampion(champion) {
+      game.innerHTML = `<h2>내가 고른 우승 반찬: ${champion}</h2>
+        <p>참가 코드 <input id="code"> <button class="go" id="save">우승 반찬 확정</button></p><p id="msg"></p>`;
+      document.getElementById("save").onclick = async () => {
+        const code = document.getElementById("code").value.trim();
+        const msg = document.getElementById("msg");
+        if (!code) { msg.textContent = "참가 코드를 넣어 주세요."; return; }
+        const params = new URLSearchParams({ date: today, menu: champion, code: code });
+        const result = await (await fetch(SHEET_URL + "?" + params)).json();
+        msg.textContent = result.ok ? "우승표를 저장했습니다." : result.error;
+        if (result.ok) document.getElementById("save").disabled = true;
+      };
+    }
+
+    document.getElementById("restart").onclick = start;
+    fetch(VOTES).then(r => r.json()).then(data => {
+      candidates = data.best.list.slice(0, 8).map(item => item.k);
+      start();
+    });
+  </script>
+</body>
+</html>

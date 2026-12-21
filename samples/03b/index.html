@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>최근 4주 동안 자주 나온 메뉴</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    .big { font-size: 32px; font-weight: 700; }
+    .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+    .bar .name { width: 150px; text-align: right; font-size: 14px; }
+    .bar .fill { background: #f28c8c; height: 18px; border-radius: 4px; }
+    select { font-size: 16px; padding: 4px; }
+  </style>
+</head>
+<body>
+  <h1>🥇 최근 4주 동안 자주 나온 메뉴</h1>
+  <p>급식이 있었던 날 <span class="big" id="days">…</span></p>
+  <div id="chart">불러오는 중…</div>
+  <p><select id="pick"></select> <span id="answer"></span></p>
+
+  <script>
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+    const ymd = date => date.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+    const DAY = 24 * 60 * 60 * 1000;
+
+    // start~end 사이 급식을 { 날짜: [메뉴…] }로 돌려준다
+    async function getMeals(start, end) {
+      const params = new URLSearchParams({
+        Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2",
+        MLSV_FROM_YMD: start, MLSV_TO_YMD: end,
+      });
+      const data = await (await fetch(NEIS + "?" + params)).json();
+      const meals = {};
+      if (!data.mealServiceDietInfo) return meals;
+      for (const row of data.mealServiceDietInfo[1].row) {
+        meals[row.MLSV_YMD] = row.DDISH_NM.split("<br/>").map(d => d.replace(/\s*\([0-9.\s]+\)/g, "").trim()).filter(d => d);
+      }
+      return meals;
+    }
+
+    async function main() {
+      // 인증키 없이는 한 번에 5일치까지만 오므로 1주씩 4번 나누어 받는다
+      const meals = {};
+      for (let week = 0; week < 4; week++) {
+        const end = new Date(Date.now() - 7 * week * DAY);
+        const start = new Date(end.getTime() - 6 * DAY);
+        Object.assign(meals, await getMeals(ymd(start), ymd(end)));
+      }
+      // 같은 날 같은 메뉴는 하루로 센다
+      const count = {};
+      for (const dishes of Object.values(meals)) {
+        for (const dish of new Set(dishes)) count[dish] = (count[dish] || 0) + 1;
+      }
+      document.getElementById("days").textContent = Object.keys(meals).length + "일";
+
+      // TOP 10 가로 막대그래프 (가장 많은 메뉴의 막대 길이를 300px로)
+      const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      const max = top.length ? top[0][1] : 1;
+      document.getElementById("chart").innerHTML = top.map(([menu, n]) =>
+        `<div class="bar"><span class="name">${menu}</span><span class="fill" style="width:${n / max * 300}px"></span>${n}일</div>`).join("");
+
+      // 메뉴를 고르면 며칠 나왔는지 보여 준다
+      const pick = document.getElementById("pick");
+      pick.innerHTML = Object.keys(count).sort().map(m => `<option>${m}</option>`).join("");
+      const answer = () => document.getElementById("answer").textContent = `최근 4주 중 ${count[pick.value]}일`;
+      pick.addEventListener("change", answer);
+      answer();
+    }
+    main();
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내일 뭐 먹지?</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    input, button { font-size: 16px; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+  <h1>내일 뭐 먹지?</h1>
+  <p>쉬는 시간에 다음 급식을 미리 확인하는 학생을 위한 앱입니다.</p>
+  <p>날짜 <input type="date" id="day"> <button id="show">메뉴 보기</button></p>
+  <div id="result"></div>
+
+  <script>
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+
+    async function getMenus(day) {
+      const params = new URLSearchParams({ Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2", MLSV_YMD: day });
+      const data = await (await fetch(NEIS + "?" + params)).json();
+      if (!data.mealServiceDietInfo) return [];
+      return data.mealServiceDietInfo[1].row[0].DDISH_NM.split("<br/>")
+        .map(item => item.replace(/\([0-9.\s]*\)/g, "").trim()).filter(item => item);
+    }
+
+    document.getElementById("show").onclick = async () => {
+      const day = document.getElementById("day").value;
+      const result = document.getElementById("result");
+      if (!day) { result.textContent = "날짜를 먼저 골라 주세요."; return; }
+      const menus = await getMenus(day.replaceAll("-", ""));
+      result.innerHTML = menus.length ? "<ul>" + menus.map(m => `<li>${m}</li>`).join("") + "</ul>" : "이날은 급식 정보가 없습니다.";
+    };
+  </script>
+</body>
+</html>

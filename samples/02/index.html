@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두근두근 급식실</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+    button { font-size: 16px; padding: 6px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>두근두근 급식실</h1>
+  <p id="info">오늘 메뉴를 불러오는 중…</p>
+  <div id="menus"></div>
+
+  <script>
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+
+    // 그날 메뉴 목록을 돌려준다. 급식이 없는 날은 빈 목록
+    async function getMenus(day) {
+      const params = new URLSearchParams({
+        Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2", MLSV_YMD: day,
+      });
+      const data = await (await fetch(NEIS + "?" + params)).json();
+      if (!data.mealServiceDietInfo) return [];
+      const text = data.mealServiceDietInfo[1].row[0].DDISH_NM;
+      // 메뉴는 <br/>로 이어져 온다. 나누고, 뒤의 (알레르기 번호)를 지운다
+      return text.split("<br/>").map(item => item.replace(/\([0-9.\s]*\)/g, "").trim()).filter(item => item);
+    }
+
+    const hearts = {};   // 메뉴별 하트 수 (새로고침하면 사라진다)
+
+    function draw(menus) {
+      const box = document.getElementById("menus");
+      box.innerHTML = "";
+      for (const menu of menus) {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `<span>${menu}</span>`;
+        const button = document.createElement("button");
+        button.textContent = `❤️ ${hearts[menu] || 0}`;
+        button.onclick = () => { hearts[menu] = (hearts[menu] || 0) + 1; draw(menus); };
+        row.append(button);
+        box.append(row);
+      }
+    }
+
+    getMenus(today).then(menus => {
+      if (menus.length === 0) {
+        document.getElementById("info").textContent = "오늘은 급식이 없습니다.";
+      } else {
+        document.getElementById("info").textContent = "오늘 점심에서 좋아하는 메뉴에 하트를 눌러 주세요.";
+        draw(menus);
+      }
+    });
+  </script>
+</body>
+</html>

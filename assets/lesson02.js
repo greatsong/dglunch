@@ -23,49 +23,70 @@
       return '<div><img src="' + esc(imgUrl(m)) + '" alt="" loading="lazy">' + esc(m) + '</div>';
     }).join('');
 
+    var ONEFILE = '- index.html 파일 하나로 만들어 줘. HTML · CSS · 자바스크립트를 모두 이 파일 안에 넣고, 다른 파일(.js · .css · .py)은 만들지 마. 외부 라이브러리 없이, 설치나 배포 설명도 빼 줘.\n';
+    var HEAD = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>두근두근 급식실</title>\n  <style>\n' +
+      '    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }\n' +
+      '    .row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee; }\n' +
+      '    .row .name { flex: 1; }\n' +
+      '    .row img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }\n' +
+      '    button { font-size: 16px; padding: 6px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }\n' +
+      '  </style>\n</head>\n<body>\n  <h1>두근두근 급식실</h1>\n  <p>좋아하는 메뉴에 하트를 눌러 주세요.</p>\n  <div id="menus"></div>\n\n  <script>\n';
+
     document.getElementById('prompt1').textContent =
-      '스트림릿 앱 하나(main.py)를 만들어 줘. GitHub Pages에서 stlite로 실행할 거야. 조건:\n' +
+      '하트 투표 웹 페이지를 만들어 줘. GitHub Pages에 올릴 거야. 조건:\n' + ONEFILE +
       '- 제목은 ‘두근두근 급식실’이야.\n' +
       '- ' + label(k) + ' 점심 메뉴는 다음과 같아.\n' + menus.map(function (m) { return '  - ' + m; }).join('\n') + '\n' +
       '- 메뉴 이름을 글자로 한 줄씩 보여 주고, 메뉴마다 하트 버튼을 달아 줘.\n' +
       '- 버튼을 누르면 그 메뉴의 하트 수가 1씩 올라가고, 버튼에 하트 수가 보이게 해 줘.\n' +
-      '- 한국어 라벨, 초보자용 한국어 주석. main.py 전체 코드를 한 번에 줘.';
+      '- 한국어 라벨, 초보자용 한국어 주석. index.html 전체 코드를 한 번에 줘.';
 
-    var py = menus.map(function (m) { return JSON.stringify(m); });
-    document.getElementById('code1').textContent =
-      'import streamlit as st\n\n' +
-      'st.title("두근두근 급식실")\n' +
-      'st.write("좋아하는 메뉴에 하트를 눌러 주세요.")\n\n' +
-      'menus = [' + py.join(', ') + ']\n\n' +
-      'if "hearts" not in st.session_state:\n' +
-      '    st.session_state.hearts = {menu: 0 for menu in menus}\n\n' +
-      'for menu in menus:\n' +
-      '    left, right = st.columns([3, 1])\n' +
-      '    left.write(menu)\n' +
-      '    if right.button(f"❤️ {st.session_state.hearts[menu]}", key=menu):\n' +
-      '        st.session_state.hearts[menu] += 1\n' +
-      '        st.rerun()';
+    document.getElementById('code1').textContent = HEAD +
+      '    // 오늘 점심 메뉴\n' +
+      '    const menus = [' + menus.map(function (m) { return JSON.stringify(m); }).join(', ') + '];\n' +
+      '    const hearts = {};   // 메뉴별 하트 수 (새로고침하면 사라진다)\n\n' +
+      '    function draw() {\n' +
+      '      const box = document.getElementById("menus");\n' +
+      '      box.innerHTML = "";\n' +
+      '      for (const menu of menus) {\n' +
+      '        const row = document.createElement("div");\n' +
+      '        row.className = "row";\n' +
+      '        row.innerHTML = `<span class="name">${menu}</span>`;\n' +
+      '        const button = document.createElement("button");\n' +
+      '        button.textContent = `❤️ ${hearts[menu] || 0}`;\n' +
+      '        button.onclick = () => { hearts[menu] = (hearts[menu] || 0) + 1; draw(); };\n' +
+      '        row.append(button);\n' +
+      '        box.append(row);\n' +
+      '      }\n' +
+      '    }\n' +
+      '    draw();\n' +
+      '  </script>\n</body>\n</html>';
 
     document.getElementById('prompt2').textContent =
       '좋아! 이어서 고쳐 줘.\n' +
       '- 메뉴 이름 왼쪽에 메뉴 그림을 보여 줘. 메뉴별 그림 주소는 아래와 같아.\n' +
       menus.map(function (m) { return '  - ' + m + ': ' + imgUrl(m); }).join('\n') + '\n' +
-      '- 하트 버튼은 그대로 두고, main.py 전체 코드를 한 번에 줘.';
+      '- 하트 버튼은 그대로 두고, 지금처럼 index.html 파일 하나로 전체 코드를 한 번에 줘.';
 
-    document.getElementById('code2').textContent =
-      'import streamlit as st\n\n' +
-      'st.title("두근두근 급식실")\n' +
-      'st.write("좋아하는 메뉴에 하트를 눌러 주세요.")\n\n' +
-      'menus = {\n' + menus.map(function (m) { return '    ' + JSON.stringify(m) + ': ' + JSON.stringify(imgUrl(m)) + ','; }).join('\n') + '\n}\n\n' +
-      'if "hearts" not in st.session_state:\n' +
-      '    st.session_state.hearts = {menu: 0 for menu in menus}\n\n' +
-      'for menu, image in menus.items():\n' +
-      '    pic, name, heart = st.columns([1, 2, 1])\n' +
-      '    pic.image(image, width=80)\n' +
-      '    name.write(menu)\n' +
-      '    if heart.button(f"❤️ {st.session_state.hearts[menu]}", key=menu):\n' +
-      '        st.session_state.hearts[menu] += 1\n' +
-      '        st.rerun()';
+    document.getElementById('code2').textContent = HEAD +
+      '    // 메뉴 이름: 그림 주소\n' +
+      '    const menus = {\n' + menus.map(function (m) { return '      ' + JSON.stringify(m) + ': ' + JSON.stringify(imgUrl(m)) + ','; }).join('\n') + '\n    };\n' +
+      '    const hearts = {};   // 메뉴별 하트 수 (새로고침하면 사라진다)\n\n' +
+      '    function draw() {\n' +
+      '      const box = document.getElementById("menus");\n' +
+      '      box.innerHTML = "";\n' +
+      '      for (const [menu, image] of Object.entries(menus)) {\n' +
+      '        const row = document.createElement("div");\n' +
+      '        row.className = "row";\n' +
+      '        row.innerHTML = `<img src="${image}" alt="${menu}"><span class="name">${menu}</span>`;\n' +
+      '        const button = document.createElement("button");\n' +
+      '        button.textContent = `❤️ ${hearts[menu] || 0}`;\n' +
+      '        button.onclick = () => { hearts[menu] = (hearts[menu] || 0) + 1; draw(); };\n' +
+      '        row.append(button);\n' +
+      '        box.append(row);\n' +
+      '      }\n' +
+      '    }\n' +
+      '    draw();\n' +
+      '  </script>\n</body>\n</html>';
   }
 
   // 오늘부터 열흘 안에서 가장 가까운 급식일을 찾는다(주말·방학이면 다음 급식일)

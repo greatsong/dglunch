@@ -81,3 +81,12 @@
 - 슬라이드 `slides/` 학생용 웹교재판도 같은 날 바꿨다(1차시 가입·배포 장 → index.html 넣기 · Pages 켜기, Secrets 장 → 코드에 웹 앱 주소 넣기).
 - 5차시 'GitHub Pages로 안내 페이지'는 `about.html` 소개 페이지로 바꿨다(`index.html`은 앱을 여는 파일).
 - 시험: 지킬 처리를 흉내 낸 저장소로 1차시 세 줄 앱, 3차시 여러 페이지 + 나이스 조회, 4차시 시트 저장(모의 서버), 지킬 없이 열 때를 확인했다.
+
+## 9. 학생 앱은 index.html 한 파일 (2026-12-21, 스트림릿 뺌)
+- 바꾼 까닭: GitHub Pages + stlite에서 AI가 `index.html` · `requirements.txt` · `pages/`를 새로 만들어 주며 학생 앱이 깨졌다(시험 저장소 dglunch3). Streamlit Community Cloud는 만 18세 이상, Posit Connect Cloud는 `st.secrets`를 못 쓴다. 이 프로그램의 기능(나이스 조회 · 세기 · 막대그래프 · 시트 저장 · 참가 코드)은 파이썬 없이 모두 된다.
+- 학생 저장소에는 `index.html` 하나만 둔다. HTML · CSS · 자바스크립트를 한 파일에 넣고 외부 라이브러리는 쓰지 않는다. 로딩 대기가 없다.
+- 데이터: 나이스는 브라우저 `fetch`로 직접 부른다(CORS 열림). 시트는 Apps Script 웹 앱에 `fetch` GET + `URLSearchParams`. POST는 쓰지 않는다.
+- 비밀값: GitHub Pages에는 숨길 곳이 없다. `SHEET_URL`은 공개 전제(날짜 · 메뉴 · 참가 코드만 저장). 진짜 비밀(API 키)이 필요하면 Apps Script 스크립트 속성에 두고 HTML은 Apps Script만 부른다.
+- 5차시 두 화면: 한 파일 안에서 버튼으로 `<section>`을 숨기고 보인다. 주소가 바뀌지 않아 새로고침 404가 없다.
+- 프롬프트 공통 조건: `core_pages.ONEFILE`, `core_pages.FETCH`.
+- 남은 일: 센터 자료 · 드라이브 덱 · 교원 연수의 Streamlit 표기, 공동 개발 선생님 협의, 이미 만든 구글 폼(보고서의 ‘스트림릿 웹앱 링크’ 문항).

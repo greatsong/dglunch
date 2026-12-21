@@ -1,4 +1,4 @@
-"""2~8차시 학생용 페이지를 만든다. 기준 코드는 examples/ 의 실행 확인한 파일을 그대로 넣는다.
+"""2~8차시 학생용 페이지를 만든다. 기준 코드는 examples/ 의 실행 확인한 index.html(HTML·CSS·JS 한 파일)을 그대로 넣는다.
 교재에는 따라 할 절차와 완료 기준만 둔다(판단·성찰 질문은 교사가 말로 한다).
 사용: python3 tools/build_pages.py   (dglunch 폴더에서)"""
 import html
@@ -18,7 +18,7 @@ TITLES = {
     2: "바이브 코딩으로 하트 투표 앱 만들기",
     3: "API로 우리 학교 급식 불러오기",
     4: "구글 시트에 하트 저장하기",
-    5: "여러 페이지 앱과 프로젝트 시작",
+    5: "한 파일 두 화면과 프로젝트 시작",
     6: "팀 앱 만들기",
     7: "다른 모둠과 앱 시험하고 고치기",
     8: "팀 앱 시연과 제출",
@@ -26,7 +26,7 @@ TITLES = {
 SPLIT = {2: ("바이브 코딩으로", "하트 투표 앱 만들기"),
          3: ("API로", "우리 학교 급식 불러오기"),
          4: ("구글 시트에", "하트 저장하기"),
-         5: ("여러 페이지 앱과", "프로젝트 시작"),
+         5: ("한 파일 두 화면과", "프로젝트 시작"),
          6: ("팀 앱", "만들기"),
          7: ("다른 모둠과 앱", "시험하고 고치기"),
          8: ("팀 앱", "시연과 제출")}
@@ -102,7 +102,7 @@ def page(n, eyebrow, today, sections, checks, scripts=(), inline=""):
   <h1>{a} <span class="a">{b}</span></h1>
   <div class="under"></div>
   <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>{ul(*today)}</div>
-  {f'<p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 {n}차시)</p>' if n in (2, 3, 4, 6) else ''}
+  {f'<p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> ({n}차시 항목)</p>' if n in (2, 3, 4, 6) else ''}
   <nav class="jump" aria-label="{n}차시 순서">{jump}</nav>
   {body}
   <h2>🎒 오늘의 체크</h2>
@@ -123,37 +123,25 @@ def page(n, eyebrow, today, sections, checks, scripts=(), inline=""):
 
 L2, L3, L4 = core_pages.build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E, NL)
 
-# ---------------- 5차시 · 여러 페이지 앱, GitHub Pages, 린 스타트업으로 프로젝트 시작 (슬라이드 3·4차시) ----------------
-INDEX_HTML = """<!DOCTYPE html>
-<html lang="ko">
-<head><meta charset="utf-8"><title>두근두근 급식실</title></head>
-<body>
-  <h1>두근두근 급식실</h1>
-  <p><a href="./">내 급식 앱 열기</a></p>
-  <p>우리 학교 급식 데이터로 만든 앱입니다.</p>
-</body>
-</html>"""
+# ---------------- 5차시 · 한 파일 두 화면, 린 스타트업으로 프로젝트 시작 ----------------
+MERGE = ("아래에 붙인 두 index.html 코드(날짜별 급식, 자주 나온 메뉴)를 index.html 하나로 합쳐 줘." + NL +
+    core_pages.ONEFILE + NL +
+    "- 위쪽에 버튼 두 개(📅 날짜별 급식, 🥇 자주 나온 메뉴)를 두고, 누른 버튼의 화면만 보이게 해 줘." + NL +
+    "- 화면을 바꿔도 주소(URL)는 바뀌지 않게 해 줘. 파일을 나누거나 #주소 · 다른 페이지로 이동하지 마." + NL +
+    "- 나이스에서 급식을 불러오는 함수는 하나로 만들어 두 화면이 같이 쓰게 해 줘." + NL +
+    "- 한국어 라벨, 초보자용 한국어 주석. index.html 전체 코드를 한 번에 줘.")
 L5 = page(5, "프로젝트 시작", [
-    "지금까지 만든 화면을 여러 페이지 앱으로 묶습니다.",
-    "내 앱 옆에 소개 페이지 하나를 더 공개합니다.",
+    "지금까지 만든 두 화면을 <code>index.html</code> 하나로 묶습니다.",
     "린 스타트업 방식으로 프로젝트를 시작해 팀의 문제를 정의합니다.",
 ], [
-    ("여러 페이지 앱 만들기", f'''
-<p>저장소에 <code>pages</code> 폴더를 만들고 파이썬 파일을 넣으면, 앱 왼쪽에 페이지 메뉴가 생깁니다.</p>
-{ol("<code>lunch-app</code> 저장소에서 <b>Add file → Create new file</b>을 누릅니다.",
-    "파일 이름 칸에 <code>pages/1_날짜별_급식.py</code>를 적습니다. <code>pages/</code>까지 적으면 폴더가 저절로 만들어집니다.",
-    "3차시 ‘날짜를 골라 보기’ 코드를 붙여 넣고 <b>Commit changes</b>를 누릅니다.",
-    "같은 방법으로 <code>pages/2_자주_나온_메뉴.py</code>도 만듭니다.")}
-{table(["파일", "앱 왼쪽 메뉴에 보이는 이름"], [["<code>main.py</code>", "main (첫 화면)"], ["<code>pages/1_날짜별_급식.py</code>", "날짜별 급식"], ["<code>pages/2_자주_나온_메뉴.py</code>", "자주 나온 메뉴"]])}
-{ok("앱 왼쪽 메뉴에서 페이지를 바꿀 수 있습니다.")}
-{note("파일 이름 앞의 숫자는 메뉴 순서이고, 밑줄(_)은 메뉴에서 빈칸으로 보입니다.")}'''),
-    ("소개 페이지 만들기", f'''
-<p>1차시에 켠 GitHub Pages는 저장소의 다른 HTML 파일도 함께 공개합니다. <code>index.html</code>은 앱을 여는 파일이니 그대로 두고, 소개 페이지는 새 파일로 만듭니다.</p>
-{ol("<code>lunch-app</code> 저장소에서 <b>Add file → Create new file</b>로 <code>about.html</code>을 만들고 아래 내용을 붙여 넣어 커밋합니다.",
-    "1~2분 뒤 <code>https://내Username.github.io/lunch-app/about.html</code>을 엽니다.")}
-{code("about.html", E(INDEX_HTML))}
-{ok("소개 페이지의 링크를 누르면 내 앱이 열립니다.")}
-{note("링크의 <code>./</code>는 ‘같은 폴더의 첫 화면’, 곧 내 앱이라는 뜻입니다.")}'''),
+    ("한 파일에 두 화면 만들기", f'''
+<p>3차시의 ‘날짜별 급식’과 ‘자주 나온 메뉴’를 버튼으로 바꿔 보는 앱 하나로 합칩니다. 파일은 여전히 <code>index.html</code> 하나입니다.</p>
+<p>아래 프롬프트를 복사하고, 그 밑에 3차시 두 화면의 코드를 차례로 붙여 함께 보냅니다.</p>
+{prompt("① 프롬프트", MERGE)}
+{sample("② AI가 준 코드 (예시)", code("index.html", code_of("examples/lesson05/index.html")))}
+{ol("<code>lunch-app</code> 저장소의 <code>index.html</code>을 AI가 준 코드로 바꿔 커밋합니다.", "1~2분 뒤 내 앱 주소를 새로고침합니다.")}
+{ok("위쪽 버튼으로 두 화면을 오가고, 화면을 바꾼 뒤 새로고침해도 앱이 그대로 열립니다.")}
+{note("파일을 여러 개로 나누거나 주소가 바뀌는 방식으로 만들면, 바뀐 주소에서 새로고침할 때 GitHub Pages가 404를 낼 수 있습니다. 그래서 한 파일 안에서 화면만 바꿉니다.")}'''),
     ("린 스타트업", f'''
 <p>이제 기능 설명은 끝났습니다. 오늘부터 팀 프로젝트를 <b>린 스타트업</b> 방식으로 진행합니다. 꼭 필요한 기능만 넣은 첫 판(<b>MVP</b>, 최소 기능 제품)을 빨리 만들고, 써 보고, 고치는 일을 반복합니다.</p>
 {table(["단계", "하는 일", "차시"], [["문제 정의", "누구의 어떤 문제를 풀지 정한다", "5차시"], ["만들기", "MVP를 만들어 배포한다", "6차시"], ["측정하기", "다른 모둠이 써 본다", "7차시"], ["배우기", "멈춘 곳을 고친다", "7차시"], ["발표", "시연하고 제출한다", "8차시"]])}'''),
@@ -172,8 +160,7 @@ L5 = page(5, "프로젝트 시작", [
 {prompt("① 프롬프트", "우리 앱을 사용할 사람은 [사람], 사용할 곳은 [장면]이야. 종이 시안에는 [버튼]이 있고 누르면 [결과]가 보여. 내가 그린 두 화면의 순서를 정리해 줘. 구현 전에 빠진 조건 한 가지만 물어봐 줘.")}
 {ok("AI가 물은 빠진 조건 하나를 시안에 적었습니다.")}'''),
 ], [
-    "앱 왼쪽 메뉴에 페이지가 생겼다.",
-    "소개 페이지에서 내 앱이 열린다.",
+    "한 index.html에서 두 화면을 오간다.",
     "모둠, 갈래, 맡은 일을 정했다.",
     "팀 주제 한 줄을 댓글로 달았다.",
     "MVP와 종이 시안 두 장을 정했다.",
@@ -186,7 +173,7 @@ L6 = page(6, "만들기", [
     "참가 코드로 한 사람이 한 번만 제출하게 합니다.",
 ], [
     ("팀 저장소 만들기", f'''
-{ol('저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.', "<b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.", "팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.", "1차시처럼 팀 저장소에도 <code>index.html</code>(앱을 여는 파일)을 넣고, <b>Settings → Pages</b>에서 <code>main</code> · <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다.")}
+{ol('저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.', "<b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.", "팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.", "<b>Settings → Pages</b>에서 <code>main</code> · <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다.")}
 {ok("팀원 모두 팀 저장소에서 파일을 고칠 수 있습니다.")}'''),
     ("팀 시트 만들기", f'''
 {ol("저장소 담당은 4차시처럼 새 시트를 만들고 A1~D1에 <b>시각 · 날짜 · 메뉴 · 참가 코드</b>를 적습니다.",
@@ -195,17 +182,17 @@ L6 = page(6, "만들기", [
     "4차시처럼 웹 앱으로 배포하고 URL을 복사합니다.")}
 {sample("Code.gs (참가 코드 포함)", code("Code.gs", code_of("examples/sheet/Code_v2.gs")))}'''),
     ("기본 예제로 팀 앱 열기", f'''
-{ol("우리 갈래의 기본 예제를 팀 저장소의 <code>main.py</code>로 만들고, <code>requirements.txt</code>에 <code>requests</code>를 적어 커밋합니다.",
-    "<code>main.py</code> 맨 위의 <code>SHEET_URL = &quot;…/exec&quot;</code>에 팀 시트의 웹 앱 URL을 넣고 커밋합니다.",
+{ol("우리 갈래의 기본 예제를 복사해 팀 저장소에 <code>index.html</code>로 만듭니다(<b>Add file → Create new file</b>).",
+    "<code>&lt;script&gt;</code> 맨 위의 <code>const SHEET_URL = &quot;…/exec&quot;;</code>에 팀 시트의 웹 앱 URL을 넣고 커밋합니다.",
     "1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.")}
-{sample("식단 팀 · 반찬 월드컵", code("main.py", code_of("examples/team/worldcup.py")))}
-{sample("배식 팀 · 담는 방식별 안내", code("main.py", code_of("examples/team/portion.py")))}
-{sample("자유 팀 · 날짜별 메뉴 보기", code("main.py", code_of("examples/team/menu_by_date.py")))}
+{sample("식단 팀 · 반찬 월드컵", code("index.html", code_of("examples/team/worldcup.html")))}
+{sample("배식 팀 · 담는 방식별 안내", code("index.html", code_of("examples/team/portion.html")))}
+{sample("자유 팀 · 날짜별 메뉴 보기", code("index.html", code_of("examples/team/menu_by_date.html")))}
 {ok("팀 앱 주소에서 기본 예제가 열립니다.")}'''),
     ("우리 팀 기능 붙이기", f'''
 <p>5차시 종이 시안의 버튼 하나만 요청합니다.</p>
-<p>프롬프트 아래에 지금 팀 저장소의 <code>main.py</code> 코드를 붙여 함께 보냅니다.</p>
-{prompt("① 프롬프트", "아래에 붙인 main.py의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘. 시트 웹 앱 주소는 main.py 맨 위의 SHEET_URL 한 줄이야. 그 줄은 그대로 두고 st.secrets는 쓰지 마. main.py 전체 코드를 한 번에 줘.")}
+<p>프롬프트 아래에 지금 팀 저장소의 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
+{prompt("① 프롬프트", "아래에 붙인 index.html의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘." + NL + core_pages.ONEFILE + NL + core_pages.FETCH + NL + "- 시트 웹 앱 주소는 <script> 맨 위의 const SHEET_URL 한 줄이야. 그 줄은 그대로 둬. 저장은 SHEET_URL에 date, menu, code를 붙여 GET으로 보내면 {\"ok\": true} 또는 {\"ok\": false, \"error\": \"…\"}가 와." + NL + "- menu 값은 30자 이내로 보내 줘(넘으면 시트가 받지 않아). 여러 값을 붙여 보낼 때도 합쳐서 30자를 넘지 않게 해 줘." + NL + "- index.html 전체 코드를 한 번에 줘.")}
 {ok("기존 기능과 새 기능이 모두 열립니다.")}'''),
     ("참가 코드로 한 번만", f'''
 <p>식단 팀과 배식 팀이 합니다. 자유 팀은 제출 기능을 붙였을 때 합니다.</p>
@@ -234,8 +221,9 @@ L7 = page(7, "측정하고 배우기", [
 {ol("짝 모둠과 과제 카드를 바꿉니다.", "만든 모둠은 설명하지 않고 지켜봅니다.", "멈춘 곳이 여럿이면 가장 먼저 멈춘 곳 하나를 기록합니다.")}
 {table(["적을 것", "예시", "우리 앱"], [["예상", "설명 없이 확정까지 누른다", ""], ["실제", "결승 다음 화면에서 멈춤", ""], ["고칠 곳", "확정 버튼 위의 안내 한 줄", ""]])}'''),
     ("멈춘 곳 고치기", f'''
-{prompt("① 프롬프트", "내 앱은 [예시 입력]일 때 [기대한 화면]이 나와야 하는데 실제로는 [실제 화면이나 오류 문구]가 나와. 아래에 관련 코드를 붙일게. 원인이 되는 줄을 알려 주고, 고친 main.py 전체 코드를 한 번에 줘.")}
-{ol("고친 <code>main.py</code>를 팀 저장소에 커밋합니다.", "멈췄던 입력을 그대로 다시 넣어 실행합니다.")}
+{prompt("① 프롬프트", "내 앱은 [예시 입력]일 때 [기대한 화면]이 나와야 하는데 실제로는 [실제 화면이나 Console의 오류 문구]가 나와. 아래에 index.html 전체 코드를 붙일게. 원인이 되는 줄을 알려 주고, 고친 코드를 줘." + NL + core_pages.ONEFILE)}
+{note("오류 문구는 앱 화면에서 <b>F12</b>(크롬북은 <b>Ctrl+Shift+J</b>) → <b>Console</b>의 빨간 줄을 복사합니다.")}
+{ol("고친 <code>index.html</code>을 팀 저장소에 커밋합니다.", "멈췄던 입력을 그대로 다시 넣어 실행합니다.")}
 {ok("같은 입력에서 기대한 화면이 나옵니다.")}'''),
     ("건넬 것과 보관할 것", f'''
 {table(["건넬 것", "보관할 것"], [["앱 주소", "참가 코드 전체 목록"], ["시연용 참가 코드", "시트 편집 권한"]])}'''),

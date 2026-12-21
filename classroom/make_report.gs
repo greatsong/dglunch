@@ -10,7 +10,7 @@ function makeReport() {
   q('우리 팀이 만든 프로젝트 이름은?(생기부에 들어갈 내용이니 상의하여 잘 작성하세요!)');
   q('이 주제를 선택하게 된 계기는?');
   form.addTextItem().setTitle('프로젝트의 깃허브 링크를 올려주세요.').setRequired(true);
-  form.addTextItem().setTitle('프로젝트의 스트림릿 웹앱 링크를 올려주세요.').setRequired(true);
+  form.addTextItem().setTitle('프로젝트의 웹앱 링크를 올려주세요.').setRequired(true);
   q('여러분은 팀에서 어떤 역할을 담당하였나요?');
   q('프로젝트에서 가장 어려웠던 순간은?');
   q('그 어려움을 어떻게 해결하였나요?');
