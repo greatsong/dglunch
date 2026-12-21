@@ -1,12 +1,24 @@
 # 2~4차시(공통) 페이지 정의. 학생 앱은 index.html 한 파일(HTML·CSS·JS)이다(2026-12-21, 스트림릿 뺌). build_pages.py 가 불러 쓴다. snui 2026 교재(1·3·4일차)의 순서를 따른다.
-ONEFILE = "- index.html 파일 하나로 만들어 줘. HTML · CSS · 자바스크립트를 모두 이 파일 안에 넣고, 다른 파일(.js · .css · .py)은 만들지 마. 외부 라이브러리 없이, 설치나 배포 설명도 빼 줘."
-FETCH = "- 데이터는 자바스크립트 fetch의 GET으로만 불러와(POST는 쓰지 마). 주소에 붙이는 값은 URLSearchParams로 붙여 줘."
+import textwrap
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+# 모든 프롬프트가 함께 쓰는 조건 한 줄. 연결 오류나 두 번 누름 같은 처리는 프롬프트에 적지 않고 callSheet 함수(examples/sheet/callSheet.js)에 넣어 두었다
+ONEFILE = "- index.html 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘."
+AGAIN = "- 이번에도 index.html 전체 코드를 한 번에 줘."
 VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes"
+
+
+def checker(need=""):
+    return f'''<div class="callout check"><div class="h">🔌 시트 연결 점검</div>
+<p><input type="url" id="sheetUrl"{need} placeholder="https://script.google.com/…/exec" aria-label="웹 앱 URL" style="width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px"></p>
+<p><button type="button" id="sheetCheck" style="font-size:16px;padding:8px 16px;cursor:pointer">점검하기</button></p></div>
+<p id="sheetResult" role="status"></p>'''
 
 
 def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E, NL):
     # ---------------- 2차시 · 바이브 코딩 ----------------
-    fmt = "[역할] 너는 ~을 잘하는 도우미야.\n[맥락] 지금 상황·데이터는 ~야.\n[작업] ~를 만들어 줘.\n[제약] 조건: index.html 파일 하나 / 한국어 / 외부 라이브러리 없이 …\n[출력] 완성된 전체 코드를 한 번에 줘."
+    fmt = "[역할] 너는 ~을 잘하는 도우미야.\n[맥락] 지금 상황·데이터는 ~야.\n[작업] ~를 만들어 줘.\n[제약] index.html 파일 하나로, 외부 라이브러리 없이 …\n[출력] 완성된 전체 코드를 한 번에 줘."
     L2 = page(2, "바이브 코딩", [
         "프롬프트 기본 포맷으로 AI에게 하트 투표 앱을 주문합니다.",
         "AI가 준 코드로 내 앱(<code>index.html</code>)을 바꿔 다시 배포합니다.",
@@ -71,19 +83,14 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
         "  MLSV_YMD(급식일) · DDISH_NM(메뉴 전체 - <br/>로 구분되고, 메뉴 뒤 괄호 숫자는 알레르기 번호) · CAL_INFO(칼로리)" + NL +
         "  ※ 조회 데이터가 없으면 mealServiceDietInfo가 없고 RESULT의 CODE가 INFO-200이다." + NL +
         "  ※ 인증키가 없으면 한 번에 5건(5일치)까지만 온다.")
-    p_date = ("우리 학교 급식을 보여 주는 웹 페이지를 만들어 줘. GitHub Pages에 올릴 거야." + NL + ONEFILE + NL + FETCH + NL +
-        "아래에 나이스 문서에서 복사한 내용을 붙였어. 인증키 없이 사용해." + NL +
-        "- 날짜를 달력(input type=date)에서 고르면 당곡고등학교의 그날 중식 메뉴를 카드로 보여 줘." + NL +
-        "- 날짜의 기본값은 한국 시간 기준 오늘로 해 줘(어느 기기에서 열어도 한국 날짜가 되게)." + NL +
-        "- 메뉴 뒤 괄호 속 알레르기 번호는 떼고, 칼로리도 함께 보여 줘." + NL +
-        "- 급식이 없는 날은 오류 대신 안내 문구를 보여 줘." + NL +
-        "- 한국어 라벨, 초보자용 한국어 주석. index.html 전체 코드를 한 번에 줘." + NL + NL + doc)
-    p_often = ("좋아! 이번에는 index.html을 ‘최근 4주 동안 자주 나온 메뉴’ 화면으로 바꿔 줘." + NL +
-        "- 인증키 없이는 한 번에 5건까지만 오니까 MLSV_FROM_YMD, MLSV_TO_YMD로 7일씩 나누어 4번 받아 줘." + NL +
-        "- 같은 날 같은 메뉴는 하루로 세고, 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘. 그래프 라이브러리 없이 CSS 막대로 그려 줘." + NL +
-        "- 급식이 있었던 날 수를 큰 숫자 카드로 보여 줘." + NL +
-        "- 메뉴를 하나 고르면 4주 중 며칠 나왔는지 보여 줘." + NL +
-        "- 지금처럼 index.html 파일 하나로, 전체 코드를 한 번에 줘.")
+    p_date = ("우리 학교 급식을 보여 주는 웹 페이지를 만들어 줘." + NL +
+        "- 날짜를 고르면 그날 점심 메뉴와 칼로리를 보여 줘. 처음에는 오늘(한국 시간) 급식이 보이게 해 줘." + NL +
+        "- 메뉴 뒤 알레르기 번호는 떼고, 급식이 없는 날은 안내 문구를 보여 줘." + NL +
+        ONEFILE + NL + NL + doc)
+    p_often = ("좋아! 이번에는 ‘최근 4주(28일) 동안 자주 나온 메뉴’ 화면으로 바꿔 줘." + NL +
+        "- 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘." + NL +
+        "- 급식이 있었던 날이 며칠인지, 고른 메뉴가 며칠 나왔는지도 보여 줘." + NL +
+        "- 한 번에 5일치까지만 오니까 1주씩 나누어 받아 줘." + NL + AGAIN)
     L3 = page(3, "API", [
         "나이스 급식 API의 요청 주소를 읽고 브라우저로 열어 봅니다.",
         "내 앱에서 급식 데이터를 불러와 오늘 메뉴를 꺼냅니다.",
@@ -105,11 +112,12 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
         ("앱에서 원본 보기", f'''
 <p>내 앱의 <code>index.html</code>을 아래 코드로 통째로 바꿉니다. 브라우저 주소창에 넣었던 요청을 이번에는 자바스크립트의 <code>fetch</code>가 보냅니다.</p>
 {code("index.html", code_of("examples/lesson03/step1_raw.html"))}
-{ok("앱 화면에 상태코드 200과 펼쳐지는 JSON이 보입니다.")}'''),
+{ok("앱 화면에 상태코드 200과 JSON이 보입니다.")}
+{note("급식이 없는 날에는 JSON에 INFO-200이 나옵니다. 연결은 잘 된 것이니 다음으로 넘어갑니다.")}'''),
         ("오늘 메뉴 꺼내기", f'''
-<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 아래 코드로 <code>index.html</code>을 통째로 바꿉니다.</p>
+<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 오늘 급식이 없으면(주말, 방학) 가장 최근 급식을 찾아 보여 줍니다. 아래 코드로 <code>index.html</code>을 통째로 바꿉니다.</p>
 {code("index.html", code_of("examples/lesson03/step2_menu.html"))}
-{ok("코드에 메뉴 이름을 적지 않았는데도 오늘 메뉴와 하트 버튼이 보입니다.")}'''),
+{ok("코드에 메뉴 이름을 적지 않았는데도 급식 메뉴와 하트 버튼이 보입니다.")}'''),
         ("날짜를 골라 보기", f'''
 <p>이번에는 문서를 붙여 AI에게 주문합니다.</p>
 {prompt("① 프롬프트", p_date)}
@@ -131,19 +139,16 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 })();''')
 
     # ---------------- 4차시 · 구글 시트 ----------------
-    sheet_prompt = ("아래에 붙인 index.html의 하트 버튼을 고쳐서, 하트가 구글 시트에 저장되게 해 줘. 조건:" + NL + ONEFILE + NL + FETCH + NL +
-        "- 시트에 연결된 웹 앱 주소는 <script> 맨 위의 const SHEET_URL = \"…/exec\"; 한 줄에 적어 둘게. 그 줄은 그대로 둬." + NL +
-        "- 저장: SHEET_URL에 date(여덟 자리 날짜), menu 두 값을 파라미터로 붙여 GET 요청을 보내면 {\"ok\": true}가 와." + NL +
-        "  한글이 깨지지 않게 주소에 직접 이어 붙이지 말고 URLSearchParams로 붙여 줘." + NL +
-        "- 읽기: SHEET_URL에 date만 붙여 GET 요청을 보내면 {\"ok\": true, \"counts\": {\"메뉴\": 하트 수}}가 와." + NL +
-        "- 버튼에는 시트에 저장된 하트 수를 보여 주고, 누르면 저장한 뒤 화면을 새로 그려 줘." + NL +
-        "- 오늘 메뉴는 지금 코드처럼 나이스 API로 불러와. 날짜는 한국 시간 기준." + NL +
-        "- 한국어 라벨, 초보자용 한국어 주석. index.html 전체 코드를 한 번에 줘.")
+    sheet_prompt = ("아래 index.html을 고쳐서, 하트가 구글 시트에 저장되게 해 줘." + NL +
+        "- 하트를 누르면 저장하고, 버튼에는 시트에 저장된 하트 수를 보여 줘." + NL +
+        "- 시트와 주고받는 callSheet 함수는 코드에 이미 있어. 고치지 말고 그대로 써 줘." + NL +
+        ONEFILE + NL + NL +
+        "──── 지금 내 index.html ────" + NL + (ROOT / "examples/lesson04/start.html").read_text(encoding="utf-8").rstrip())
     check_table = table(["새 탭에서 열 주소", "결과"], [["<code>웹앱URL?date=20261201&amp;menu=시험</code>", '<code>{"ok":true}</code>가 보이고 시트에 한 줄이 생깁니다.'], ["<code>웹앱URL?date=20261201</code>", '<code>{"ok":true,"counts":{"시험":1}}</code>가 보입니다.']])
     name_table = table(["시트에 저장해도 되는 것", "저장하지 않는 것"], [["날짜, 메뉴, 하트 수, 참가 코드", "이름, 학번, 전화번호, 비밀번호, 인증키"]])
     L4 = page(4, "구글 시트", [
         "구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.",
-        "웹 앱 주소를 <code>index.html</code>의 <code>&lt;script&gt;</code> 맨 위에 적습니다.",
+        "시트 연결을 점검하고 내 웹 앱 주소를 프롬프트에 넣습니다.",
         "하트가 시트에 저장되는 앱으로 바꿔 배포합니다.",
     ], [
         ("왜 저장이 필요할까", f'''
@@ -155,30 +160,31 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
     "이미 적힌 <code>function myFunction()</code>을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장(💾)합니다. 실행(▶)은 누르지 않습니다.")}
 {code("Code.gs", code_of("examples/sheet/Code_v1.gs"))}
 {ol("오른쪽 위 <b>배포 → 새 배포</b> → 유형 선택 옆 톱니바퀴(⚙) → <b>웹 앱</b>을 고릅니다.",
-    "<b>실행</b>은 <b>나</b>, <b>액세스 권한</b>은 <b>모든 사용자</b>로 고르고 <b>배포</b>를 누릅니다.",
+    "<b>다음 사용자 인증 정보로 실행</b>은 <b>나</b>, <b>액세스 권한이 있는 사용자</b>는 <b>모든 사용자</b>로 고르고 <b>배포</b>를 누릅니다. 이름이 비슷한 <b>Google 계정이 있는 모든 사용자</b>를 고르면 앱이 시트에 연결되지 않습니다.",
     "<b>액세스 승인</b> → 계정 선택 → <b>고급</b> → <b>(안전하지 않음)으로 이동</b> → <b>허용</b>을 누릅니다. 내가 만든 스크립트라서 나오는 경고입니다.",
     "마지막에 나오는 <b>웹 앱 URL</b>(<code>/exec</code>로 끝나는 주소)을 복사합니다. 배포 ID가 아니라 URL입니다.")}'''),
         ("중간 점검", f'''
-<p>앱을 고치기 전에 웹 앱부터 시험합니다.</p>
-{check_table}
-{ok("두 주소가 모두 위처럼 나오면 구글 쪽은 완성입니다. 시험으로 넣은 2행은 행 번호를 오른쪽 클릭해 <b>행 삭제</b>로 지웁니다.")}
-<div class="callout warn"><div class="h">🧯 로그인 화면이 나오거나 앱에서 “Failed to fetch” · “Unexpected token” 오류가 나면</div><p>액세스 권한이 <b>모든 사용자</b>인지, 주소가 <code>/exec</code>까지 모두 복사되었는지 확인합니다. 권한은 <b>배포 → 배포 관리 → 편집(연필)</b>에서 바꾸고, 버전을 <b>새 버전</b>으로 골라 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div>'''),
-        ("코드에 웹 앱 주소 넣기", f'''
-<p>복사한 웹 앱 URL은 <code>index.html</code>의 <code>&lt;script&gt;</code> 맨 위에 한 줄로 적습니다. AI에게 주문할 때도 이 한 줄을 그대로 두라고 합니다.</p>
-{code("index.html의 &lt;script&gt; 맨 위", 'const SHEET_URL = "https://script.google.com/macros/s/…/exec";')}
-<p>내 앱 저장소는 공개(Public)라서 <b>이 주소는 누구나 볼 수 있습니다.</b> 그래서 시트에는 아래 왼쪽만 저장합니다. Apps Script도 여덟 자리 날짜와 짧은 메뉴 이름만 받게 되어 있습니다.</p>
+<p>앱을 고치기 전에 시트부터 시험합니다. 복사한 <b>웹 앱 URL</b>을 붙여 넣고 <b>점검하기</b>를 누릅니다.</p>
+{checker()}
+{ok("‘시트와 연결됐습니다’가 나오고, 시트에 <b>연결시험</b> 한 줄이 생겼습니다. 이 줄은 지워도 되고 그대로 두어도 됩니다.")}
+{sample("점검하기 없이 주소창에서 직접 확인하기", check_table, note("구글 계정을 여러 개 로그인해 두면 권한이 맞아도 ‘파일을 열 수 없음’이 나올 수 있습니다. 그때는 시크릿 창에서 엽니다."))}
+<div class="callout warn"><div class="h">🧯 점검이나 앱에서 연결하지 못했다고 나오면</div><p>액세스 권한이 <b>모든 사용자</b>인지, 주소가 <code>/exec</code>까지 모두 복사되었는지 확인합니다. 권한은 <b>배포 → 배포 관리 → 편집(연필)</b>에서 바꾸고, 버전을 <b>새 버전</b>으로 골라 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div>'''),
+        ("앱과 시트를 잇는 코드", f'''
+<p>앱은 <code>SHEET_URL</code> 한 줄을 보고 내 시트를 찾고, <code>callSheet</code> 함수로 시트와 주고받습니다. 점검에 성공하면 이 코드와 아래 프롬프트에 내 주소가 자동으로 들어갑니다. 프롬프트에 이미 들어 있으니 여기서는 읽어 보기만 합니다.</p>
+{code("시트와 주고받는 코드", E(textwrap.dedent((ROOT / "examples/sheet/callSheet.js").read_text(encoding="utf-8")).rstrip()))}
+<p>내 앱 저장소는 공개(Public)라서 <b>이 주소는 누구나 볼 수 있습니다.</b> 그래서 시트에는 아래 왼쪽만 저장합니다. Apps Script도 여덟 자리 날짜와 100자 이내의 글만 받게 되어 있습니다.</p>
 {name_table}
-{note("따옴표 안에는 내가 복사한 <code>/exec</code> 주소 전체를 붙여 넣습니다. 앞뒤에 빈칸이 들어가지 않게 합니다.")}'''),
+{note("<code>SHEET_URL</code> 줄에 <code>내_웹앱_ID</code>가 그대로 보이면 위에서 점검하기를 먼저 합니다. 페이지를 새로 열었을 때도 다시 점검합니다.")}'''),
         ("AI에게 저장하는 앱 주문하기", f'''
-<p>아래 프롬프트를 복사하고, 그 밑에 3차시 ‘오늘 메뉴 꺼내기’의 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
+<p>새 대화를 열고 아래 프롬프트를 복사해 보냅니다. 3차시 ‘오늘 메뉴 꺼내기’ 코드와 위의 <code>callSheet</code> 함수까지 들어 있어 따로 붙일 것이 없습니다.</p>
 {prompt("① 프롬프트", sheet_prompt)}
-{prompt("③ 개선 프롬프트", "좋아! 이어서 고쳐 줘." + NL + "- 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘." + NL + "- 하트가 하나도 없으면 그래프 대신 안내 문구를 보여 줘." + NL + "- 지금처럼 index.html 파일 하나로, 전체 코드를 한 번에 줘.")}
+{prompt("③ 개선 프롬프트", "좋아! 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘." + NL + AGAIN)}
 {sample("② AI가 준 코드 (③까지 반영한 예시)", code("index.html", code_of("examples/lesson04/index.html")))}
 {ok("하트를 누르면 시트에 한 줄이 생기고, 새로고침하거나 다른 기기에서 열어도 하트 수가 남아 있습니다.")}
-{note("하트가 저장되지 않으면 <code>SHEET_URL</code>의 주소가 <code>/exec</code>까지 모두 들어갔는지, 웹 앱의 액세스 권한이 <b>모든 사용자</b>인지 확인합니다.")}'''),
+{note("하트가 저장되지 않으면 GitHub의 <code>index.html</code>에서 <code>SHEET_URL</code> 줄에 내 주소가 들어 있는지 보고, 위의 점검하기를 다시 합니다.")}'''),
     ], [
-        "중간 점검 주소 두 개로 저장과 읽기를 확인했다.",
-        "웹 앱 주소를 index.html의 SHEET_URL 줄에 적었다.",
+        "점검하기로 시트 저장과 읽기를 확인했다.",
+        "내 index.html의 SHEET_URL 줄에 내 웹 앱 주소가 들어 있다.",
         "하트가 시트에 저장되고 새로고침해도 남는다.",
-    ], scripts=[])
+    ], scripts=["assets/sheetcheck.js"])
     return L2, L3, L4

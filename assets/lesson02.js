@@ -23,7 +23,7 @@
       return '<div><img src="' + esc(imgUrl(m)) + '" alt="" loading="lazy">' + esc(m) + '</div>';
     }).join('');
 
-    var ONEFILE = '- index.html 파일 하나로 만들어 줘. HTML · CSS · 자바스크립트를 모두 이 파일 안에 넣고, 다른 파일(.js · .css · .py)은 만들지 마. 외부 라이브러리 없이, 설치나 배포 설명도 빼 줘.\n';
+    var ONEFILE = '- index.html 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘.';
     var HEAD = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>두근두근 급식실</title>\n  <style>\n' +
       '    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }\n' +
       '    .row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee; }\n' +
@@ -33,12 +33,9 @@
       '  </style>\n</head>\n<body>\n  <h1>두근두근 급식실</h1>\n  <p>좋아하는 메뉴에 하트를 눌러 주세요.</p>\n  <div id="menus"></div>\n\n  <script>\n';
 
     document.getElementById('prompt1').textContent =
-      '하트 투표 웹 페이지를 만들어 줘. GitHub Pages에 올릴 거야. 조건:\n' + ONEFILE +
-      '- 제목은 ‘두근두근 급식실’이야.\n' +
-      '- ' + label(k) + ' 점심 메뉴는 다음과 같아.\n' + menus.map(function (m) { return '  - ' + m; }).join('\n') + '\n' +
-      '- 메뉴 이름을 글자로 한 줄씩 보여 주고, 메뉴마다 하트 버튼을 달아 줘.\n' +
-      '- 버튼을 누르면 그 메뉴의 하트 수가 1씩 올라가고, 버튼에 하트 수가 보이게 해 줘.\n' +
-      '- 한국어 라벨, 초보자용 한국어 주석. index.html 전체 코드를 한 번에 줘.';
+      '‘두근두근 급식실’이라는 하트 투표 웹 페이지를 만들어 줘.\n' +
+      '- 메뉴마다 하트 버튼을 달고, 누르면 하트 수가 1씩 올라가게 해 줘.\n' + ONEFILE + '\n\n' +
+      label(k) + ' 점심 메뉴\n' + menus.map(function (m) { return '- ' + m; }).join('\n');
 
     document.getElementById('code1').textContent = HEAD +
       '    // 오늘 점심 메뉴\n' +
@@ -62,10 +59,9 @@
       '  </script>\n</body>\n</html>';
 
     document.getElementById('prompt2').textContent =
-      '좋아! 이어서 고쳐 줘.\n' +
-      '- 메뉴 이름 왼쪽에 메뉴 그림을 보여 줘. 메뉴별 그림 주소는 아래와 같아.\n' +
-      menus.map(function (m) { return '  - ' + m + ': ' + imgUrl(m); }).join('\n') + '\n' +
-      '- 하트 버튼은 그대로 두고, 지금처럼 index.html 파일 하나로 전체 코드를 한 번에 줘.';
+      '좋아! 메뉴 이름 왼쪽에 메뉴 그림을 보여 줘.\n' +
+      '- 이번에도 index.html 전체 코드를 한 번에 줘.\n\n' +
+      '메뉴별 그림 주소\n' + menus.map(function (m) { return '- ' + m + ': ' + imgUrl(m); }).join('\n');
 
     document.getElementById('code2').textContent = HEAD +
       '    // 메뉴 이름: 그림 주소\n' +
@@ -97,7 +93,7 @@
     .then(function (d) {
       var rows = (d.mealServiceDietInfo && d.mealServiceDietInfo[1] && d.mealServiceDietInfo[1].row) || [];
       rows.sort(function (a, b) { return a.MLSV_YMD < b.MLSV_YMD ? -1 : 1; });
-      if (!rows.length) throw new Error('no meal');
+      if (!rows.length) { render(FALLBACK, '방학이라 급식이 없어 예시 메뉴'); return; }
       var r = rows[0];
       render({ ymd: r.MLSV_YMD, menus: String(r.DDISH_NM).split(/<br\s*\/?>/i).map(clean).filter(Boolean) },
              r.MLSV_YMD === from ? '' : '오늘은 급식이 없어 다음 급식일 메뉴');

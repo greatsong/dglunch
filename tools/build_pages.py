@@ -124,12 +124,9 @@ def page(n, eyebrow, today, sections, checks, scripts=(), inline=""):
 L2, L3, L4 = core_pages.build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E, NL)
 
 # ---------------- 5차시 · 한 파일 두 화면, 린 스타트업으로 프로젝트 시작 ----------------
-MERGE = ("아래에 붙인 두 index.html 코드(날짜별 급식, 자주 나온 메뉴)를 index.html 하나로 합쳐 줘." + NL +
-    core_pages.ONEFILE + NL +
-    "- 위쪽에 버튼 두 개(📅 날짜별 급식, 🥇 자주 나온 메뉴)를 두고, 누른 버튼의 화면만 보이게 해 줘." + NL +
-    "- 화면을 바꿔도 주소(URL)는 바뀌지 않게 해 줘. 파일을 나누거나 #주소 · 다른 페이지로 이동하지 마." + NL +
-    "- 나이스에서 급식을 불러오는 함수는 하나로 만들어 두 화면이 같이 쓰게 해 줘." + NL +
-    "- 한국어 라벨, 초보자용 한국어 주석. index.html 전체 코드를 한 번에 줘.")
+MERGE = ("아래 두 코드(날짜별 급식, 자주 나온 메뉴)를 앱 하나로 합쳐 줘." + NL +
+    "- 위쪽에 버튼 두 개를 두고, 누른 화면만 보이게 해 줘. 다른 페이지로 이동하지는 마." + NL +
+    core_pages.ONEFILE)
 L5 = page(5, "프로젝트 시작", [
     "지금까지 만든 두 화면을 <code>index.html</code> 하나로 묶습니다.",
     "린 스타트업 방식으로 프로젝트를 시작해 팀의 문제를 정의합니다.",
@@ -179,11 +176,13 @@ L6 = page(6, "만들기", [
 {ol("저장소 담당은 4차시처럼 새 시트를 만들고 A1~D1에 <b>시각 · 날짜 · 메뉴 · 참가 코드</b>를 적습니다.",
     "Apps Script에 아래 코드를 붙여 넣고 저장합니다.",
     "함수 목록에서 <code>makeCodes</code>를 골라 <b>실행</b>합니다. 권한 승인 창이 나오면 4차시처럼 승인합니다. <b>참가코드</b> 탭에 코드 30개가 생깁니다.",
-    "4차시처럼 웹 앱으로 배포하고 URL을 복사합니다.")}
-{sample("Code.gs (참가 코드 포함)", code("Code.gs", code_of("examples/sheet/Code_v2.gs")))}'''),
+    "4차시처럼 웹 앱으로 배포하고 URL을 복사합니다. 액세스 권한은 이번에도 <b>모든 사용자</b>입니다.")}
+{sample("Code.gs (참가 코드 포함)", code("Code.gs", code_of("examples/sheet/Code_v2.gs")))}
+<p>복사한 팀 시트의 웹 앱 URL을 붙여 넣고 점검합니다. 성공하면 아래 기본 예제와 프롬프트에 팀 주소가 들어갑니다.</p>
+{core_pages.checker(' data-need="code"')}'''),
     ("기본 예제로 팀 앱 열기", f'''
 {ol("우리 갈래의 기본 예제를 복사해 팀 저장소에 <code>index.html</code>로 만듭니다(<b>Add file → Create new file</b>).",
-    "<code>&lt;script&gt;</code> 맨 위의 <code>const SHEET_URL = &quot;…/exec&quot;;</code>에 팀 시트의 웹 앱 URL을 넣고 커밋합니다.",
+    "<code>&lt;script&gt;</code> 위쪽의 <code>SHEET_URL</code> 줄에 팀 시트 주소가 들어 있는지 보고 커밋합니다. <code>내_웹앱_ID</code>가 그대로 보이면 위의 점검하기를 먼저 합니다.",
     "1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.")}
 {sample("식단 팀 · 반찬 월드컵", code("index.html", code_of("examples/team/worldcup.html")))}
 {sample("배식 팀 · 담는 방식별 안내", code("index.html", code_of("examples/team/portion.html")))}
@@ -192,7 +191,7 @@ L6 = page(6, "만들기", [
     ("우리 팀 기능 붙이기", f'''
 <p>5차시 종이 시안의 버튼 하나만 요청합니다.</p>
 <p>프롬프트 아래에 지금 팀 저장소의 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
-{prompt("① 프롬프트", "아래에 붙인 index.html의 기능은 남겨 줘. [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘." + NL + core_pages.ONEFILE + NL + core_pages.FETCH + NL + "- 시트 웹 앱 주소는 <script> 맨 위의 const SHEET_URL 한 줄이야. 그 줄은 그대로 둬. 저장은 SHEET_URL에 date, menu, code를 붙여 GET으로 보내면 {\"ok\": true} 또는 {\"ok\": false, \"error\": \"…\"}가 와." + NL + "- menu 값은 30자 이내로 보내 줘(넘으면 시트가 받지 않아). 여러 값을 붙여 보낼 때도 합쳐서 30자를 넘지 않게 해 줘." + NL + "- index.html 전체 코드를 한 번에 줘.")}
+{prompt("① 프롬프트", "아래 index.html에 [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘." + NL + "- 지금 있는 기능은 그대로 두고, 시트에 저장할 때는 코드에 있는 callSheet 함수를 써 줘." + NL + core_pages.ONEFILE)}
 {ok("기존 기능과 새 기능이 모두 열립니다.")}'''),
     ("참가 코드로 한 번만", f'''
 <p>식단 팀과 배식 팀이 합니다. 자유 팀은 제출 기능을 붙였을 때 합니다.</p>
@@ -207,7 +206,7 @@ L6 = page(6, "만들기", [
     "팀 앱 주소를 열고 SHEET_URL을 넣었다.",
     "우리 팀 기능을 붙였다.",
     "같은 참가 코드의 두 번째 제출이 거부되었다.",
-])
+], scripts=["assets/sheetcheck.js"])
 
 # ---------------- 7차시 · 팀: 다른 모둠이 써 보기 (슬라이드 7차시) ----------------
 L7 = page(7, "측정하고 배우기", [
@@ -221,9 +220,10 @@ L7 = page(7, "측정하고 배우기", [
 {ol("짝 모둠과 과제 카드를 바꿉니다.", "만든 모둠은 설명하지 않고 지켜봅니다.", "멈춘 곳이 여럿이면 가장 먼저 멈춘 곳 하나를 기록합니다.")}
 {table(["적을 것", "예시", "우리 앱"], [["예상", "설명 없이 확정까지 누른다", ""], ["실제", "결승 다음 화면에서 멈춤", ""], ["고칠 곳", "확정 버튼 위의 안내 한 줄", ""]])}'''),
     ("멈춘 곳 고치기", f'''
-{prompt("① 프롬프트", "내 앱은 [예시 입력]일 때 [기대한 화면]이 나와야 하는데 실제로는 [실제 화면이나 Console의 오류 문구]가 나와. 아래에 index.html 전체 코드를 붙일게. 원인이 되는 줄을 알려 주고, 고친 코드를 줘." + NL + core_pages.ONEFILE)}
+{prompt("① 프롬프트", "내 앱은 [예시 입력]일 때 [기대한 화면]이 나와야 하는데 실제로는 [실제 화면이나 Console의 오류 문구]가 나와." + NL + "- 원인을 짧게 알려 주고, 고친 index.html 전체 코드를 한 번에 줘.")}
+<p>프롬프트 아래에 지금 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
 {note("오류 문구는 앱 화면에서 <b>F12</b>(크롬북은 <b>Ctrl+Shift+J</b>) → <b>Console</b>의 빨간 줄을 복사합니다.")}
-{ol("고친 <code>index.html</code>을 팀 저장소에 커밋합니다.", "멈췄던 입력을 그대로 다시 넣어 실행합니다.")}
+{ol("고친 <code>index.html</code>을 팀 저장소에 커밋합니다.", "멈췄던 입력을 그대로 다시 넣어 실행합니다. 이미 제출한 참가 코드는 오늘 다시 쓸 수 없으니, 제출까지 다시 해 보려면 새 코드를 씁니다.")}
 {ok("같은 입력에서 기대한 화면이 나옵니다.")}'''),
     ("건넬 것과 보관할 것", f'''
 {table(["건넬 것", "보관할 것"], [["앱 주소", "참가 코드 전체 목록"], ["시연용 참가 코드", "시트 편집 권한"]])}'''),

@@ -21,42 +21,77 @@
   <div id="rank"></div>
 
   <script>
-    // 구글 시트 웹 앱 주소 (이 파일은 누구나 볼 수 있으니 시트에는 날짜 · 메뉴만 저장한다)
-    const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";  // 4차시에 복사한 웹 앱 URL로 바꾼다
+    // 구글 시트 웹 앱 주소 (이 파일은 누구나 볼 수 있으니 이름이나 학번은 저장하지 않는다)
+    const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";
+
+    // 시트와 주고받는 함수. 연결하지 못하면 화면 맨 위에 빨간 글씨로 알려 준다
+    //   저장: await callSheet({ date: 급식 날짜 여덟 자리, menu: 메뉴 이름 })
+    //   읽기: (await callSheet({ date: 급식 날짜 여덟 자리 })).counts  →  { 메뉴 이름: 하트 수 }
+    async function callSheet(values) {
+      const notice = document.getElementById("sheetNotice") || document.createElement("p");
+      notice.id = "sheetNotice";
+      notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
+      document.body.prepend(notice);
+      if (values.menu) { notice.textContent = ""; document.body.inert = true; }   // 저장하는 동안 두 번 눌리지 않게 잠근다
+      let result;
+      try {
+        result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
+      } catch (e) {
+        result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
+      }
+      if (values.menu) document.body.inert = false;
+      if (!result.ok) notice.textContent = "⚠️ " + result.error;
+      return { counts: {}, ...result };
+    }
 
     const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
-    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+    const DAY = 24 * 60 * 60 * 1000;
+    const ymd = date => date.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
 
-    async function getMenus(day) {
-      const params = new URLSearchParams({ Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2", MLSV_YMD: day });
-      const data = await (await fetch(NEIS + "?" + params)).json();
-      if (!data.mealServiceDietInfo) return [];
-      return data.mealServiceDietInfo[1].row[0].DDISH_NM.split("<br/>")
-        .map(item => item.replace(/\([0-9.\s]*\)/g, "").trim()).filter(item => item);
+    // 오늘 급식을 찾는다. 오늘 급식이 없으면(주말 · 방학) 1주씩 거슬러 올라가 가장 최근 급식을 찾는다
+    async function getMeal() {
+      for (let week = 0; week < 15; week++) {
+        const end = new Date(Date.now() - 7 * week * DAY);
+        const params = new URLSearchParams({
+          Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2",
+          MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)), MLSV_TO_YMD: ymd(end),
+        });
+        const data = await (await fetch(NEIS + "?" + params)).json();
+        if (!data.mealServiceDietInfo) continue;                // 이 주에는 급식이 없다
+        const row = data.mealServiceDietInfo[1].row.at(-1);     // 날짜순으로 오므로 마지막 줄이 가장 최근
+        // 메뉴는 <br/>로 이어져 온다. 나누고, 뒤의 (알레르기 번호)를 지운다
+        const menus = row.DDISH_NM.split("<br/>").map(item => item.replace(/\([0-9.\s]*\)/g, "").trim()).filter(item => item);
+        return { day: row.MLSV_YMD, menus: menus };
+      }
+      return null;
     }
 
-    // 시트 웹 앱에 값을 붙여 보낸다. 한글이 깨지지 않게 URLSearchParams로 붙인다
-    async function callSheet(values) {
-      const response = await fetch(SHEET_URL + "?" + new URLSearchParams(values));
-      return response.json();
+    // 화면에 보일 안내: 오늘 급식이 아니면 며칠 급식인지 알려 준다
+    function label(day) {
+      const date = `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
+      return day === ymd(new Date()) ? `오늘(${date}) 점심입니다.` : `오늘은 급식이 없어 최근 급식(${date})을 보여 줍니다.`;
     }
 
-    async function draw(menus) {
-      // 날짜만 붙여 보내면 시트가 메뉴별 하트 수를 돌려준다
-      const hearts = (await callSheet({ date: today })).counts;
+    let meal, hearts = {};   // hearts: 시트에 저장된 메뉴별 하트 수
+
+    // 시트에서 하트 수를 읽어 화면을 새로 그린다
+    async function load() {
+      hearts = (await callSheet({ date: meal.day })).counts;
+      draw();
+    }
+
+    function draw() {
       const box = document.getElementById("menus");
       box.innerHTML = "";
-      for (const menu of menus) {
+      for (const menu of meal.menus) {
         const row = document.createElement("div");
         row.className = "row";
         row.innerHTML = `<span>${menu}</span>`;
         const button = document.createElement("button");
         button.textContent = `❤️ ${hearts[menu] || 0}`;
         button.onclick = async () => {
-          button.disabled = true;
-          // 날짜와 메뉴를 붙여 보내면 시트에 한 줄 저장된다
-          const result = await callSheet({ date: today, menu: menu });
-          if (result.ok) draw(menus); else alert("저장하지 못했습니다.");
+          await callSheet({ date: meal.day, menu: menu });   // 시트에 한 줄 저장하고
+          load();                                            // 하트 수를 다시 읽는다
         };
         row.append(button);
         box.append(row);
@@ -69,14 +104,14 @@
         : "아직 하트가 없습니다.";
     }
 
-    getMenus(today).then(menus => {
-      if (menus.length === 0) {
-        document.getElementById("info").textContent = "오늘은 급식이 없습니다.";
-      } else {
-        document.getElementById("info").textContent = "좋아하는 메뉴에 하트를 눌러 주세요. 하트는 구글 시트에 저장됩니다.";
-        draw(menus).catch(() => alert("시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한을 확인합니다."));
-      }
-    });
+    getMeal().then(found => {
+      const info = document.getElementById("info");
+      if (!found) { info.textContent = "급식을 찾지 못했습니다."; return; }
+      meal = found;
+      info.textContent = label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요. 하트는 구글 시트에 저장됩니다.";
+      draw();   // 메뉴를 먼저 보여 주고
+      load();   // 시트에서 하트 수를 읽어 온다
+    }).catch(() => { document.getElementById("info").textContent = "나이스에 연결하지 못했습니다. 잠시 뒤 새로고침하세요."; });
   </script>
 </body>
 </html>

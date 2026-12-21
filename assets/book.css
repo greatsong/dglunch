@@ -90,3 +90,6 @@ dl.fields dd { margin: 0; }
 .mock img { max-width: 100%; display: block; border-radius: 6px; }
 @media (max-width: 760px) { .gstep { grid-template-columns: 1fr; } }
 @media (prefers-contrast: more) { .mock .hl { outline-color: #000; } }
+
+/* 표 안의 긴 주소가 휴대폰 너비를 넘지 않게 */
+.daymap code { overflow-wrap: anywhere; }
