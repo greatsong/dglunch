@@ -102,7 +102,7 @@ newfile = stage("C", "index.html 파일 만들기",
          mock("github.com/dg-lunch-0123/lunch-app", '<div class="h">Commit changes</div>' + field("Commit message", "Create index.html")
               + btn("Commit changes", "green", 5) + '<div style="margin-top:14px">' + hl(6, '<div class="file">📄 index.html</div>') + '</div>')))
 
-pages_on = stage("E", "GitHub Pages 켜기",
+pages_on = stage("D", "GitHub Pages 켜기",
     step(f'<p>{num(1)}저장소 위쪽 메뉴의 <b class="k">Settings</b>(톱니바퀴)를 누릅니다.</p>'
          f'<p>{num(2)}왼쪽 목록의 <b class="k">Pages</b>를 누릅니다.</p>',
          mock("github.com/dg-lunch-0123/lunch-app/settings", '<div class="row"><span class="muted">Code</span><span class="muted">Issues</span>' + hl(1, '<span class="btn">⚙ Settings</span>') + '</div>'
@@ -130,7 +130,7 @@ first_app = f'''  <!-- 5 -->
 
 '''
 
-submit_guide = stage("F", "앱 주소 제출하기",
+submit_guide = stage("E", "앱 주소 제출하기",
     step(f'<p>{num(1)}내 앱 화면에서 브라우저 주소창을 누르고 주소 전체를 복사합니다.</p>'
          f'<p>{num(2)}구글 클래스룸 과제를 열고 댓글 칸에 붙여 넣어 게시합니다.</p>',
          mock(hl(1, '<span>https://dg-lunch-0123.github.io/lunch-app/</span>'), '<div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div>', "")),

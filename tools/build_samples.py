@@ -48,7 +48,7 @@ SAMPLES = [
     ("03b", "3차시 · 자주 나온 메뉴", "examples/lesson03/step4_often.html", False),
     ("04", "4차시 · 하트 시트에 저장", "examples/lesson04/index.html", True),
     ("05", "5차시 · 한 파일 두 화면", "examples/lesson05/index.html", False),
-    ("06a", "6차시 · 반찬 월드컵(식단 팀)", "examples/team/worldcup.html", True),
+    ("06a", "6차시 · 반찬 밸런스 게임(식단 팀)", "examples/team/balance.html", True),
     ("06b", "6차시 · 배식 안내(배식 팀)", "examples/team/portion.html", True),
     ("06c", "6차시 · 날짜별 메뉴(자유 팀)", "examples/team/menu_by_date.html", False),
 ]

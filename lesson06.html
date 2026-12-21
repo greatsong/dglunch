@@ -80,12 +80,12 @@ function json_(data) {
 <p><button type="button" id="sheetCheck" style="font-size:16px;padding:8px 16px;cursor:pointer">점검하기</button></p></div>
 <p id="sheetResult" role="status"></p><h2 id="s3">3. 기본 예제로 팀 앱 열기</h2>
 <ol><li>우리 갈래의 기본 예제를 복사해 팀 저장소에 <code>index.html</code>로 만듭니다(<b>Add file → Create new file</b>).</li><li><code>&lt;script&gt;</code> 위쪽의 <code>SHEET_URL</code> 줄에 팀 시트 주소가 들어 있는지 보고 커밋합니다. <code>내_웹앱_ID</code>가 그대로 보이면 위의 점검하기를 먼저 합니다.</li><li>1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.</li></ol>
-<details class="sample"><summary>식단 팀 · 반찬 월드컵</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+<details class="sample"><summary>식단 팀 · 반찬 밸런스 게임</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;반찬 월드컵&lt;/title&gt;
+  &lt;title&gt;반찬 밸런스 게임&lt;/title&gt;
   &lt;style&gt;
     body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
     .match { display: flex; gap: 12px; margin: 12px 0; }
@@ -94,7 +94,7 @@ function json_(data) {
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;h1&gt;반찬 월드컵&lt;/h1&gt;
+  &lt;h1&gt;반찬 밸런스 게임&lt;/h1&gt;
   &lt;p&gt;다시 먹고 싶은 반찬을 둘 중 하나씩 고르세요. 마지막에 확정한 우승 반찬만 한 표로 셉니다.&lt;/p&gt;
   &lt;div id="game"&gt;후보를 불러오는 중…&lt;/div&gt;
   &lt;p&gt;&lt;button class="go" id="restart"&gt;처음부터 다시&lt;/button&gt;&lt;/p&gt;
@@ -324,7 +324,7 @@ function json_(data) {
 - index.html 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘.</pre></div>
 <p class="ok">✓ 기존 기능과 새 기능이 모두 열립니다.</p><h2 id="s5">5. 참가 코드로 한 번만</h2>
 <p>식단 팀과 배식 팀이 합니다. 자유 팀은 제출 기능을 붙였을 때 합니다.</p>
-<ol><li>참가코드 탭을 인쇄해 한 장씩 잘라 섞습니다.</li><li>참가자는 코드 한 장을 직접 뽑습니다. 이름과 코드를 함께 적지 않습니다.</li><li>같은 코드로 두 번 제출해 봅니다. 월드컵은 <b>처음부터 다시</b>를 눌러 결승까지 다시 진행한 뒤 확정하고, 배식 안내는 <b>배식받기</b>에서 다시 제출합니다.</li></ol>
+<ol><li>참가코드 탭을 인쇄해 한 장씩 잘라 섞습니다.</li><li>참가자는 코드 한 장을 직접 뽑습니다. 이름과 코드를 함께 적지 않습니다.</li><li>같은 코드로 두 번 제출해 봅니다. 밸런스 게임은 <b>처음부터 다시</b>를 눌러 결승까지 다시 진행한 뒤 확정하고, 배식 안내는 <b>배식받기</b>에서 다시 제출합니다.</li></ol>
 <p class="ok">✓ 두 번째 제출은 “이 참가 코드는 오늘 이미 투표했습니다.”로 거부되고, 시트에는 한 줄만 남습니다.</p><h2 id="s6">6. 예시 입력 기록</h2>
 <table class="daymap"><thead><tr><th>예시 입력</th><th>기대한 화면</th><th>실제 화면</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>
 <p class="ok">✓ 예시 입력 하나와 기대한 화면, 실제 화면을 나란히 적었습니다.</p>
