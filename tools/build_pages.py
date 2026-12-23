@@ -137,7 +137,7 @@ L5 = page(5, "프로젝트 시작", [
 <p>아래 프롬프트를 복사하고, 그 밑에 3차시에 저장한 <code>date.html</code>과 <code>often.html</code>의 코드를 메모장에서 차례로 복사해 붙인 뒤 함께 보냅니다. 파일이 없으면 <a href="lesson03.html#s6">3차시</a>의 예시 코드를 씁니다.</p>
 {prompt("① 프롬프트", MERGE)}
 {sample("② AI가 준 코드 (예시)", code("index.html", code_of("examples/lesson05/index.html")))}
-{ol("4차시 앱을 남겨 두려면 <code>index.html</code>을 복사해 <code>heart.html</code>로 이름을 바꿔 둡니다.", "메모장에서 <code>index.html</code>을 AI가 준 코드로 바꿔 저장하고, 새로고침해 확인합니다.", '마음에 들면 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).')}
+{ol("4차시 앱을 남겨 두려면 <code>index.html</code>을 복사해 <code>heart.html</code>로 이름을 바꿔 둡니다.", "메모장에서 <code>index.html</code>을 AI가 준 코드로 바꿔 저장하고, 새로고침해 확인합니다.", '마음에 들면 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson03.html#upload">올리는 방법</a>).')}
 {ok("위쪽 버튼으로 두 화면을 오가고, 화면을 바꾼 뒤 새로고침해도 앱이 그대로 열립니다.")}
 {note("파일을 여러 개로 나누거나 주소가 바뀌는 방식으로 만들면, 바뀐 주소에서 새로고침할 때 GitHub Pages가 404를 낼 수 있습니다. 그래서 한 파일 안에서 화면만 바꿉니다.")}'''),
     ("린 스타트업", f'''
@@ -185,7 +185,7 @@ L6 = page(6, "만들기", [
 {ol("바탕 화면에 <code>team-app</code> 폴더를 만들고, 우리 갈래의 기본 예제를 메모장에 붙여 넣어 그 안에 <code>index.html</code>로 저장합니다.",
     "<code>&lt;script&gt;</code> 위쪽의 <code>SHEET_URL</code> 줄에 팀 시트 주소가 들어 있는지 봅니다. <code>내_웹앱_ID</code>가 그대로 보이면 위의 점검하기를 먼저 합니다.",
     "<code>index.html</code>을 더블 클릭해 확인합니다.",
-    '저장소 담당이 파일을 팀 저장소에 올리고(<a href="lesson01.html#d2">1차시 F</a>), <b>Settings → Pages</b>에서 <code>main</code>, <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다(<a href="lesson01.html#d3">1차시 G</a>).',
+    '저장소 담당이 파일을 팀 저장소에 올리고(<a href="lesson02.html#d2">2차시 C</a>), <b>Settings → Pages</b>에서 <code>main</code>, <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다(<a href="lesson02.html#d3">2차시 D</a>).',
     "1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.")}
 {sample("식단 팀 · 반찬 밸런스 게임", code("index.html", code_of("examples/team/balance.html")))}
 {sample("배식 팀 · 담는 방식별 안내", code("index.html", code_of("examples/team/portion.html")))}
@@ -228,7 +228,7 @@ L7 = page(7, "측정하고 배우기", [
 {prompt("① 프롬프트", "내 앱은 [예시 입력]일 때 [기대한 화면]이 나와야 하는데 실제로는 [실제 화면이나 Console의 오류 문구]가 나와." + NL + "- 원인을 짧게 알려 주고, 고친 index.html 전체 코드를 한 번에 줘.")}
 <p>프롬프트 아래에 지금 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
 {note("오류 문구는 앱 화면에서 <b>F12</b>(크롬북은 <b>Ctrl+Shift+J</b>) → <b>Console</b>의 빨간 줄을 복사합니다.")}
-{ol("고친 코드를 메모장에서 <code>index.html</code>에 저장하고, 멈췄던 입력을 그대로 다시 넣어 봅니다. 이미 제출한 참가 코드는 오늘 다시 쓸 수 없으니, 제출까지 다시 해 보려면 새 코드를 씁니다.", '고쳐졌으면 팀 저장소에 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).')}
+{ol("고친 코드를 메모장에서 <code>index.html</code>에 저장하고, 멈췄던 입력을 그대로 다시 넣어 봅니다. 이미 제출한 참가 코드는 오늘 다시 쓸 수 없으니, 제출까지 다시 해 보려면 새 코드를 씁니다.", '고쳐졌으면 팀 저장소에 올립니다(<a href="lesson03.html#upload">올리는 방법</a>).')}
 {ok("같은 입력에서 기대한 화면이 나옵니다.")}'''),
     ("건넬 것과 보관할 것", f'''
 {table(["건넬 것", "보관할 것"], [["앱 주소", "참가 코드 전체 목록"], ["시연용 참가 코드", "시트 편집 권한"]])}'''),

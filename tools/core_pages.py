@@ -1,6 +1,6 @@
 # 2~4차시(공통) 페이지 정의. 학생 앱은 index.html 한 파일(HTML·CSS·JS)이다(2026-12-21, 스트림릿 뺌). build_pages.py 가 불러 쓴다. snui 2026 교재(1·3·4일차)의 순서를 따른다.
 import textwrap
-from guide_parts import CYCLE, mock, notepad, hl, step, num, stage, upload_steps
+from guide_parts import CYCLE, mock, notepad, hl, step, num, stage, upload_steps, DEPLOY
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,11 +28,11 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
         step(f'<p>{num(4)}<code>index.html</code>을 더블 클릭해 엽니다. 이미 열려 있으면 <b class="k">F5</b>로 새로고침합니다.</p>'
              '<p class="mini-note">컴퓨터에 파일이 없으면 메모장을 새로 열어 붙여 넣고, <a href="lesson01.html#local">1차시처럼</a> <code>index.html</code>로 저장합니다.</p>',
              mock("파일 | C:/…/index.html", '<div class="app"><h1>두근두근 급식실</h1><p>오늘의 메뉴에 하트를 눌러 주세요.</p></div><div style="margin-top:8px"><span class="btn">비빔밥 ❤️ 3</span><span class="btn">미역국 ❤️ 1</span></div>', "", reload=4)), opened=True)
-    upload = stage("B", "파일 올리기", upload_steps(), opened=True)
+    upload = stage("A", "바꾼 파일 올리기", upload_steps(), opened=True)
     L2 = page(2, "바이브 코딩", [
         "프롬프트 기본 포맷으로 AI에게 하트 투표 앱을 주문합니다.",
         "AI가 준 코드로 <code>index.html</code>을 바꾸고 내 컴퓨터에서 확인합니다.",
-        "메뉴 그림을 더하고, 마음에 들면 GitHub에 올려 공개합니다.",
+        "메뉴 그림을 더하고, 마음에 들면 GitHub Pages로 인터넷에 공개합니다.",
     ], [
         ("바이브 코딩", f'''
 <p><b>바이브 코딩</b>은 사람이 말로 시키고 AI가 코드를 작성하는 방식입니다. 사람은 결과를 확인하고 다시 주문합니다.</p>
@@ -58,14 +58,15 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 {sample("② AI가 준 코드 (예시)", '<div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div>')}
 <p>같은 방법으로 메모장에서 코드를 바꿔 저장하고 새로고침합니다.</p>
 {ok("메뉴 이름 옆에 그림이 보입니다.")}'''),
-        ("GitHub에 올려 공개하기", f'''
-<p id="upload">화면이 마음에 들면 <code>index.html</code>을 GitHub에 다시 올립니다. 1차시에 켠 Pages는 그대로라서 파일만 올리면 됩니다.</p>
-<div class="guide">{upload}</div>
-{ok("<code>…github.io/lunch-app/</code> 주소에서도 메뉴 그림과 하트 버튼이 보입니다.")}'''),
+        ("인터넷에 공개하기", f'''
+<p>화면이 마음에 들면 공개합니다. 이렇게 인터넷에 공개하는 일을 <b>배포</b>라고 합니다. GitHub에 로그인하고 시작합니다. 아직 가입하지 않았으면 <a href="lesson01.html#account">1차시 5절</a>을 먼저 합니다.</p>
+{note("저장소와 앱은 누구나 볼 수 있습니다. 이름, 학번, 비밀번호는 코드에 적지 않습니다.")}
+{DEPLOY}
+{ok("<code>…github.io/lunch-app/</code> 주소에 메뉴 그림과 하트 버튼이 보입니다. 이 주소를 클래스룸 댓글로 냅니다.")}'''),
     ], [
         "프롬프트에 맥락과 제약을 넣어 주문했다.",
         "AI가 준 코드로 내 앱을 바꾸고 내 컴퓨터에서 확인했다.",
-        "메뉴 그림을 더한 앱을 GitHub에 올려 공개했다.",
+        "메뉴 그림을 더한 앱을 GitHub Pages로 공개했다.",
     ], scripts=['https://greatsong.github.io/screens/meal-dishes.js?v=20261201d', 'https://greatsong.github.io/screens/meal-icons.js?v=20261201d', 'assets/lesson02.js'])
 
     # ---------------- 3차시 · API (ds-danggok 5차시 순서) ----------------
@@ -146,7 +147,8 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 <p>이번에는 <code>often.html</code>로 저장하고 확인합니다. <code>date.html</code>과 <code>often.html</code>은 5차시에 하나로 합칩니다.</p>
 {ok("최근 4주 동안 자주 나온 메뉴 TOP 10 막대그래프가 보입니다.")}'''),
         ("GitHub에 올려 공개하기", f'''
-<p>마음에 들면 <code>index.html</code>, <code>date.html</code>, <code>often.html</code> 세 파일을 <code>lunch-app</code> 저장소에 함께 끌어 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).</p>
+<p>마음에 들면 <code>index.html</code>, <code>date.html</code>, <code>often.html</code> 세 파일을 <code>lunch-app</code> 저장소에 함께 끌어 올립니다. 2차시에 켠 Pages는 그대로라서 파일만 올리면 됩니다.</p>
+<div class="guide" id="upload">{upload}</div>
 {ok("<code>…github.io/lunch-app/date.html</code>과 <code>…/often.html</code>이 열립니다.")}'''),
     ], [
         "요청 주소를 브라우저로 열어 DDISH_NM을 찾았다.",
@@ -205,7 +207,7 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 {ok("하트를 누르면 시트에 한 줄이 생기고, 새로고침해도 하트 수가 남아 있습니다.")}
 {note("하트가 저장되지 않으면 메모장으로 연 <code>index.html</code>에서 <code>SHEET_URL</code> 줄에 내 주소가 들어 있는지 보고, 위의 점검하기를 다시 합니다.")}'''),
         ("GitHub에 올려 공개하기", f'''
-<p>잘 저장되면 <code>index.html</code>을 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).</p>
+<p>잘 저장되면 <code>index.html</code>을 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson03.html#upload">올리는 방법</a>).</p>
 {ok("휴대폰으로 내 앱 주소를 열어도 같은 하트 수가 보입니다.")}'''),
     ], [
         "점검하기로 시트 저장과 읽기를 확인했다.",
