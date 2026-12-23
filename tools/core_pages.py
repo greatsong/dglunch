@@ -201,7 +201,7 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
         ("AI에게 저장하는 앱 주문하기", f'''
 <p>새 대화를 열고 아래 프롬프트를 복사해 보냅니다. 3차시 ‘오늘 메뉴 꺼내기’ 코드와 위의 <code>callSheet</code> 함수까지 들어 있어 따로 붙일 것이 없습니다.</p>
 {prompt("① 프롬프트", sheet_prompt)}
-<p>AI가 준 코드로 <code>index.html</code>을 바꿔 저장하고, 새로고침해 하트를 눌러 봅니다. 내 컴퓨터에서 눌러도 시트에 저장됩니다.</p>
+<p>AI가 준 코드로 <code>index.html</code>을 메모장에서 바꿔 저장하고(<a href="lesson02.html#s4">바꾸는 방법</a>), 새로고침해 하트를 눌러 봅니다. 내 컴퓨터에서 눌러도 시트에 저장됩니다.</p>
 {prompt("③ 개선 프롬프트", "좋아! 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘." + NL + AGAIN)}
 {sample("② AI가 준 코드 (③까지 반영한 예시)", code("index.html", code_of("examples/lesson04/index.html")))}
 {ok("하트를 누르면 시트에 한 줄이 생기고, 새로고침해도 하트 수가 남아 있습니다.")}
