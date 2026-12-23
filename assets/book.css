@@ -93,3 +93,43 @@ dl.fields dd { margin: 0; }
 
 /* 표 안의 긴 주소가 휴대폰 너비를 넘지 않게 */
 .daymap code { overflow-wrap: anywhere; }
+
+/* ---------- 메모장, 폴더, 저장 창 ---------- */
+.mock.win .bar { background: #e6f0fb; justify-content: space-between; }
+.mock.win .ttl { font-weight: 700; font-size: 14px; color: #1f2328; }
+.mock.win .ctl { color: #57606a; font-size: 12px; letter-spacing: 4px; }
+.mock .menubar { font-size: 13px; color: #57606a; margin: -6px 0 10px; }
+.mock .btn.blue { background: #0067c0; border-color: #0067c0; color: #fff; }
+.mock .path { border: 1px solid #c9ccd6; border-radius: 6px; padding: 8px 10px; margin-bottom: 16px; }
+.mock .sv { display: grid; grid-template-columns: 82px 1fr; gap: 16px 10px; align-items: center; padding-right: 12px; }
+.mock .sv label { font-size: 14px; font-weight: 700; }
+.mock .sv .box { border: 1px solid #c9ccd6; border-radius: 6px; padding: 6px 10px; background: #fff; }
+.mock .ico { font-size: 44px; line-height: 1.1; text-align: center; padding: 8px 12px; }
+.mock .ico span { display: block; font-size: 14px; }
+.mock .drop { border: 2px dashed #8c959f; border-radius: 8px; background: #fff; text-align: center; padding: 16px 10px; font-size: 14px; }
+.mock .lnk { color: #0969da; font-weight: 700; overflow-wrap: anywhere; }
+.mock .set, .mock .live { border: 1px solid #c9ccd6; border-radius: 8px; background: #fff; padding: 12px; margin: 16px 0; }
+.mock .set { display: flex; justify-content: space-between; align-items: center; }
+.gstep .mock, .pair .mock { margin: 0; min-width: 0; }
+.mock .bar > .hl { font-size: 17px; line-height: 1; margin: 0 14px 0 6px; padding: 2px; }
+.mock .bar .url:has(.hl) { overflow: visible; font-size: 12px; }
+.mock .url .hl { margin-right: 16px; }
+.mock .editor .hl { margin: 6px 5px; }
+.mock .lnk .hl, .mock .muted .hl { margin-top: 8px; }
+.mock .menu .hl { margin-left: 8px; }
+.guide code, .fc code { overflow-wrap: anywhere; word-break: keep-all; }
+
+/* 코드와 화면 짝 */
+.pair { display: grid; grid-template-columns: 1.15fr auto 1fr; gap: 12px; align-items: center; margin: 16px 0; }
+.c1 { background: #ffe3c2; border-radius: 4px; } .c2 { background: #d3f3df; border-radius: 4px; }
+.arr { text-align: center; color: #d9480f; font-size: .84rem; }
+.arr b { display: block; } .arr span { font-size: 1.7rem; line-height: 1; }
+
+/* 한눈에 보는 흐름 */
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; margin: 16px 0; }
+.fc { align-self: stretch; border: 2px solid #ffc078; border-radius: 16px; background: #fff9f0; padding: 14px 10px; text-align: center; }
+.fc.go { border-color: #69db7c; background: #f0fff4; }
+.fc .pic { font-size: 2.6rem; line-height: 1.2; } .fc .t { font-weight: 800; } .fc p { margin: 4px 0 0; font-size: .88rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .pair, .flow { grid-template-columns: 1fr; } .arr span { display: inline-block; transform: rotate(90deg); } }
+.mock:has(.bar .hl) { overflow: visible; } .mock:has(.bar .hl) .bar { border-radius: 10px 10px 0 0; }
+.mock .bar .hl::after { top: -20px; }

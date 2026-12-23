@@ -20,9 +20,9 @@
   <span class="eyebrow">공통 · 4차시 · 구글 시트</span>
   <h1>구글 시트에 <span class="a">하트 저장하기</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.</li><li>시트 연결을 점검하고 내 웹 앱 주소를 프롬프트에 넣습니다.</li><li>하트가 시트에 저장되는 앱으로 바꿔 배포합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.</li><li>시트 연결을 점검하고 내 웹 앱 주소를 프롬프트에 넣습니다.</li><li>하트가 시트에 저장되는지 내 컴퓨터에서 확인하고, 마음에 들면 공개합니다.</li></ul></div>
   <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (4차시 항목)</p>
-  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 중간 점검</a><a href="#s4">4. 앱과 시트를 잇는 코드</a><a href="#s5">5. AI에게 저장하는 앱 주문하기</a></nav>
+  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 중간 점검</a><a href="#s4">4. 앱과 시트를 잇는 코드</a><a href="#s5">5. AI에게 저장하는 앱 주문하기</a><a href="#s6">6. GitHub에 올려 공개하기</a></nav>
   <h2 id="s1">1. 왜 저장이 필요할까</h2>
 <p>2·3차시에 만든 하트 버튼의 하트는 브라우저 탭 안의 변수(<code>hearts</code>)에만 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
 <p class="mini-note">학교 구글 계정으로 진행합니다. 배포할 때 <b>모든 사용자</b>가 보이지 않으면 개인 @gmail.com 계정으로 다시 만듭니다.</p><h2 id="s2">2. 시트와 웹 앱 만들기</h2>
@@ -186,6 +186,7 @@ async function callSheet(values) {
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre></div>
+<p>AI가 준 코드로 <code>index.html</code>을 바꿔 저장하고, 새로고침해 하트를 눌러 봅니다. 내 컴퓨터에서 눌러도 시트에 저장됩니다.</p>
 <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘.
 - 이번에도 index.html 전체 코드를 한 번에 줘.</pre></div>
 <details class="sample"><summary>② AI가 준 코드 (③까지 반영한 예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
@@ -305,10 +306,12 @@ async function callSheet(values) {
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre></div></details>
-<p class="ok">✓ 하트를 누르면 시트에 한 줄이 생기고, 새로고침하거나 다른 기기에서 열어도 하트 수가 남아 있습니다.</p>
-<p class="mini-note">하트가 저장되지 않으면 GitHub의 <code>index.html</code>에서 <code>SHEET_URL</code> 줄에 내 주소가 들어 있는지 보고, 위의 점검하기를 다시 합니다.</p>
+<p class="ok">✓ 하트를 누르면 시트에 한 줄이 생기고, 새로고침해도 하트 수가 남아 있습니다.</p>
+<p class="mini-note">하트가 저장되지 않으면 메모장으로 연 <code>index.html</code>에서 <code>SHEET_URL</code> 줄에 내 주소가 들어 있는지 보고, 위의 점검하기를 다시 합니다.</p><h2 id="s6">6. GitHub에 올려 공개하기</h2>
+<p>잘 저장되면 <code>index.html</code>을 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).</p>
+<p class="ok">✓ 휴대폰으로 내 앱 주소를 열어도 같은 하트 수가 보입니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>점검하기로 시트 저장과 읽기를 확인했습니다.</li><li>내 index.html의 SHEET_URL 줄에 내 웹 앱 주소가 들어 있습니다.</li><li>하트가 시트에 저장되고 새로고침해도 남습니다.</li></ul>
+  <ul class="checklist"><li>점검하기로 시트 저장과 읽기를 확인했습니다.</li><li>내 index.html의 SHEET_URL 줄에 내 웹 앱 주소가 들어 있습니다.</li><li>하트가 시트에 저장되고 새로고침해도 남습니다.</li><li>GitHub에 올린 앱에서도 하트 수가 보입니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson03.html"><div class="dir">← 이전</div><div class="tt">3차시 · API로 우리 학교 급식 불러오기</div></a>
     <a class="next" href="lesson05.html"><div class="dir">다음 →</div><div class="tt">5차시 · 한 파일 두 화면과 프로젝트 시작</div></a>

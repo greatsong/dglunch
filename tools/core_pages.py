@@ -1,5 +1,6 @@
 # 2~4차시(공통) 페이지 정의. 학생 앱은 index.html 한 파일(HTML·CSS·JS)이다(2026-12-21, 스트림릿 뺌). build_pages.py 가 불러 쓴다. snui 2026 교재(1·3·4일차)의 순서를 따른다.
 import textwrap
+from guide_parts import CYCLE, mock, notepad, hl, step, num, stage, upload_steps
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,10 +20,19 @@ def checker(need=""):
 def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E, NL):
     # ---------------- 2차시 · 바이브 코딩 ----------------
     fmt = "[역할] 너는 ~을 잘하는 도우미야.\n[맥락] 지금 상황·데이터는 ~야.\n[작업] ~를 만들어 줘.\n[제약] index.html 파일 하나로, 외부 라이브러리 없이 …\n[출력] 완성된 전체 코드를 한 번에 줘."
+    change = stage("A", "메모장에서 바꾸고 확인하기",
+        step(f'<p>{num(1)}<code>lunch-app</code> 폴더의 <code>index.html</code>에서 마우스 오른쪽 버튼 → <b class="k">연결 프로그램 → 메모장</b>을 누릅니다.</p>'
+             f'<p>{num(2)}<b class="k">Ctrl+A</b>로 모두 선택하고, AI가 준 코드를 <b class="k">Ctrl+V</b>로 붙여 넣습니다.</p>'
+             f'<p>{num(3)}<b class="k">Ctrl+S</b>로 저장합니다.</p>',
+             notepad("&lt;!DOCTYPE html&gt;\n&lt;html lang=\"ko\"&gt;\n… AI가 준 코드 …\n&lt;/html&gt;", n=2)),
+        step(f'<p>{num(4)}<code>index.html</code>을 더블 클릭해 엽니다. 이미 열려 있으면 <b class="k">F5</b>로 새로고침합니다.</p>'
+             '<p class="mini-note">컴퓨터에 파일이 없으면 메모장을 새로 열어 붙여 넣고, <a href="lesson01.html#local">1차시처럼</a> <code>index.html</code>로 저장합니다.</p>',
+             mock("파일 | C:/…/index.html", '<div class="app"><h1>두근두근 급식실</h1><p>오늘의 메뉴에 하트를 눌러 주세요.</p></div><div style="margin-top:8px"><span class="btn">비빔밥 ❤️ 3</span><span class="btn">미역국 ❤️ 1</span></div>', "", reload=4)), opened=True)
+    upload = stage("B", "파일 올리기", upload_steps(), opened=True)
     L2 = page(2, "바이브 코딩", [
         "프롬프트 기본 포맷으로 AI에게 하트 투표 앱을 주문합니다.",
-        "AI가 준 코드로 내 앱(<code>index.html</code>)을 바꿔 다시 배포합니다.",
-        "메뉴 그림을 더해 한 번 더 배포합니다.",
+        "AI가 준 코드로 <code>index.html</code>을 바꾸고 내 컴퓨터에서 확인합니다.",
+        "메뉴 그림을 더하고, 마음에 들면 GitHub에 올려 공개합니다.",
     ], [
         ("바이브 코딩", f'''
 <p><b>바이브 코딩</b>은 사람이 말로 시키고 AI가 코드를 작성하는 방식입니다. 사람은 결과를 확인하고 다시 주문합니다.</p>
@@ -38,18 +48,24 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 {note("AI 답과 똑같지 않아도 됩니다. <code>```html</code>과 <code>```</code> 줄, 설명 글은 붙여 넣지 않습니다.")}
 <p><b>바꾸는 파일은 <code>index.html</code> 하나뿐입니다.</b> AI가 <code>style.css</code>, <code>script.js</code> 같은 파일을 따로 주면 “index.html 하나에 모두 넣어서 다시 줘”라고 합니다.</p>'''),
         ("② 내 앱 바꾸기", f'''
-{ol("1차시에 만든 <code>lunch-app</code> 저장소에서 <code>index.html</code>을 열고 연필 모양 버튼(<b>Edit this file</b>)을 누릅니다.", "내용을 모두 지우고 AI가 준 코드를 붙여 넣습니다.", "<b>Commit changes...</b>를 누르고, 확인 창에서 <b>Commit changes</b>를 한 번 더 누릅니다.", "1~2분 뒤 내 앱 주소(<code>…github.io/lunch-app/</code>)를 새로고침합니다.")}
-{ok("같은 주소에서 오늘 메뉴와 하트 버튼이 보이고, 버튼을 누르면 하트 수가 올라갑니다.")}
+<p>앞으로 앱은 항상 이 순서로 고칩니다.</p>
+{CYCLE}
+<div class="guide">{change}</div>
+{ok("내 컴퓨터의 브라우저에서 오늘 메뉴와 하트 버튼이 보이고, 버튼을 누르면 하트 수가 올라갑니다.")}
 {note("화면이 비어 있거나 버튼이 움직이지 않으면 앱 화면에서 <b>F12</b>(크롬북은 <b>Ctrl+Shift+J</b>)를 눌러 <b>Console</b>의 빨간 오류 문구를 복사해 같은 AI 대화에 붙여 넣고 고쳐 달라고 합니다.")}'''),
         ("③ 메뉴 그림 더하기", f'''
 <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt2"></pre></div>
 {sample("② AI가 준 코드 (예시)", '<div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div>')}
-{ol("같은 방법으로 <code>index.html</code>을 바꿔 커밋합니다.", "1~2분 뒤 새로고침합니다.")}
+<p>같은 방법으로 메모장에서 코드를 바꿔 저장하고 새로고침합니다.</p>
 {ok("메뉴 이름 옆에 그림이 보입니다.")}'''),
+        ("GitHub에 올려 공개하기", f'''
+<p id="upload">화면이 마음에 들면 <code>index.html</code>을 GitHub에 다시 올립니다. 1차시에 켠 Pages는 그대로라서 파일만 올리면 됩니다.</p>
+<div class="guide">{upload}</div>
+{ok("<code>…github.io/lunch-app/</code> 주소에서도 메뉴 그림과 하트 버튼이 보입니다.")}'''),
     ], [
         "프롬프트에 맥락과 제약을 넣어 주문했다.",
-        "AI가 준 코드로 내 앱을 바꿔 배포했다.",
-        "메뉴 그림을 더해 다시 배포했다.",
+        "AI가 준 코드로 내 앱을 바꾸고 내 컴퓨터에서 확인했다.",
+        "메뉴 그림을 더한 앱을 GitHub에 올려 공개했다.",
     ], scripts=['https://greatsong.github.io/screens/meal-dishes.js?v=20261201d', 'https://greatsong.github.io/screens/meal-icons.js?v=20261201d', 'assets/lesson02.js'])
 
     # ---------------- 3차시 · API (ds-danggok 5차시 순서) ----------------
@@ -94,7 +110,7 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
     L3 = page(3, "API", [
         "나이스 급식 API의 요청 주소를 읽고 브라우저로 열어 봅니다.",
         "내 앱에서 급식 데이터를 불러와 오늘 메뉴를 꺼냅니다.",
-        "날짜별 급식 화면과 자주 나온 메뉴 화면을 만들어 배포합니다.",
+        "날짜별 급식 화면과 자주 나온 메뉴 화면을 만들고, 마음에 들면 공개합니다.",
     ], [
         ("API란 무엇일까", f'''
 <p><b>API</b>는 정해진 주소로 요청하면 정해진 형식(JSON)으로 데이터를 돌려주는 창구입니다.</p>
@@ -110,7 +126,7 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 {ok("내 화면의 응답에서 <code>DDISH_NM</code>을 찾았습니다.")}
 {note("급식이 없는 날에는 메뉴 대신 INFO-200이 나옵니다. 주소 끝의 날짜를 20261201로 바꿔 엽니다.")}'''),
         ("앱에서 원본 보기", f'''
-<p>내 앱의 <code>index.html</code>을 아래 코드로 통째로 바꿉니다. 브라우저 주소창에 넣었던 요청을 이번에는 자바스크립트의 <code>fetch</code>가 보냅니다.</p>
+<p>메모장에서 <code>index.html</code>을 아래 코드로 통째로 바꿔 저장하고 새로고침합니다(<a href="lesson02.html#s4">바꾸는 방법</a>). 브라우저 주소창에 넣었던 요청을 이번에는 자바스크립트의 <code>fetch</code>가 보냅니다.</p>
 {code("index.html", code_of("examples/lesson03/step1_raw.html"))}
 {ok("앱 화면에 상태코드 200과 JSON이 보입니다.")}
 {note("급식이 없는 날에는 JSON에 INFO-200이 나옵니다. 연결은 잘 된 것이니 다음으로 넘어갑니다.")}'''),
@@ -122,16 +138,21 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
 <p>이번에는 문서를 붙여 AI에게 주문합니다.</p>
 {prompt("① 프롬프트", p_date)}
 {sample("② AI가 준 코드 (예시)", code("index.html", code_of("examples/lesson03/step3_date.html")))}
+<p>AI가 준 코드는 메모장을 새로 열어 붙여 넣고, <code>lunch-app</code> 폴더에 <code>date.html</code>로 저장합니다. 더블 클릭해 확인합니다.</p>
 {ok("날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.")}'''),
         ("자주 나온 메뉴", f'''
 {prompt("③ 개선 프롬프트", p_often)}
 {sample("② AI가 준 코드 (예시)", code("index.html", code_of("examples/lesson03/step4_often.html")))}
+<p>이번에는 <code>often.html</code>로 저장하고 확인합니다. <code>date.html</code>과 <code>often.html</code>은 5차시에 하나로 합칩니다.</p>
 {ok("최근 4주 동안 자주 나온 메뉴 TOP 10 막대그래프가 보입니다.")}'''),
+        ("GitHub에 올려 공개하기", f'''
+<p>마음에 들면 <code>index.html</code>, <code>date.html</code>, <code>often.html</code> 세 파일을 <code>lunch-app</code> 저장소에 함께 끌어 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).</p>
+{ok("<code>…github.io/lunch-app/date.html</code>과 <code>…/often.html</code>이 열립니다.")}'''),
     ], [
         "요청 주소를 브라우저로 열어 DDISH_NM을 찾았다.",
         "내 앱에서 급식 JSON을 불러왔다.",
-        "날짜별 급식 화면을 배포했다.",
-        "자주 나온 메뉴 화면을 배포했다.",
+        "날짜별 급식과 자주 나온 메뉴 화면을 내 컴퓨터에서 확인했다.",
+        "세 파일을 GitHub에 올려 공개했다.",
     ], scripts=[], inline='''(function () {
   var d = new Date(Date.now() + 9 * 3600000);
   var k = d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
@@ -149,7 +170,7 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
     L4 = page(4, "구글 시트", [
         "구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.",
         "시트 연결을 점검하고 내 웹 앱 주소를 프롬프트에 넣습니다.",
-        "하트가 시트에 저장되는 앱으로 바꿔 배포합니다.",
+        "하트가 시트에 저장되는지 내 컴퓨터에서 확인하고, 마음에 들면 공개합니다.",
     ], [
         ("왜 저장이 필요할까", f'''
 <p>2·3차시에 만든 하트 버튼의 하트는 브라우저 탭 안의 변수(<code>hearts</code>)에만 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
@@ -178,13 +199,18 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
         ("AI에게 저장하는 앱 주문하기", f'''
 <p>새 대화를 열고 아래 프롬프트를 복사해 보냅니다. 3차시 ‘오늘 메뉴 꺼내기’ 코드와 위의 <code>callSheet</code> 함수까지 들어 있어 따로 붙일 것이 없습니다.</p>
 {prompt("① 프롬프트", sheet_prompt)}
+<p>AI가 준 코드로 <code>index.html</code>을 바꿔 저장하고, 새로고침해 하트를 눌러 봅니다. 내 컴퓨터에서 눌러도 시트에 저장됩니다.</p>
 {prompt("③ 개선 프롬프트", "좋아! 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘." + NL + AGAIN)}
 {sample("② AI가 준 코드 (③까지 반영한 예시)", code("index.html", code_of("examples/lesson04/index.html")))}
-{ok("하트를 누르면 시트에 한 줄이 생기고, 새로고침하거나 다른 기기에서 열어도 하트 수가 남아 있습니다.")}
-{note("하트가 저장되지 않으면 GitHub의 <code>index.html</code>에서 <code>SHEET_URL</code> 줄에 내 주소가 들어 있는지 보고, 위의 점검하기를 다시 합니다.")}'''),
+{ok("하트를 누르면 시트에 한 줄이 생기고, 새로고침해도 하트 수가 남아 있습니다.")}
+{note("하트가 저장되지 않으면 메모장으로 연 <code>index.html</code>에서 <code>SHEET_URL</code> 줄에 내 주소가 들어 있는지 보고, 위의 점검하기를 다시 합니다.")}'''),
+        ("GitHub에 올려 공개하기", f'''
+<p>잘 저장되면 <code>index.html</code>을 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).</p>
+{ok("휴대폰으로 내 앱 주소를 열어도 같은 하트 수가 보입니다.")}'''),
     ], [
         "점검하기로 시트 저장과 읽기를 확인했다.",
         "내 index.html의 SHEET_URL 줄에 내 웹 앱 주소가 들어 있다.",
         "하트가 시트에 저장되고 새로고침해도 남는다.",
+        "GitHub에 올린 앱에서도 하트 수가 보인다.",
     ], scripts=["assets/sheetcheck.js"])
     return L2, L3, L4

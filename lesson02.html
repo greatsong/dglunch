@@ -20,9 +20,9 @@
   <span class="eyebrow">공통 · 2차시 · 바이브 코딩</span>
   <h1>바이브 코딩으로 <span class="a">하트 투표 앱 만들기</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>프롬프트 기본 포맷으로 AI에게 하트 투표 앱을 주문합니다.</li><li>AI가 준 코드로 내 앱(<code>index.html</code>)을 바꿔 다시 배포합니다.</li><li>메뉴 그림을 더해 한 번 더 배포합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>프롬프트 기본 포맷으로 AI에게 하트 투표 앱을 주문합니다.</li><li>AI가 준 코드로 <code>index.html</code>을 바꾸고 내 컴퓨터에서 확인합니다.</li><li>메뉴 그림을 더하고, 마음에 들면 GitHub에 올려 공개합니다.</li></ul></div>
   <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (2차시 항목)</p>
-  <nav class="jump" aria-label="2차시 순서"><a href="#s1">1. 바이브 코딩</a><a href="#s2">2. 프롬프트 기본 포맷</a><a href="#s3">3. ① 하트 투표 앱 주문하기</a><a href="#s4">4. ② 내 앱 바꾸기</a><a href="#s5">5. ③ 메뉴 그림 더하기</a></nav>
+  <nav class="jump" aria-label="2차시 순서"><a href="#s1">1. 바이브 코딩</a><a href="#s2">2. 프롬프트 기본 포맷</a><a href="#s3">3. ① 하트 투표 앱 주문하기</a><a href="#s4">4. ② 내 앱 바꾸기</a><a href="#s5">5. ③ 메뉴 그림 더하기</a><a href="#s6">6. GitHub에 올려 공개하기</a></nav>
   <h2 id="s1">1. 바이브 코딩</h2>
 <p><b>바이브 코딩</b>은 사람이 말로 시키고 AI가 코드를 작성하는 방식입니다. 사람은 결과를 확인하고 다시 주문합니다.</p>
 <table class="daymap"><thead><tr><th>①</th><th>②</th><th>③</th></tr></thead><tbody><tr><td>주문하기</td><td>결과 확인하기</td><td>고쳐서 다시 주문하기</td></tr></tbody></table><h2 id="s2">2. 프롬프트 기본 포맷</h2>
@@ -38,15 +38,23 @@
 <details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre id="code1"></pre></div></details>
 <p class="mini-note">AI 답과 똑같지 않아도 됩니다. <code>```html</code>과 <code>```</code> 줄, 설명 글은 붙여 넣지 않습니다.</p>
 <p><b>바꾸는 파일은 <code>index.html</code> 하나뿐입니다.</b> AI가 <code>style.css</code>, <code>script.js</code> 같은 파일을 따로 주면 “index.html 하나에 모두 넣어서 다시 줘”라고 합니다.</p><h2 id="s4">4. ② 내 앱 바꾸기</h2>
-<ol><li>1차시에 만든 <code>lunch-app</code> 저장소에서 <code>index.html</code>을 열고 연필 모양 버튼(<b>Edit this file</b>)을 누릅니다.</li><li>내용을 모두 지우고 AI가 준 코드를 붙여 넣습니다.</li><li><b>Commit changes...</b>를 누르고, 확인 창에서 <b>Commit changes</b>를 한 번 더 누릅니다.</li><li>1~2분 뒤 내 앱 주소(<code>…github.io/lunch-app/</code>)를 새로고침합니다.</li></ol>
-<p class="ok">✓ 같은 주소에서 오늘 메뉴와 하트 버튼이 보이고, 버튼을 누르면 하트 수가 올라갑니다.</p>
+<p>앞으로 앱은 항상 이 순서로 고칩니다.</p>
+<div class="flow"><div class="fc "><div class="pic" aria-hidden="true">📝</div><div class="t">메모장</div><p>코드를 붙여 넣고 저장</p></div><div class="arr"><b>F5</b><span aria-hidden="true">➜</span></div><div class="fc "><div class="pic" aria-hidden="true">🖥️</div><div class="t">내 브라우저</div><p>새로고침해 확인, 고칠 곳은 다시 메모장에서</p></div><div class="arr"><b>마음에 들면</b><span aria-hidden="true">➜</span></div><div class="fc go"><div class="pic" aria-hidden="true">🌐</div><div class="t">GitHub</div><p>파일을 올려 모두에게 공개</p></div></div>
+<div class="guide"><details open><summary><span class="n">A</span>메모장에서 바꾸고 확인하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span><code>lunch-app</code> 폴더의 <code>index.html</code>에서 마우스 오른쪽 버튼 → <b class="k">연결 프로그램 → 메모장</b>을 누릅니다.</p><p><span class="num">2</span><b class="k">Ctrl+A</b>로 모두 선택하고, AI가 준 코드를 <b class="k">Ctrl+V</b>로 붙여 넣습니다.</p><p><span class="num">3</span><b class="k">Ctrl+S</b>로 저장합니다.</p></div><figure class="mock win note" aria-label="📝 index.html - 메모장 화면 예시"><div class="bar"><span class="ttl">📝 index.html - 메모장</span><span class="ctl">─ □ ✕</span></div><div class="screen"><div class="menubar">파일　편집　보기</div><span class="hl" data-n="2" style="display:block"><div class="editor">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+… AI가 준 코드 …
+&lt;/html&gt;</div></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">4</span><code>index.html</code>을 더블 클릭해 엽니다. 이미 열려 있으면 <b class="k">F5</b>로 새로고침합니다.</p><p class="mini-note">컴퓨터에 파일이 없으면 메모장을 새로 열어 붙여 넣고, <a href="lesson01.html#local">1차시처럼</a> <code>index.html</code>로 저장합니다.</p></div><figure class="mock " aria-label="파일 | C:/…/index.html 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="hl" data-n="4" style="display:inline-block">⟳</span><span class="url">파일 | C:/…/index.html</span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>오늘의 메뉴에 하트를 눌러 주세요.</p></div><div style="margin-top:8px"><span class="btn">비빔밥 ❤️ 3</span><span class="btn">미역국 ❤️ 1</span></div></div></figure></div></div></details></div>
+<p class="ok">✓ 내 컴퓨터의 브라우저에서 오늘 메뉴와 하트 버튼이 보이고, 버튼을 누르면 하트 수가 올라갑니다.</p>
 <p class="mini-note">화면이 비어 있거나 버튼이 움직이지 않으면 앱 화면에서 <b>F12</b>(크롬북은 <b>Ctrl+Shift+J</b>)를 눌러 <b>Console</b>의 빨간 오류 문구를 복사해 같은 AI 대화에 붙여 넣고 고쳐 달라고 합니다.</p><h2 id="s5">5. ③ 메뉴 그림 더하기</h2>
 <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt2"></pre></div>
 <details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div></details>
-<ol><li>같은 방법으로 <code>index.html</code>을 바꿔 커밋합니다.</li><li>1~2분 뒤 새로고침합니다.</li></ol>
-<p class="ok">✓ 메뉴 이름 옆에 그림이 보입니다.</p>
+<p>같은 방법으로 메모장에서 코드를 바꿔 저장하고 새로고침합니다.</p>
+<p class="ok">✓ 메뉴 이름 옆에 그림이 보입니다.</p><h2 id="s6">6. GitHub에 올려 공개하기</h2>
+<p id="upload">화면이 마음에 들면 <code>index.html</code>을 GitHub에 다시 올립니다. 1차시에 켠 Pages는 그대로라서 파일만 올리면 됩니다.</p>
+<div class="guide"><details open><summary><span class="n">B</span>파일 올리기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>GitHub에서 <code>lunch-app</code> 저장소를 열고 <b class="k">Add file</b>(창이 좁으면 <b class="k">+</b>) → <b class="k">Upload files</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="row"><b>lunch-app</b><span class="tag">Public</span><span style="margin-left:auto"><span class="hl" data-n="1" style="display:inline-block"><span class="btn ">Add file ▾</span></span></span><span class="btn green">Code ▾</span></div><div class="menu" style="margin:10px 0 0 auto;max-width:190px"><div class="muted">Create new file</div><div><b>⬆ Upload files</b></div></div><div class="file" style="margin-top:10px">📄 index.html</div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span>내 컴퓨터의 <code>index.html</code>을 상자 안으로 끌어 놓습니다. 같은 이름이면 새 파일로 바뀝니다.</p><p><span class="num">3</span>초록색 <b class="k">Commit changes</b>를 누릅니다.</p><p><span class="num">4</span>1~2분 뒤 내 앱 주소를 새로고침합니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/upload/main 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/upload/main</span></div><div class="screen"><span class="hl" data-n="2" style="display:block"><div class="drop"><div style="font-size:30px">📄</div><b>Drag files here to add them to your repository</b><div>Or <span class="lnk">choose your files</span></div></div></span><div style="margin-top:16px"><span class="hl" data-n="3" style="display:inline-block"><span class="btn green">Commit changes</span></span></div></div></figure></div></div></details></div>
+<p class="ok">✓ <code>…github.io/lunch-app/</code> 주소에서도 메뉴 그림과 하트 버튼이 보입니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>프롬프트에 맥락과 제약을 넣어 주문했습니다.</li><li>AI가 준 코드로 내 앱을 바꿔 배포했습니다.</li><li>메뉴 그림을 더해 다시 배포했습니다.</li></ul>
+  <ul class="checklist"><li>프롬프트에 맥락과 제약을 넣어 주문했습니다.</li><li>AI가 준 코드로 내 앱을 바꾸고 내 컴퓨터에서 확인했습니다.</li><li>메뉴 그림을 더한 앱을 GitHub에 올려 공개했습니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson01.html"><div class="dir">← 이전</div><div class="tt">1차시 · 이 데이터가 있다면 우리가 어떤 문제를 해결할 수 있을까?</div></a>
     <a class="next" href="lesson03.html"><div class="dir">다음 →</div><div class="tt">3차시 · API로 우리 학교 급식 불러오기</div></a>

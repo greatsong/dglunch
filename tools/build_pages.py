@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import core_pages  # noqa: E402
+from guide_parts import CYCLE  # noqa: E402
 
 NL = chr(10)
 E = lambda s: html.escape(s, quote=False)
@@ -133,10 +134,10 @@ L5 = page(5, "프로젝트 시작", [
 ], [
     ("한 파일에 두 화면 만들기", f'''
 <p>3차시의 ‘날짜별 급식’과 ‘자주 나온 메뉴’를 버튼으로 바꿔 보는 앱 하나로 합칩니다. 파일은 여전히 <code>index.html</code> 하나입니다.</p>
-<p>아래 프롬프트를 복사하고, 그 밑에 3차시 두 화면의 코드를 차례로 붙여 함께 보냅니다.</p>
+<p>아래 프롬프트를 복사하고, 그 밑에 3차시에 저장한 <code>date.html</code>과 <code>often.html</code>의 코드를 메모장에서 차례로 복사해 붙인 뒤 함께 보냅니다. 파일이 없으면 <a href="lesson03.html#s6">3차시</a>의 예시 코드를 씁니다.</p>
 {prompt("① 프롬프트", MERGE)}
 {sample("② AI가 준 코드 (예시)", code("index.html", code_of("examples/lesson05/index.html")))}
-{ol("<code>lunch-app</code> 저장소의 <code>index.html</code>을 AI가 준 코드로 바꿔 커밋합니다.", "1~2분 뒤 내 앱 주소를 새로고침합니다.")}
+{ol("4차시 앱을 남겨 두려면 <code>index.html</code>을 복사해 <code>heart.html</code>로 이름을 바꿔 둡니다.", "메모장에서 <code>index.html</code>을 AI가 준 코드로 바꿔 저장하고, 새로고침해 확인합니다.", '마음에 들면 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).')}
 {ok("위쪽 버튼으로 두 화면을 오가고, 화면을 바꾼 뒤 새로고침해도 앱이 그대로 열립니다.")}
 {note("파일을 여러 개로 나누거나 주소가 바뀌는 방식으로 만들면, 바뀐 주소에서 새로고침할 때 GitHub Pages가 404를 낼 수 있습니다. 그래서 한 파일 안에서 화면만 바꿉니다.")}'''),
     ("린 스타트업", f'''
@@ -165,13 +166,13 @@ L5 = page(5, "프로젝트 시작", [
 
 # ---------------- 6차시 · 팀: 다음 화면과 한 사람 한 표 (슬라이드 5·6차시) ----------------
 L6 = page(6, "만들기", [
-    "팀 저장소와 팀 시트를 만들고 팀 앱 주소를 엽니다.",
-    "갈래별 기본 예제에서 시작해 우리 팀 기능을 붙입니다.",
+    "팀 저장소와 팀 시트를 만듭니다.",
+    "기본 예제를 내 컴퓨터에서 확인하고, 마음에 들면 팀 앱 주소로 공개합니다.",
     "참가 코드로 한 사람이 한 번만 제출하게 합니다.",
 ], [
     ("팀 저장소 만들기", f'''
-{ol('저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.', "<b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.", "팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.", "<b>Settings → Pages</b>에서 <code>main</code> · <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다.")}
-{ok("팀원 모두 팀 저장소에서 파일을 고칠 수 있습니다.")}'''),
+{ol('저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.', "<b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.", "팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.")}
+{ok("팀원 모두 팀 저장소를 열 수 있습니다.")}'''),
     ("팀 시트 만들기", f'''
 {ol("저장소 담당은 4차시처럼 새 시트를 만들고 A1~D1에 <b>시각 · 날짜 · 메뉴 · 참가 코드</b>를 적습니다.",
     "Apps Script에 아래 코드를 붙여 넣고 저장합니다.",
@@ -181,8 +182,10 @@ L6 = page(6, "만들기", [
 <p>복사한 팀 시트의 웹 앱 URL을 붙여 넣고 점검합니다. 성공하면 아래 기본 예제와 프롬프트에 팀 주소가 들어갑니다.</p>
 {core_pages.checker(' data-need="code"')}'''),
     ("기본 예제로 팀 앱 열기", f'''
-{ol("우리 갈래의 기본 예제를 복사해 팀 저장소에 <code>index.html</code>로 만듭니다(<b>Add file → Create new file</b>).",
-    "<code>&lt;script&gt;</code> 위쪽의 <code>SHEET_URL</code> 줄에 팀 시트 주소가 들어 있는지 보고 커밋합니다. <code>내_웹앱_ID</code>가 그대로 보이면 위의 점검하기를 먼저 합니다.",
+{ol("바탕 화면에 <code>team-app</code> 폴더를 만들고, 우리 갈래의 기본 예제를 메모장에 붙여 넣어 그 안에 <code>index.html</code>로 저장합니다.",
+    "<code>&lt;script&gt;</code> 위쪽의 <code>SHEET_URL</code> 줄에 팀 시트 주소가 들어 있는지 봅니다. <code>내_웹앱_ID</code>가 그대로 보이면 위의 점검하기를 먼저 합니다.",
+    "<code>index.html</code>을 더블 클릭해 확인합니다.",
+    '저장소 담당이 파일을 팀 저장소에 올리고(<a href="lesson01.html#d2">1차시 F</a>), <b>Settings → Pages</b>에서 <code>main</code>, <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다(<a href="lesson01.html#d3">1차시 G</a>).',
     "1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.")}
 {sample("식단 팀 · 반찬 밸런스 게임", code("index.html", code_of("examples/team/balance.html")))}
 {sample("배식 팀 · 담는 방식별 안내", code("index.html", code_of("examples/team/portion.html")))}
@@ -190,9 +193,11 @@ L6 = page(6, "만들기", [
 {ok("팀 앱 주소에서 기본 예제가 열립니다.")}'''),
     ("우리 팀 기능 붙이기", f'''
 <p>5차시 종이 시안의 버튼 하나만 요청합니다.</p>
-<p>프롬프트 아래에 지금 팀 저장소의 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
+<p>프롬프트 아래에 지금 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
 {prompt("① 프롬프트", "아래 index.html에 [우리 팀 기능]을 붙여 줘. [누구]가 [무엇]을 고르면 [다음 화면]을 보여 줘." + NL + "- 지금 있는 기능은 그대로 두고, 시트에 저장할 때는 코드에 있는 callSheet 함수를 써 줘." + NL + core_pages.ONEFILE)}
-{ok("기존 기능과 새 기능이 모두 열립니다.")}'''),
+{CYCLE}
+{ok("기존 기능과 새 기능이 모두 열립니다.")}
+{note("팀 저장소에 올리는 사람은 한 명으로 정합니다. 같은 이름의 파일은 마지막에 올린 것으로 바뀝니다. 최신 파일이 필요하면 저장소에서 <code>index.html</code>을 열고 내려받기 버튼(<b>Download raw file</b>)을 누릅니다.")}'''),
     ("참가 코드로 한 번만", f'''
 <p>식단 팀과 배식 팀이 합니다. 자유 팀은 제출 기능을 붙였을 때 합니다.</p>
 {ol("참가코드 탭을 인쇄해 한 장씩 잘라 섞습니다.", "참가자는 코드 한 장을 직접 뽑습니다. 이름과 코드를 함께 적지 않습니다.", "같은 코드로 두 번 제출해 봅니다. 밸런스 게임은 <b>처음부터 다시</b>를 눌러 결승까지 다시 진행한 뒤 확정하고, 배식 안내는 <b>배식받기</b>에서 다시 제출합니다.")}
@@ -223,7 +228,7 @@ L7 = page(7, "측정하고 배우기", [
 {prompt("① 프롬프트", "내 앱은 [예시 입력]일 때 [기대한 화면]이 나와야 하는데 실제로는 [실제 화면이나 Console의 오류 문구]가 나와." + NL + "- 원인을 짧게 알려 주고, 고친 index.html 전체 코드를 한 번에 줘.")}
 <p>프롬프트 아래에 지금 <code>index.html</code> 코드를 붙여 함께 보냅니다.</p>
 {note("오류 문구는 앱 화면에서 <b>F12</b>(크롬북은 <b>Ctrl+Shift+J</b>) → <b>Console</b>의 빨간 줄을 복사합니다.")}
-{ol("고친 <code>index.html</code>을 팀 저장소에 커밋합니다.", "멈췄던 입력을 그대로 다시 넣어 실행합니다. 이미 제출한 참가 코드는 오늘 다시 쓸 수 없으니, 제출까지 다시 해 보려면 새 코드를 씁니다.")}
+{ol("고친 코드를 메모장에서 <code>index.html</code>에 저장하고, 멈췄던 입력을 그대로 다시 넣어 봅니다. 이미 제출한 참가 코드는 오늘 다시 쓸 수 없으니, 제출까지 다시 해 보려면 새 코드를 씁니다.", '고쳐졌으면 팀 저장소에 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).')}
 {ok("같은 입력에서 기대한 화면이 나옵니다.")}'''),
     ("건넬 것과 보관할 것", f'''
 {table(["건넬 것", "보관할 것"], [["앱 주소", "참가 코드 전체 목록"], ["시연용 참가 코드", "시트 편집 권한"]])}'''),

@@ -1,49 +1,76 @@
-"""1차시 4~6절(GitHub 가입·첫 앱 공개·제출)을 단계별 화면 예시와 함께 만들어 lesson01.html에 끼워 넣는다.
+"""1차시 4~7절(내 컴퓨터에서 첫 화면·GitHub 가입·공개·제출)을 단계별 화면 예시와 함께 만들어 lesson01.html에 끼워 넣는다.
 화면 예시는 실제 화면의 버튼·입력칸 이름을 그대로 옮긴 그림(HTML 글자)이다. 확대해도 선명하고 화면 읽기 프로그램이 읽는다.
 사용: python3 tools/lesson01_guide.py   (dglunch 폴더에서)"""
 import html
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
 E = lambda t: html.escape(t, quote=False)
 
 
-def mock(url, inner, cls="gh"):
-    import re
-    label = re.sub(r"<[^>]+>", "", url)
-    return (f'<figure class="mock {cls}" aria-label="{label} 화면 예시"><div class="bar"><i></i><i></i><i></i>'
-            f'<span class="url">{url}</span></div><div class="screen">{inner}</div></figure>')
+from guide_parts import mock, win, notepad, hl, field, btn, step, num, stage, flow, DROP  # noqa: E402
 
+FIRST = (ROOT / "examples" / "lesson01" / "index.html").read_text(encoding="utf-8").rstrip()
+APP = '<div class="app"><h1>두근두근 급식실</h1><p>{}</p></div>'
 
-def hl(n, html):
-    return f'<span class="hl" data-n="{n}" style="display:inline-block">{html}</span>'
+# ---------- 4. 내 컴퓨터에서 첫 화면 ----------
+short = '<span class="c1">&lt;h1&gt;두근두근 급식실&lt;/h1&gt;</span>\n<span class="c2">&lt;p&gt;오늘 우리 학교 점심&lt;/p&gt;</span>'
+pair = ('<div class="pair">' + notepad(short, "HTML 코드")
+        + '<div class="arr"><b>브라우저가 읽으면</b><span aria-hidden="true">➜</span></div>'
+        + mock("화면", '<div class="app"><h1><span class="c1">두근두근 급식실</span></h1><p><span class="c2">오늘 우리 학교 점심</span></p></div>', "") + '</div>')
 
+save = stage("A", "메모장에 붙여 넣고 index.html로 저장하기",
+    step(f'<p>{num(1)}바탕 화면에서 마우스 오른쪽 버튼 → <b class="k">새로 만들기 → 폴더</b>를 누르고, 이름을 <code>lunch-app</code>으로 적습니다.</p>'
+         f'<p>{num(2)}<b class="k">시작</b>에서 <b class="k">메모장</b>을 찾아 엽니다.</p>'
+         f'<p>{num(3)}위 상자의 코드를 복사해 붙여 넣습니다(<b class="k">Ctrl+V</b>).</p>',
+         notepad("&lt;!DOCTYPE html&gt;\n&lt;html lang=\"ko\"&gt;\n…\n  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;\n  &lt;p&gt;오늘 우리 학교 점심&lt;/p&gt;\n…", "제목 없음 - 메모장", 3)),
+    step(f'<p>{num(4)}<b class="k">파일 → 다른 이름으로 저장</b>을 누르고 <code>lunch-app</code> 폴더를 엽니다.</p>'
+         f'<p>{num(5)}<b class="k">파일 형식</b>을 <b class="k">모든 파일</b>로 바꿉니다.</p>'
+         f'<p>{num(6)}<b class="k">파일 이름</b>에 <code>index.html</code>을 적습니다.</p>'
+         f'<p>{num(7)}<b class="k">인코딩</b>이 <b class="k">UTF-8</b>인지 보고 <b class="k">저장</b>을 누릅니다.</p>',
+         win("다른 이름으로 저장", '<div class="path">바탕 화면 › ' + hl(4, "lunch-app") + '</div>'
+             + '<div class="sv"><label>파일 이름</label>' + hl(6, '<div class="box">index.html</div>', True)
+             + '<label>파일 형식</label>' + hl(5, '<div class="box">모든 파일 (*.*) ▾</div>', True)
+             + '<label>인코딩</label>' + hl(7, '<div class="box">UTF-8 ▾</div>', True) + '</div>'
+             + '<div style="text-align:right;margin-top:12px">' + btn("저장", "blue") + btn("취소") + '</div>')), opened=True)
 
-def field(label, value="", n=None):
-    box = f'<div class="box">{value}</div>'
-    return f'<div class="f"><label>{label}</label>{hl(n, box) if n else box}</div>'
+run = stage("B", "내 컴퓨터에서 열기",
+    step(f'<p>{num(1)}<code>lunch-app</code> 폴더의 <code>index.html</code>을 더블 클릭합니다.</p>',
+         win("📁 lunch-app", hl(1, '<div class="ico">🌐<span>index.html</span></div>'))),
+    step(f'<p>{num(2)}브라우저에 내 화면이 열립니다. 주소창에는 내 컴퓨터 속 파일 위치가 보입니다. 아직 나만 볼 수 있습니다.</p>',
+         mock(hl(2, "<span>파일 | C:/…/index.html</span>"), APP.format("오늘 우리 학교 점심"), "")), opened=True)
 
+edit = stage("C", "고치고 새로고침하기",
+    step(f'<p>{num(1)}메모장에서 <code>오늘 우리 학교 점심</code>을 내가 쓰고 싶은 문장으로 바꿉니다. <code>&lt;p&gt;</code>와 <code>&lt;/p&gt;</code>는 그대로 둡니다.</p>'
+         f'<p>{num(2)}<b class="k">Ctrl+S</b>로 저장합니다.</p>',
+         notepad('…\n  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;\n  &lt;p&gt;' + hl(1, "<b>내가 좋아하는 메뉴는 떡볶이</b>") + '&lt;/p&gt;\n…')),
+    step(f'<p>{num(3)}브라우저에서 <b class="k">새로고침</b>(<b class="k">F5</b>)을 누릅니다.</p>'
+         '<p class="mini-note">메모장을 닫았다면 <code>index.html</code>에서 마우스 오른쪽 버튼 → <b>연결 프로그램 → 메모장</b>으로 다시 엽니다.</p>',
+         mock("파일 | C:/…/index.html", APP.format("내가 좋아하는 메뉴는 떡볶이"), "", reload=3)), opened=True)
 
-def btn(text, cls="", n=None):
-    b = f'<span class="btn {cls}">{text}</span>'
-    return hl(n, b) if n else b
+local = f'''  <!-- 4 -->
+  <h2 id="local">4. 내 컴퓨터에서 첫 화면 만들기</h2>
+  <p><b>HTML</b>은 웹 화면을 만드는 글입니다. <code>&lt;h1&gt;</code>은 큰 제목, <code>&lt;p&gt;</code>는 문단이라는 표시이고, 브라우저가 이 표시를 읽어 화면으로 보여 줍니다. 글이라서 메모장으로도 쓸 수 있습니다.</p>
+  {pair}
+  <p>아래 코드를 메모장에 붙여 넣고 <code>index.html</code>로 저장합니다.</p>
+  <div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>{E(FIRST)}</pre></div>
+  <div class="guide">{save}{run}{edit}</div>
+  <p class="ok">✓ 내가 바꾼 문장이 브라우저에 보입니다.</p>
+  <details class="sample"><summary>막히면</summary>
+    <ul>
+      <li><b>더블 클릭했더니 메모장이 열려요.</b> 이름이 <code>index.html.txt</code>로 저장된 것입니다. A의 5번처럼 파일 형식을 <b>모든 파일</b>로 바꿔 다시 저장합니다.</li>
+      <li><b>글자가 깨져요.</b> 인코딩을 <b>UTF-8</b>로 바꿔 다시 저장합니다.</li>
+      <li><b>고쳤는데 그대로예요.</b> 메모장에서 <b>Ctrl+S</b>를 누른 뒤 새로고침합니다.</li>
+      <li><b>크롬북이에요.</b> 메모장 대신 <b>텍스트</b> 앱을 쓰고, 파일 앱에서 <code>index.html</code>을 더블 클릭합니다.</li>
+    </ul>
+  </details>
 
+'''
 
-def step(say, screen):
-    return f'<div class="gstep"><div class="say">{say}</div>{screen}</div>'
-
-
-def num(n):
-    return f'<span class="num">{n}</span>'
-
-
-def stage(n, title, *steps, opened=False):
-    return (f'<details{" open" if opened else ""}><summary><span class="n">{n}</span>{title}</summary>'
-            f'<div class="gbody">{"".join(steps)}</div></details>')
-
-
-# ---------- 4. 계정 만들기 ----------
-gh_signup = stage("A", "GitHub 가입하기",
+# ---------- 5. 계정 만들기 ----------
+gh_signup = stage("D", "GitHub 가입하기",
     step(f'<p>{num(1)}새 탭에서 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>을 엽니다.</p>'
          f'<p>{num(2)}<b class="k">Email</b>에 지금 열어 볼 수 있는 메일 주소를 적습니다.</p>'
          f'<p>{num(3)}<b class="k">Password</b>에 비밀번호를 적습니다.</p>'
@@ -59,86 +86,82 @@ gh_signup = stage("A", "GitHub 가입하기",
               '<p class="muted">We sent a code to 내메일@gmail.com</p>'
               + field("Enter code", "1 2 3 4 5 6 7 8", 7) + btn("Continue", "dark"))),
     step(f'<p>{num(8)}가입이 끝나면 오른쪽 위 동그란 프로필 그림을 누릅니다.</p>'
-         f'<p>{num(9)}맨 위에 보이는 <b class="k">내 Username</b>을 공책에 적어 둡니다. 배포할 때 다시 사용합니다.</p>',
+         f'<p>{num(9)}맨 위에 보이는 <b class="k">내 Username</b>을 공책에 적어 둡니다. 공개할 때 다시 사용합니다.</p>',
          mock("github.com", '<div class="row" style="justify-content:flex-end">' + hl(8, '<span class="tag">👤</span>') + '</div>'
               '<div class="menu" style="margin-left:auto">' + hl(9, '<div><b>dg-lunch-0123</b></div>') + '<div class="muted">Your profile</div><div class="muted">Your repositories</div><div class="muted">Sign out</div></div>')),
     opened=True)
 
-account = f'''  <!-- 4 -->
-  <h2 id="account">4. GitHub 가입하기</h2>
-  <p><b>GitHub</b>는 내 코드를 보관하는 곳입니다. 같은 곳의 <b>GitHub Pages</b>가 그 코드를 앱 주소로 공개해 주므로, 가입은 GitHub 하나만 합니다. 새 탭에서 진행합니다.</p>
+account = f'''  <!-- 5 -->
+  <h2 id="account">5. GitHub 가입하기</h2>
+  <p>지금 화면은 내 컴퓨터에서만 열립니다. 다른 사람도 보게 하려면 파일을 인터넷에 올려야 합니다. <b>GitHub</b>는 파일을 올려 두는 곳이고, <b>GitHub Pages</b>는 그 파일을 인터넷 주소로 열어 주는 기능입니다.</p>
   <p class="ok">✓ GitHub 오른쪽 위 프로필 메뉴에 내 Username이 보입니다.</p>
-  <p>바로 따라 하기 어렵다면 아래 단계를 펼쳐 화면과 비교하며 진행합니다.</p>
   <div class="guide">{gh_signup}</div>
 
 '''
-# ---------- 5. 첫 앱 배포 ----------
-repo = stage("B", "GitHub에 저장소 만들기",
-    step(f'<p>{num(1)}새 탭에서 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>를 엽니다.</p>'
-         f'<p>{num(2)}<b class="k">Owner</b>가 내 Username인지 봅니다.</p>'
-         f'<p>{num(3)}<b class="k">Repository name</b>에 <code>lunch-app</code>을 적습니다.</p>'
-         f'<p>{num(4)}공개 범위는 <b class="k">Public</b>을 고릅니다. 나머지 항목은 그대로 둡니다.</p>'
-         f'<p>{num(5)}아래 <b class="k">Create repository</b>를 누릅니다.</p>',
+# ---------- 6. 공개 ----------
+overview = flow(
+    ("📁", "내 컴퓨터", "<code>index.html</code><br>나만 볼 수 있어요"),
+    ("→", "올리기"),
+    ("🗄️", "GitHub 저장소", "<code>lunch-app</code><br>파일을 보관해요"),
+    ("→", "Pages 켜기"),
+    ("🌐", "인터넷 주소", "<code>…github.io/lunch-app/</code><br>누구나 볼 수 있어요", "go"))
+
+repo = stage("E", "저장소 만들기",
+    step(f'<p>{num(1)}<a href="https://github.com/new" target="_blank" rel="noopener">github.com/new ↗</a>를 엽니다. <b class="k">Repository name</b>에 <code>lunch-app</code>을 적습니다.</p>'
+         f'<p>{num(2)}<b class="k">Public</b>인지 봅니다. 나머지는 그대로 둡니다.</p>'
+         f'<p>{num(3)}맨 아래 <b class="k">Create repository</b>를 누릅니다.</p>',
          mock("github.com/new", '<div class="h">Create a new repository</div>'
-              '<div class="row">' + hl(2, '<div class="f" style="margin:0"><label>Owner</label><div class="box">dg-lunch-0123 ▾</div></div>')
-              + '<span style="font-size:22px">/</span>' + hl(3, '<div class="f" style="margin:0"><label>Repository name</label><div class="box">lunch-app</div></div>') + '</div>'
-              '<div style="margin:14px 0">' + hl(4, '<span class="btn">◉ Public</span>') + '<span class="btn muted">○ Private</span></div>'
-              + btn("Create repository", "green", 5))))
+              '<div class="row" style="align-items:flex-end"><div class="f" style="margin:0"><label>Owner</label><div class="box">dg-lunch-0123 ▾</div></div>'
+              '<span style="font-size:22px">/</span>' + hl(1, '<div class="f" style="margin:0"><label>Repository name</label><div class="box">lunch-app</div></div>') + '</div>'
+              '<div class="set"><b>Choose visibility</b>' + btn("Public ▾", "", 2) + '</div>'
+              '<div style="text-align:right">' + btn("Create repository", "green", 3) + '</div>')), opened=True, id="d1")
 
-FIRST = (ROOT / "examples" / "lesson01" / "index.html").read_text(encoding="utf-8").rstrip()
+up = stage("F", "index.html 올리기",
+    step(f'<p>{num(1)}새 저장소 화면에서 <b class="k">uploading an existing file</b>을 누릅니다.</p>',
+         mock("github.com/dg-lunch-0123/lunch-app", '<div class="h">Quick setup</div>'
+              '<p class="muted" style="font-size:14px">Get started by creating a new file or ' + hl(1, '<span class="lnk">uploading an existing file</span>') + '.</p>')),
+    step(f'<p>{num(2)}<code>lunch-app</code> 폴더의 <code>index.html</code>을 상자 안으로 끌어 놓습니다.</p>'
+         f'<p>{num(3)}상자 아래에 <code>index.html</code>이 나타나면 초록색 <b class="k">Commit changes</b>를 누릅니다. 커밋은 ‘저장소에 저장하기’라는 뜻입니다.</p>',
+         mock("github.com/dg-lunch-0123/lunch-app/upload", hl(2, DROP, True)
+              + '<div class="file" style="margin:12px 0">📄 index.html</div>' + btn("Commit changes", "green", 3))), opened=True, id="d2")
 
-newfile = stage("C", "index.html 파일 만들기",
-    step(f'<p>{num(1)}빈 저장소 화면의 <b class="k">Quick setup</b> 아래 문장에서 <b class="k">creating a new file</b>을 누릅니다.</p>',
-         mock("github.com/dg-lunch-0123/lunch-app", '<div class="h">dg-lunch-0123 / lunch-app</div><p><b>Quick setup</b></p>'
-              '<p class="muted">Get started by ' + hl(1, '<span style="color:#0969da;font-weight:800">creating a new file</span>') + ' or uploading an existing file.</p>')),
-    step(f'<p>{num(2)}파일 이름 칸에 <code>index.html</code>을 적습니다.</p>'
-         f'<p>{num(3)}아래 편집 칸에 위 상자의 코드를 붙여 넣습니다.</p>'
-         f'<p>{num(4)}오른쪽 위 <b class="k">Commit changes...</b>를 누릅니다.</p>',
-         mock("github.com/dg-lunch-0123/lunch-app/new/main", '<div class="row">lunch-app / ' + hl(2, '<span class="box" style="border:1px solid #c9ccd6;border-radius:6px;padding:4px 10px;background:#fff">index.html</span>')
-              + '<span style="margin-left:auto">' + btn("Commit changes...", "green", 4) + '</span></div>'
-              '<div style="margin-top:12px">' + hl(3, '<div class="editor">&lt;!DOCTYPE html&gt;\n&lt;html lang="ko"&gt;\n…\n  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;\n…</div>') + '</div>')),
-    step(f'<p>{num(5)}작은 창이 표시되면 그대로 아래 <b class="k">Commit changes</b>를 한 번 더 누릅니다.</p>'
-         f'<p>{num(6)}저장소 첫 화면에 <code>index.html</code>이 보이면 됩니다.</p>',
-         mock("github.com/dg-lunch-0123/lunch-app", '<div class="h">Commit changes</div>' + field("Commit message", "Create index.html")
-              + btn("Commit changes", "green", 5) + '<div style="margin-top:14px">' + hl(6, '<div class="file">📄 index.html</div>') + '</div>')))
+pages_on = stage("G", "GitHub Pages 켜기",
+    step(f'<p>{num(1)}저장소 위쪽의 <b class="k">Settings</b>를 누릅니다. 안 보이면 <b class="k">More</b> 안에 있습니다.</p>'
+         f'<p>{num(2)}왼쪽 목록에서 <b class="k">Pages</b>를 누릅니다.</p>',
+         mock("github.com/dg-lunch-0123/lunch-app/settings", '<div class="row"><span class="muted">Code</span><span class="muted">Issues</span><span class="muted">Pull requests</span>' + btn("⚙ Settings", "", 1) + '</div>'
+              '<div class="menu" style="margin-top:14px"><div class="muted">General</div><div class="muted">Collaborators</div><div class="muted">⋮</div>' + hl(2, '<div><b>Pages</b></div>') + '</div>')),
+    step(f'<p>{num(3)}<b class="k">Branch</b>의 <b class="k">None</b>을 눌러 <code>main</code>으로 바꿉니다. 옆 칸은 <code>/ (root)</code> 그대로 둡니다.</p>'
+         f'<p>{num(4)}<b class="k">Save</b>를 누릅니다.</p>',
+         mock("github.com/dg-lunch-0123/lunch-app/settings/pages", '<div class="h">GitHub Pages</div>' + field("Source", "Deploy from a branch ▾")
+              + '<div class="f" style="margin:0"><label>Branch</label></div><div class="row" style="gap:18px">' + btn("main ▾", "", 3) + '<span class="btn">/ (root) ▾</span>' + btn("Save", "", 4) + '</div>')), opened=True, id="d3")
 
-pages_on = stage("D", "GitHub Pages 켜기",
-    step(f'<p>{num(1)}저장소 위쪽 메뉴의 <b class="k">Settings</b>(톱니바퀴)를 누릅니다.</p>'
-         f'<p>{num(2)}왼쪽 목록의 <b class="k">Pages</b>를 누릅니다.</p>',
-         mock("github.com/dg-lunch-0123/lunch-app/settings", '<div class="row"><span class="muted">Code</span><span class="muted">Issues</span>' + hl(1, '<span class="btn">⚙ Settings</span>') + '</div>'
-              '<div class="menu" style="margin-top:10px"><div class="muted">General</div><div class="muted">Code and automation</div>' + hl(2, '<div><b>Pages</b></div>') + '</div>')),
-    step(f'<p>{num(3)}<b class="k">Source</b>가 <b class="k">Deploy from a branch</b>인지 봅니다.</p>'
-         f'<p>{num(4)}<b class="k">Branch</b>에서 <code>main</code>, 옆 칸은 <code>/ (root)</code>를 고릅니다.</p>'
-         f'<p>{num(5)}<b class="k">Save</b>를 누릅니다.</p>',
-         mock("github.com/dg-lunch-0123/lunch-app/settings/pages", '<div class="h">GitHub Pages</div>' + field("Source", "Deploy from a branch", 3)
-              + '<div class="row">' + hl(4, '<span class="btn">main ▾</span><span class="btn">/ (root) ▾</span>') + btn("Save", "", 5) + '</div>')),
-    step(f'<p>{num(6)}1~2분 기다렸다가 새로고침합니다. 위쪽에 <b class="k">Your site is live at</b>이 나오면 <b class="k">Visit site</b>를 누릅니다.</p>'
-         f'<p>{num(7)}두 문장이 보이면 끝입니다. 주소는 <code>https://내Username.github.io/lunch-app/</code>입니다.</p>'
-         '<p class="mini-note">404 화면이 나오면 1~2분 더 기다립니다. 그래도 같으면 저장소가 Public인지, <code>index.html</code>이 저장소 첫 화면에 있는지(파일 이름이 정확한지) 봅니다.</p>',
-         mock("dg-lunch-0123.github.io/lunch-app/", '<div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div>', "")))
+visit = stage("H", "내 앱 주소 열기",
+    step(f'<p>{num(1)}1~2분 기다렸다가 Pages 화면을 새로고침합니다. <b class="k">Your site is live at</b>이 나오면 <b class="k">Visit site</b>를 누릅니다.</p>',
+         mock("github.com/dg-lunch-0123/lunch-app/settings/pages", '<div class="live"><b>Your site is live at</b> <span class="lnk">https://dg-lunch-0123.github.io/lunch-app/</span><br>' + btn("↗ Visit site", "", 1) + '</div>')),
+    step(f'<p>{num(2)}이제 휴대폰으로도, 친구도 이 주소로 볼 수 있습니다.</p>'
+         '<p class="mini-note">404가 나오면 1~2분 더 기다립니다. 그래도 같으면 저장소 첫 화면의 파일 이름이 정확히 <code>index.html</code>인지 봅니다.</p>',
+         mock(hl(2, "<span>dg-lunch-0123.github.io/lunch-app/</span>"), APP.format("내가 좋아하는 메뉴는 떡볶이"), "")), opened=True, id="d4")
 
-first_app = f'''  <!-- 5 -->
-  <h2 id="first-app">5. 첫 웹 앱 공개하기</h2>
-  <div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>{E(FIRST)}</pre></div>
-  <ol>
-    <li>GitHub에 <code>lunch-app</code> 저장소(Public)를 만들고, <code>index.html</code> 파일에 위 코드를 넣어 저장합니다.</li>
-    <li><b>Settings → Pages</b>에서 Branch <code>main</code> · <code>/ (root)</code> → <b>Save</b>를 누르고 1~2분 기다립니다.</li>
-  </ol>
-  <p class="ok">✓ <code>github.io/lunch-app/</code>으로 끝나는 주소에 “두근두근 급식실”과 “오늘 우리 학교 점심”이 보입니다.</p>
-  <p class="mini-note">앞으로 8차시까지 고치는 파일은 이 <code>index.html</code> 하나뿐입니다. 저장소는 누구나 볼 수 있으니 이름 · 학번 · 비밀번호는 코드에 적지 않습니다.</p>
-  <div class="guide">{repo}{newfile}{pages_on}</div>
+first_app = f'''  <!-- 6 -->
+  <h2 id="first-app">6. 인터넷에 공개하기</h2>
+  <p>화면이 마음에 들면 공개합니다. 이렇게 인터넷에 공개하는 일을 <b>배포</b>라고 합니다.</p>
+  {overview}
+  <p class="mini-note">저장소와 앱은 누구나 볼 수 있습니다. 이름, 학번, 비밀번호는 코드에 적지 않습니다.</p>
+  <nav class="jump" aria-label="공개 단계"><a href="#d1">E 저장소 만들기</a><a href="#d2">F 파일 올리기</a><a href="#d3">G Pages 켜기</a><a href="#d4">H 주소 열기</a></nav>
+  <div class="guide">{repo}{up}{pages_on}{visit}</div>
+  <p class="ok">✓ <code>github.io/lunch-app/</code>으로 끝나는 주소에 내가 바꾼 화면이 보입니다.</p>
 
 '''
 
-submit_guide = stage("E", "앱 주소 제출하기",
+submit_guide = stage("I", "앱 주소 제출하기",
     step(f'<p>{num(1)}내 앱 화면에서 브라우저 주소창을 누르고 주소 전체를 복사합니다.</p>'
          f'<p>{num(2)}구글 클래스룸 과제를 열고 댓글 칸에 붙여 넣어 게시합니다.</p>',
-         mock(hl(1, '<span>https://dg-lunch-0123.github.io/lunch-app/</span>'), '<div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div>', "")),
+         mock(hl(1, '<span>dg-lunch-0123.github.io/lunch-app/</span>'), APP.format("내가 좋아하는 메뉴는 떡볶이"), "")),
     step('<p class="mini-note">파일 목록이 보이는 <code>github.com/…</code> 주소가 아니라, 앱 제목이 보이는 <code>github.io/…</code> 탭의 주소를 복사합니다.</p>',
          mock("classroom.google.com", '<div class="h">1차시 과제</div>' + field("수업 댓글 추가", "https://dg-lunch-0123.github.io/lunch-app/", 2) + btn("게시"), "")))
 
-submit = f'''  <!-- 6 -->
-  <h2 id="submit">6. 과제 제출</h2>
+submit = f'''  <!-- 7 -->
+  <h2 id="submit">7. 과제 제출</h2>
   <p>브라우저 주소창의 내 앱 주소를 복사해 구글 클래스룸 과제에 댓글로 답니다.</p>
   <p class="ok">✓ 댓글에 <code>https://…github.io/lunch-app/</code> 주소가 있습니다.</p>
   <div class="guide">{submit_guide}</div>
@@ -149,6 +172,6 @@ p = ROOT / "lesson01.html"
 s = p.read_text(encoding="utf-8")
 a = s.index("  <!-- 4 -->")
 b = s.index("  <h2>🎒 오늘의 체크</h2>")
-s = s[:a] + account + first_app + submit + s[b:]
+s = s[:a] + local + account + first_app + submit + s[b:]
 p.write_text(s, encoding="utf-8")
 print("1차시 단계별 안내 반영")

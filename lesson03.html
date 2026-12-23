@@ -20,9 +20,9 @@
   <span class="eyebrow">공통 · 3차시 · API</span>
   <h1>API로 <span class="a">우리 학교 급식 불러오기</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>나이스 급식 API의 요청 주소를 읽고 브라우저로 열어 봅니다.</li><li>내 앱에서 급식 데이터를 불러와 오늘 메뉴를 꺼냅니다.</li><li>날짜별 급식 화면과 자주 나온 메뉴 화면을 만들어 배포합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>나이스 급식 API의 요청 주소를 읽고 브라우저로 열어 봅니다.</li><li>내 앱에서 급식 데이터를 불러와 오늘 메뉴를 꺼냅니다.</li><li>날짜별 급식 화면과 자주 나온 메뉴 화면을 만들고, 마음에 들면 공개합니다.</li></ul></div>
   <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (3차시 항목)</p>
-  <nav class="jump" aria-label="3차시 순서"><a href="#s1">1. API란 무엇일까</a><a href="#s2">2. 요청 주소 읽기</a><a href="#s3">3. 브라우저로 응답 열기</a><a href="#s4">4. 앱에서 원본 보기</a><a href="#s5">5. 오늘 메뉴 꺼내기</a><a href="#s6">6. 날짜를 골라 보기</a><a href="#s7">7. 자주 나온 메뉴</a></nav>
+  <nav class="jump" aria-label="3차시 순서"><a href="#s1">1. API란 무엇일까</a><a href="#s2">2. 요청 주소 읽기</a><a href="#s3">3. 브라우저로 응답 열기</a><a href="#s4">4. 앱에서 원본 보기</a><a href="#s5">5. 오늘 메뉴 꺼내기</a><a href="#s6">6. 날짜를 골라 보기</a><a href="#s7">7. 자주 나온 메뉴</a><a href="#s8">8. GitHub에 올려 공개하기</a></nav>
   <h2 id="s1">1. API란 무엇일까</h2>
 <p><b>API</b>는 정해진 주소로 요청하면 정해진 형식(JSON)으로 데이터를 돌려주는 창구입니다.</p>
 <table class="daymap"><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>요청 주소</td><td>데이터를 요청할 인터넷 주소</td></tr><tr><td>요청변수</td><td>주소에 붙여 보내는 조건</td></tr><tr><td>응답(JSON)</td><td>돌려받는 데이터</td></tr></tbody></table>
@@ -51,7 +51,7 @@
 <p>그날 메뉴 전체가 <code>DDISH_NM</code> 한 칸에 <code>&lt;br/&gt;</code>로 이어져 옵니다. 메뉴 뒤 괄호 속 숫자는 알레르기 번호입니다.</p>
 <p class="ok">✓ 내 화면의 응답에서 <code>DDISH_NM</code>을 찾았습니다.</p>
 <p class="mini-note">급식이 없는 날에는 메뉴 대신 INFO-200이 나옵니다. 주소 끝의 날짜를 20261201로 바꿔 엽니다.</p><h2 id="s4">4. 앱에서 원본 보기</h2>
-<p>내 앱의 <code>index.html</code>을 아래 코드로 통째로 바꿉니다. 브라우저 주소창에 넣었던 요청을 이번에는 자바스크립트의 <code>fetch</code>가 보냅니다.</p>
+<p>메모장에서 <code>index.html</code>을 아래 코드로 통째로 바꿔 저장하고 새로고침합니다(<a href="lesson02.html#s4">바꾸는 방법</a>). 브라우저 주소창에 넣었던 요청을 이번에는 자바스크립트의 <code>fetch</code>가 보냅니다.</p>
 <div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;
 &lt;head&gt;
@@ -243,6 +243,7 @@
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre></div></details>
+<p>AI가 준 코드는 메모장을 새로 열어 붙여 넣고, <code>lunch-app</code> 폴더에 <code>date.html</code>로 저장합니다. 더블 클릭해 확인합니다.</p>
 <p class="ok">✓ 날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.</p><h2 id="s7">7. 자주 나온 메뉴</h2>
 <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 이번에는 ‘최근 4주(28일) 동안 자주 나온 메뉴’ 화면으로 바꿔 줘.
 - 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘.
@@ -322,9 +323,12 @@
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre></div></details>
-<p class="ok">✓ 최근 4주 동안 자주 나온 메뉴 TOP 10 막대그래프가 보입니다.</p>
+<p>이번에는 <code>often.html</code>로 저장하고 확인합니다. <code>date.html</code>과 <code>often.html</code>은 5차시에 하나로 합칩니다.</p>
+<p class="ok">✓ 최근 4주 동안 자주 나온 메뉴 TOP 10 막대그래프가 보입니다.</p><h2 id="s8">8. GitHub에 올려 공개하기</h2>
+<p>마음에 들면 <code>index.html</code>, <code>date.html</code>, <code>often.html</code> 세 파일을 <code>lunch-app</code> 저장소에 함께 끌어 올립니다(<a href="lesson02.html#upload">올리는 방법</a>).</p>
+<p class="ok">✓ <code>…github.io/lunch-app/date.html</code>과 <code>…/often.html</code>이 열립니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>요청 주소를 브라우저로 열어 DDISH_NM을 찾았습니다.</li><li>내 앱에서 급식 JSON을 불러왔습니다.</li><li>날짜별 급식 화면을 배포했습니다.</li><li>자주 나온 메뉴 화면을 배포했습니다.</li></ul>
+  <ul class="checklist"><li>요청 주소를 브라우저로 열어 DDISH_NM을 찾았습니다.</li><li>내 앱에서 급식 JSON을 불러왔습니다.</li><li>날짜별 급식과 자주 나온 메뉴 화면을 내 컴퓨터에서 확인했습니다.</li><li>세 파일을 GitHub에 올려 공개했습니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson02.html"><div class="dir">← 이전</div><div class="tt">2차시 · 바이브 코딩으로 하트 투표 앱 만들기</div></a>
     <a class="next" href="lesson04.html"><div class="dir">다음 →</div><div class="tt">4차시 · 구글 시트에 하트 저장하기</div></a>
