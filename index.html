@@ -17,6 +17,52 @@
 .lessons .d { display: block; font-size: .84rem; color: var(--text-soft); font-weight: 500; margin-top: 2px; }
 .big-link { display:inline-block; padding:10px 18px; border-radius:10px; background:var(--accent); color:#fff; font-weight:800; text-decoration:none; }
 .part { margin-top: 26px; font-size: .86rem; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+.finder { margin: 26px 0 34px; padding: 22px clamp(16px, 3vw, 26px); border: 2px solid #ffd766; border-radius: 18px; background: var(--card); }
+.finder { word-break: keep-all; overflow-wrap: anywhere; }
+.finder h2, .book h2 { margin: 0; padding: 0; border: 0; }
+.finder > p { margin: 6px 0 14px; color: var(--text-soft); }
+.finder form { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; }
+.finder input, .finder select { min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #d9c68f; border-radius: 10px; background: #fff; color: var(--text); }
+.finder button { font: inherit; font-size: .92rem; font-weight: 800; padding: 8px 14px; border: 1px solid #d9c68f; border-radius: 10px; background: #fff; color: var(--text); cursor: pointer; white-space: nowrap; }
+.finder .find { background: var(--gold); border-color: var(--gold); }
+.finder button:disabled { background: var(--green-soft); border-color: #bcdcae; color: #3d7a37; cursor: default; }
+.finder :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#sfStatus:empty { display: none; }
+#sfStatus { margin: 10px 0 6px; font-size: .9rem; font-weight: 700; color: var(--text-soft); }
+#sfResults { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 330px; overflow-y: auto; }
+#sfResults li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; margin: 0; padding: 8px 12px; border-radius: 10px; background: #fff; }
+#sfResults button { min-width: 76px; }
+#sfResults .who span { display: block; font-size: .82rem; line-height: 1.45; color: var(--text-soft); }
+.finder code { white-space: nowrap; padding: 2px 7px; border-radius: 6px; background: #fff3c4; color: var(--text); font-family: var(--mono); font-size: .88rem; }
+.codes { display: flex; gap: 6px; }
+#sfPicked { margin-top: 20px; padding-top: 18px; border-top: 2px dashed #ffd766; }
+#sfPicked h3 { margin: 0 0 8px; }
+#sfPicked table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: .9rem; }
+#sfPicked th, #sfPicked td { padding: 9px 10px; border: 0; border-bottom: 1px solid var(--border-soft); background: none; text-align: left; vertical-align: middle; }
+#sfPicked thead th, #sfPicked tbody th { white-space: nowrap; }
+#sfPicked thead th { font-size: .8rem; color: var(--text-soft); }
+#sfPicked tbody th small { display: block; font-weight: 500; color: var(--text-soft); }
+#sfPicked .meal { font-size: .84rem; line-height: 1.5; color: var(--text-soft); }
+#sfTabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+#sfTabs [aria-selected="true"] { background: var(--gold); border-color: var(--gold); }
+.finder .codewrap { margin: 10px 0 0; }
+.finder .codewrap pre { max-height: 300px; overflow: auto; }
+.finder .copy-btn { right: 22px; border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.16); color: #fff; padding: 4px 11px; font-size: .78rem; }
+.top-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+@media (max-width: 640px) {
+  .finder form { grid-template-columns: 1fr 1fr; }
+  .finder form input, .finder form .find { grid-column: 1 / -1; }
+  #sfResults li { grid-template-columns: 1fr auto; }
+  #sfResults .codes { grid-row: 2; }
+  #sfResults button { grid-row: 1 / 3; grid-column: 2; }
+  #sfPicked thead { display: none; }
+  #sfPicked tbody th { white-space: normal; }
+  #sfPicked tr { display: grid; grid-template-columns: 1fr auto; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  #sfPicked tbody th, #sfPicked td { padding: 4px 12px; border: 0; }
+  #sfPicked td[data-label] { grid-column: 1 / -1; }
+  #sfPicked td[data-label]::before { content: attr(data-label) " "; font-weight: 700; color: var(--text-soft); }
+  #sfPicked td:last-child { grid-row: 1; grid-column: 2; }
+}
 </style>
 </head>
 <body>
@@ -31,7 +77,39 @@
   <div class="under"></div>
   <p class="lead">우리 학교 급식 데이터로 문제를 찾고, 웹 앱(index.html 한 파일)을 만들어 GitHub Pages로 공개합니다.</p>
 
-  <p><a class="big-link" href="samples/" target="_blank" rel="noopener">▶ 차시별 샘플 앱 열기</a></p>
+  <div class="top-links"><a class="big-link" href="#book">📖 8차시 교재 보기</a> <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 열기 ↗</a></div>
+
+  <section class="finder" id="school" aria-labelledby="sfTitle">
+    <h2 id="sfTitle">🏫 학교 나이스 코드 찾기</h2>
+    <p>급식 데이터를 부르려면 교육청 코드와 학교 코드가 필요합니다. 학교를 여러 곳 담으면 프로젝트에 붙일 코드를 한 번에 만들어 줍니다.</p>
+    <form id="sfForm">
+      <input id="sfName" type="search" placeholder="학교 이름 (예: 당곡고)" aria-label="학교 이름" autocomplete="off" enterkeyhint="search">
+      <select id="sfOffice" aria-label="지역"><option value="">지역 전체</option></select>
+      <select id="sfKind" aria-label="학교급"><option value="">학교급 전체</option><option>고등학교</option><option>중학교</option><option>초등학교</option><option>특수학교</option></select>
+      <button class="find">찾기</button>
+    </form>
+    <p id="sfStatus" role="status"></p>
+    <ul id="sfResults"></ul>
+
+    <div id="sfPicked" hidden>
+      <h3>담은 학교 <span id="sfCount">0</span>곳</h3>
+      <table>
+        <thead><tr><th>학교</th><th>교육청 코드</th><th>학교 코드</th><th>최근 점심</th><td></td></tr></thead>
+        <tbody id="sfTable"></tbody>
+      </table>
+      <div id="sfTabs" role="tablist" aria-label="프로젝트에 붙일 형식">
+        <button type="button" role="tab" id="tabPrompt" aria-controls="paneP" aria-selected="true">AI에게 줄 프롬프트</button>
+        <button type="button" role="tab" id="tabCode" aria-controls="paneC" aria-selected="false" tabindex="-1">자바스크립트 코드</button>
+        <button type="button" role="tab" id="tabSheet" aria-controls="paneS" aria-selected="false" tabindex="-1">구글 시트에 붙일 표</button>
+      </div>
+      <div id="paneP" role="tabpanel" aria-labelledby="tabPrompt" class="codewrap prompt"><span class="label">프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="sfPrompt"></pre></div>
+      <div id="paneC" role="tabpanel" aria-labelledby="tabCode" class="codewrap code" hidden><span class="label">자바스크립트</span><button type="button" class="copy-btn">복사</button><pre id="sfCode"></pre></div>
+      <div id="paneS" role="tabpanel" aria-labelledby="tabSheet" class="codewrap code" hidden><span class="label">표</span><button type="button" class="copy-btn">복사</button><pre id="sfSheet"></pre></div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+  <h2>📖 8차시 교재</h2>
   <div class="part">공통 · 필수 기능 익히기</div>
   <ul class="lessons">
     <li><a href="lesson01.html"><span class="no">1차시</span><span class="q">이 데이터가 있다면 우리가 어떤 문제를 해결할 수 있을까?<span class="d">하트 투표 · 문제 정의 · 메모장으로 첫 화면 · GitHub 가입</span></span></a></li>
@@ -47,8 +125,11 @@
     <li><a href="lesson07.html"><span class="no">7차시</span><span class="q">다른 모둠과 앱 시험하고 고치기<span class="d">과제 카드 · 멈춘 곳 고치기</span></span></a></li>
     <li><a href="lesson08.html"><span class="no">8차시</span><span class="q">팀 앱 시연과 제출<span class="d">발표 첫 문장 · 시연 · 제출</span></span></a></li>
   </ul>
+  </section>
 </main>
 </div>
 <footer class="foot">두근두근 급식실 · 학생용 웹 교재</footer>
+<script src="assets/copy.js"></script>
+<script src="assets/schoolfinder.js"></script>
 </body>
 </html>

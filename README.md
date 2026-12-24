@@ -8,6 +8,7 @@
 주소
 - 교재: https://greatsong.github.io/dglunch/
 - 차시별 샘플 앱: https://greatsong.github.io/dglunch/samples/
+- 학교 나이스 코드 찾기: https://greatsong.github.io/dglunch/#school (학교를 여러 곳 담으면 프롬프트, 자바스크립트 코드, 시트용 표를 만들어 줍니다)
 - 학생 앱: 저장소에 `index.html` 한 파일(HTML · CSS · 자바스크립트)만 두고 GitHub Pages를 켠다. 파이썬 · Streamlit은 쓰지 않는다(2026-12-21)
 - 하트 투표: [오늘 메뉴](https://greatsong.github.io/screens/vote.html?view=today) · [이번 주 메뉴](https://greatsong.github.io/screens/vote.html?view=week) (screens 프로젝트와 같은 데이터)
 
@@ -19,5 +20,5 @@
 라이선스와 가져가 쓰기
 - 코드는 MIT, 교재와 캐릭터 그림·발표 자료는 CC BY-NC-SA 4.0입니다. 적용 범위는 `LICENSE-CONTENT.md`에 있습니다.
 - 다른 학교에서 사용할 때는 이 저장소를 포크해 주세요. 원본과 연결이 남아 서로 고친 내용을 참고할 수 있습니다.
-- 학교에 맞게 바꾸는 방법은 함께 자라기 커뮤니티 허브(https://informatic-hub.github.io/hub/)의 「우리 학교 급식으로 두근두근 급식실 바꾸기」 노트에 있습니다.
+- 학교에 맞게 바꾸는 방법은 함께 자라기 커뮤니티 허브(https://informatics-hub.github.io/hub/)의 「우리 학교 급식으로 두근두근 급식실 바꾸기」 노트에 있습니다.
 - 수업에 사용한 뒤 허브 노트에 🚀와 짧은 후기를 남겨 주시면 교재를 고치는 데 반영하겠습니다.
