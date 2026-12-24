@@ -71,6 +71,8 @@ dl.fields dd { margin: 0; }
 .mock .h { font-weight: 800; font-size: 18px; margin: 0 0 12px; }
 .mock .f { margin: 0 0 10px; }
 .mock .f label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.mock .f label:has(+ * .hl), .mock .f label:has(+ .hl) { margin-bottom: 18px; }  /* 번호 동그라미가 이름표를 가리지 않게 */
+.mock .row:has(.hl) + .f { margin-top: 18px; }
 .mock .f .box { border: 1px solid #c9ccd6; border-radius: 6px; padding: 7px 10px; background: #fff; color: #555; min-height: 18px; }
 .mock .btn { display: inline-block; border-radius: 6px; padding: 8px 14px; font-weight: 800; border: 1px solid #c9ccd6; background: #fff; color: #1f2328; margin: 4px 4px 0 0; }
 .mock .btn.green { background: #1f883d; border-color: #1a7f37; color: #fff; }
