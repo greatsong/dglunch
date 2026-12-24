@@ -26,7 +26,8 @@
   <h2 id="s1">1. 팀 저장소 만들기</h2>
 <ol><li>저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.</li><li><b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.</li><li>팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.</li></ol>
 <p class="ok">✓ 팀원 모두 팀 저장소를 열 수 있습니다.</p><h2 id="s2">2. 팀 시트 만들기</h2>
-<ol><li>저장소 담당은 4차시처럼 새 시트를 만들고 A1~D1에 <b>시각 · 날짜 · 메뉴 · 참가 코드</b>를 적습니다.</li><li>Apps Script에 아래 코드를 붙여 넣고 저장합니다.</li><li>함수 목록에서 <code>makeCodes</code>를 골라 <b>실행</b>합니다. 권한 승인 창이 나오면 4차시처럼 승인합니다. <b>참가코드</b> 탭에 코드 30개가 생깁니다.</li><li>4차시처럼 웹 앱으로 배포하고 URL을 복사합니다. 액세스 권한은 이번에도 <b>모든 사용자</b>입니다.</li></ol>
+<p>4차시에 <b>점검하기</b>를 성공한 팀원이 시트를 맡습니다.</p>
+<ol><li>4차시처럼 새 시트를 만들고 A1~D1에 <b>시각 · 날짜 · 메뉴 · 참가 코드</b>를 적습니다.</li><li>Apps Script에 아래 코드를 붙여 넣고 저장합니다.</li><li>함수 목록에서 <code>makeCodes</code>를 골라 <b>실행</b>합니다. 권한 승인 창이 나오면 4차시처럼 승인합니다. <b>참가코드</b> 탭에 코드 30개가 생깁니다.</li><li><a href="lesson04.html#deploy">4차시처럼</a> 웹 앱으로 배포하고 URL을 복사합니다. 액세스 권한은 이번에도 <b>모든 사용자</b>입니다.</li></ol>
 <details class="sample"><summary>Code.gs (참가 코드 포함)</summary><div class="codewrap code"><span class="label">Code.gs</span><button type="button" class="copy-btn">복사</button><pre>// 두근두근 급식실 · 투표 저장소 + 참가 코드 (시트 1행 머리글: 시각 | 날짜 | 메뉴 | 참가 코드)
 function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -74,6 +75,7 @@ function makeCodes() {
 function json_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }</pre></div></details>
+<div class="callout warn" id="mistakes"><div class="h">⚠️ 많이 틀리는 다섯 가지</div><p>배포하기 전에 한 번, 연결이 안 될 때 한 번 더 봅니다.</p><table class="daymap"><thead><tr><th>이렇게 하면 연결이 안 될 수 있습니다</th><th>이렇게 합니다</th></tr></thead><tbody><tr><td>1. 저장(💾)하지 않고 배포했다</td><td>코드를 붙여 넣고 <b>저장</b>한 다음 배포합니다.</td></tr><tr><td>2. 액세스 권한이 ‘나만’이거나 ‘Google 계정이 있는 모든 사용자’다</td><td>그냥 <b>모든 사용자</b>를 고릅니다. 이름이 비슷하니 끝까지 읽습니다.</td></tr><tr><td>3. 구글 계정을 여러 개 로그인해 두었다</td><td><b>시크릿 창</b>을 열어 한 계정으로만 로그인하고 만듭니다.</td></tr><tr><td>4. 배포 ID나 시트 주소, <code>/dev</code> 주소를 복사했다</td><td><b>웹 앱</b> 아래의 URL을 복사합니다. <code>/exec</code>로 끝납니다.</td></tr><tr><td>5. 코드나 권한을 고치고 저장만 했다</td><td><b>배포 관리 → 편집(연필) → 새 버전 → 배포</b>까지 해야 바뀝니다.</td></tr></tbody></table></div>
 <p>복사한 팀 시트의 웹 앱 URL을 붙여 넣고 점검합니다. 성공하면 아래 기본 예제와 프롬프트에 팀 주소가 들어갑니다.</p>
 <div class="callout check"><div class="h">🔌 시트 연결 점검</div>
 <p><input type="url" id="sheetUrl" data-need="code" placeholder="https://script.google.com/…/exec" aria-label="웹 앱 URL" style="width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px"></p>
@@ -89,7 +91,7 @@ function json_(data) {
 <tr><td>구글 로그인 화면, 권한이 필요하다는 화면</td><td>액세스 권한이 <b>모든 사용자</b>가 아닙니다. <b>Google 계정이 있는 모든 사용자</b>도 안 됩니다. ‘모든 사용자’가 목록에 없으면 개인 @gmail.com 계정으로 새 시트부터 만듭니다.</td></tr>
 <tr><td><code>doGet</code> 함수를 찾을 수 없다는 글</td><td>코드를 저장하기 전에 배포했습니다. 저장하고 <b>새 버전</b>으로 다시 배포합니다.</td></tr>
 <tr><td><code>getSheets</code>, <code>null</code>이 들어간 오류</td><td>시트와 이어지지 않은 스크립트입니다. 구글 시트의 <b>확장 프로그램 → Apps Script</b>에서 다시 만듭니다.</td></tr>
-<tr><td>파일을 찾을 수 없거나 열 수 없다는 화면</td><td>주소가 잘렸거나 다른 주소입니다. <b>배포 관리</b>에서 웹 앱 URL을 다시 복사합니다.</td></tr>
+<tr><td>파일을 찾을 수 없거나 열 수 없다는 화면</td><td>주소가 잘렸거나 다른 주소입니다. <b>배포 관리</b>에서 웹 앱 URL을 다시 복사합니다. 주소와 권한이 맞는데도 시크릿 창에서만 안 열리면 선생님께 알리고, 개인 @gmail.com 계정으로 새 시트부터 만듭니다.</td></tr>
 <tr><td><code>{"ok":true, …}</code></td><td>웹 앱은 됩니다. 점검하기를 다시 누릅니다.</td></tr></tbody></table></div><h2 id="s3">3. 기본 예제로 팀 앱 열기</h2>
 <ol><li>바탕 화면에 <code>team-app</code> 폴더를 만들고, 우리 갈래의 기본 예제를 메모장에 붙여 넣어 그 안에 <code>index.html</code>로 저장합니다.</li><li><code>&lt;script&gt;</code> 위쪽의 <code>SHEET_URL</code> 줄에 팀 시트 주소가 들어 있는지 봅니다. <code>내_웹앱_ID</code>가 그대로 보이면 위의 점검하기를 먼저 합니다.</li><li><code>index.html</code>을 더블 클릭해 확인합니다.</li><li>저장소 담당이 파일을 팀 저장소에 올리고(<a href="lesson02.html#d2">2차시 C</a>), <b>Settings → Pages</b>에서 <code>main</code>, <code>/ (root)</code>를 골라 <b>Save</b>를 누릅니다(<a href="lesson02.html#d3">2차시 D</a>).</li><li>1~2분 뒤 <code>https://저장소담당Username.github.io/팀저장소/</code>를 엽니다.</li></ol>
 <details class="sample"><summary>식단 팀 · 반찬 밸런스 게임</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
@@ -343,7 +345,7 @@ function json_(data) {
 <table class="daymap"><thead><tr><th>예시 입력</th><th>기대한 화면</th><th>실제 화면</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>
 <p class="ok">✓ 예시 입력 하나와 기대한 화면, 실제 화면을 나란히 적었습니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>팀원 모두 팀 저장소에 들어왔습니다.</li><li>팀 시트와 참가 코드를 만들었습니다.</li><li>팀 앱 주소를 열고 SHEET_URL을 넣었습니다.</li><li>우리 팀 기능을 붙였습니다.</li><li>같은 참가 코드의 두 번째 제출이 거부되었습니다.</li></ul>
+  <ul class="checklist"><li>팀원 모두 팀 저장소에 들어왔습니다.</li><li>팀 시트와 참가 코드를 만들었습니다.</li><li>팀 앱 주소에서 기본 예제가 열립니다.</li><li>우리 팀 기능을 붙였습니다.</li><li>같은 참가 코드의 두 번째 제출이 거부되었습니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson05.html"><div class="dir">← 이전</div><div class="tt">5차시 · 한 파일 두 화면과 프로젝트 시작</div></a>
     <a class="next" href="lesson07.html"><div class="dir">다음 →</div><div class="tt">7차시 · 다른 모둠과 앱 시험하고 고치기</div></a>

@@ -11,6 +11,18 @@ AGAIN = "- 이번에도 index.html 전체 코드를 한 번에 줘."
 VOTES = "https://script.google.com/macros/s/AKfycbzB-wjnRBZgbcumLMfQlc3-EZVv7LXr-rKBPY5QzJSf63OKr4Xlc0-5SAL2iQnmo8fJuA/exec?api=votes"
 
 
+def mistakes():
+    """배포할 때 많이 틀리는 다섯 가지(4 · 6차시 함께 씀, 2026-12-24 수업에서 연결 실패가 많아 넣음)."""
+    rows = [("저장(💾)하지 않고 배포했다", "코드를 붙여 넣고 <b>저장</b>한 다음 배포합니다."),
+            ("액세스 권한이 ‘나만’이거나 ‘Google 계정이 있는 모든 사용자’다", "그냥 <b>모든 사용자</b>를 고릅니다. 이름이 비슷하니 끝까지 읽습니다."),
+            ("구글 계정을 여러 개 로그인해 두었다", "<b>시크릿 창</b>을 열어 한 계정으로만 로그인하고 만듭니다."),
+            ("배포 ID나 시트 주소, <code>/dev</code> 주소를 복사했다", "<b>웹 앱</b> 아래의 URL을 복사합니다. <code>/exec</code>로 끝납니다."),
+            ("코드나 권한을 고치고 저장만 했다", "<b>배포 관리 → 편집(연필) → 새 버전 → 배포</b>까지 해야 바뀝니다.")]
+    body = "".join(f"<tr><td>{i}. {a}</td><td>{b}</td></tr>" for i, (a, b) in enumerate(rows, 1))
+    return ('<div class="callout warn" id="mistakes"><div class="h">⚠️ 많이 틀리는 다섯 가지</div><p>배포하기 전에 한 번, 연결이 안 될 때 한 번 더 봅니다.</p>'
+            f'<table class="daymap"><thead><tr><th>이렇게 하면 연결이 안 될 수 있습니다</th><th>이렇게 합니다</th></tr></thead><tbody>{body}</tbody></table></div>')
+
+
 def checker(need=""):
     return f'''<div class="callout check"><div class="h">🔌 시트 연결 점검</div>
 <p><input type="url" id="sheetUrl"{need} placeholder="https://script.google.com/…/exec" aria-label="웹 앱 URL" style="width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px"></p>
@@ -26,7 +38,7 @@ def checker(need=""):
 <tr><td>구글 로그인 화면, 권한이 필요하다는 화면</td><td>액세스 권한이 <b>모든 사용자</b>가 아닙니다. <b>Google 계정이 있는 모든 사용자</b>도 안 됩니다. ‘모든 사용자’가 목록에 없으면 개인 @gmail.com 계정으로 새 시트부터 만듭니다.</td></tr>
 <tr><td><code>doGet</code> 함수를 찾을 수 없다는 글</td><td>코드를 저장하기 전에 배포했습니다. 저장하고 <b>새 버전</b>으로 다시 배포합니다.</td></tr>
 <tr><td><code>getSheets</code>, <code>null</code>이 들어간 오류</td><td>시트와 이어지지 않은 스크립트입니다. 구글 시트의 <b>확장 프로그램 → Apps Script</b>에서 다시 만듭니다.</td></tr>
-<tr><td>파일을 찾을 수 없거나 열 수 없다는 화면</td><td>주소가 잘렸거나 다른 주소입니다. <b>배포 관리</b>에서 웹 앱 URL을 다시 복사합니다.</td></tr>
+<tr><td>파일을 찾을 수 없거나 열 수 없다는 화면</td><td>주소가 잘렸거나 다른 주소입니다. <b>배포 관리</b>에서 웹 앱 URL을 다시 복사합니다. 주소와 권한이 맞는데도 시크릿 창에서만 안 열리면 선생님께 알리고, 개인 @gmail.com 계정으로 새 시트부터 만듭니다.</td></tr>
 <tr><td><code>{{"ok":true, …}}</code></td><td>웹 앱은 됩니다. 점검하기를 다시 누릅니다.</td></tr></tbody></table></div>'''
 
 
@@ -216,6 +228,7 @@ def build(page, ok, note, prompt, code, sample, table, steps, ol, ul, code_of, E
     "이미 적힌 <code>function myFunction()</code>을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장(💾)합니다. 실행(▶)은 누르지 않습니다.")}
 {code("Code.gs", code_of("examples/sheet/Code_v1.gs"))}
 <p>이 코드는 두 가지 일을 합니다. <b>날짜와 메뉴</b>가 함께 오면 시트에 한 줄을 저장하고, <b>날짜만</b> 오면 그날의 하트 수를 세어 돌려줍니다.</p>
+{mistakes()}
 <div class="guide">{deploy}</div>
 {ok("<code>https://script.google.com/</code>으로 시작해 <code>/exec</code>로 끝나는 주소를 복사했습니다.")}'''),
         ("웹 앱 주소로 저장하고 읽어 보기", f'''
