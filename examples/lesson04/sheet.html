@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>시트 연결 시험</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    input, button { font-size: 16px; padding: 6px 14px; margin: 4px 0; border-radius: 8px; border: 1px solid #ccc; }
+    pre { background: #f5f5f5; padding: 12px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>시트 연결 시험</h1>
+  <p>날짜 <input id="date" value="20261224"></p>
+  <p>메뉴 <input id="menu" value="비빔밥"></p>
+  <button id="save">저장하기</button>
+  <button id="read">읽어 오기</button>
+  <h2>시트의 답</h2>
+  <pre id="answer">아직 없습니다.</pre>
+
+  <script>
+    // 구글 시트 웹 앱 주소 (이 파일은 누구나 볼 수 있으니 이름이나 학번은 저장하지 않는다)
+    const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";
+
+    // 시트와 주고받는 함수. 연결하지 못하면 화면 맨 위에 빨간 글씨로 알려 준다
+    //   저장: await callSheet({ date: 급식 날짜 여덟 자리, menu: 메뉴 이름 })
+    //   읽기: (await callSheet({ date: 급식 날짜 여덟 자리 })).counts  →  { 메뉴 이름: 하트 수 }
+    async function callSheet(values) {
+      const notice = document.getElementById("sheetNotice") || document.createElement("p");
+      notice.id = "sheetNotice";
+      notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
+      document.body.prepend(notice);
+      if (values.menu) { notice.textContent = ""; document.body.inert = true; }   // 저장하는 동안 두 번 눌리지 않게 잠근다
+      let result;
+      try {
+        result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
+      } catch (e) {
+        result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
+      }
+      if (values.menu) document.body.inert = false;
+      if (!result.ok) notice.textContent = "⚠️ " + result.error;
+      return { counts: {}, ...result };
+    }
+
+    const value = id => document.getElementById(id).value.trim();
+    const show = result => { document.getElementById("answer").textContent = JSON.stringify(result, null, 2); };
+
+    // 저장: 날짜와 메뉴를 함께 보낸다
+    document.getElementById("save").onclick = async () => show(await callSheet({ date: value("date"), menu: value("menu") }));
+    // 읽기: 날짜만 보낸다
+    document.getElementById("read").onclick = async () => show(await callSheet({ date: value("date") }));
+  </script>
+</body>
+</html>

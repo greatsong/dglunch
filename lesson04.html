@@ -20,11 +20,13 @@
   <span class="eyebrow">공통 · 4차시 · 구글 시트</span>
   <h1>구글 시트에 <span class="a">하트 저장하기</span></h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.</li><li>시트 연결을 점검하고 내 웹 앱 주소를 프롬프트에 넣습니다.</li><li>하트가 시트에 저장되는지 내 컴퓨터에서 확인하고, 마음에 들면 공개합니다.</li></ul></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div><ul><li>구글 시트와 Apps Script로 하트를 저장할 웹 앱을 만듭니다.</li><li>시트와 주고받는 <code>callSheet</code> 함수를 만들어 시험합니다.</li><li>시험한 함수를 내 앱에 연결하고, 새로고침 버튼을 더합니다.</li></ul></div>
   <p class="mini-note">완성 예시: <a href="samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (4차시 항목)</p>
-  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 중간 점검</a><a href="#s4">4. 앱과 시트를 잇는 코드</a><a href="#s5">5. AI에게 저장하는 앱 주문하기</a><a href="#s6">6. GitHub에 올려 공개하기</a></nav>
+  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 웹 앱 주소로 저장하고 읽어 보기</a><a href="#s4">4. 시트와 주고받는 함수 만들기</a><a href="#s5">5. 시험한 함수를 내 앱에 연결하기</a><a href="#s6">6. 새로고침 버튼 더하기</a><a href="#s7">7. GitHub에 올려 공개하기</a></nav>
   <h2 id="s1">1. 왜 저장이 필요할까</h2>
 <p>2·3차시에 만든 하트 버튼의 하트는 브라우저 탭 안의 변수(<code>hearts</code>)에만 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
+<div class="flow"><div class="fc "><div class="pic" aria-hidden="true">📱</div><div class="t">내 앱</div><p><code>callSheet</code> 함수가 웹 앱 주소를 부릅니다</p></div><div class="arr"><b>저장 · 읽기</b><span aria-hidden="true">➜</span></div><div class="fc "><div class="pic" aria-hidden="true">📮</div><div class="t">웹 앱</div><p><code>Code.gs</code>가 부탁을 받아 처리합니다</p></div><div class="arr"><b>한 줄 쓰기 · 세기</b><span aria-hidden="true">➜</span></div><div class="fc go"><div class="pic" aria-hidden="true">📊</div><div class="t">구글 시트</div><p>하트가 한 줄씩 쌓입니다</p></div></div>
+<p>오른쪽부터 만듭니다. <b>시트와 웹 앱 → callSheet 함수 → 내 앱</b> 순서이고, 하나가 되는지 확인한 다음에 다음 것을 만듭니다.</p>
 <p class="mini-note">학교 구글 계정으로 진행합니다. 배포할 때 <b>모든 사용자</b>가 보이지 않으면 개인 @gmail.com 계정으로 다시 만듭니다.</p><h2 id="s2">2. 시트와 웹 앱 만들기</h2>
 <ol><li>주소창에 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>를 입력해 새 시트를 만들고, A1에 <b>시각</b>, B1에 <b>날짜</b>, C1에 <b>메뉴</b>를 적습니다.</li><li>메뉴 <b>확장 프로그램 → Apps Script</b>를 누릅니다.</li><li>이미 적힌 <code>function myFunction()</code>을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장(💾)합니다. 실행(▶)은 누르지 않습니다.</li></ol>
 <div class="codewrap code"><span class="label">Code.gs</span><button type="button" class="copy-btn">복사</button><pre>// 두근두근 급식실 · 투표 저장소 (시트 1행 머리글: 시각 | 날짜 | 메뉴)
@@ -49,64 +51,69 @@ function doGet(e) {
 function json_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }</pre></div>
-<ol><li>오른쪽 위 <b>배포 → 새 배포</b> → 유형 선택 옆 톱니바퀴(⚙) → <b>웹 앱</b>을 고릅니다.</li><li><b>다음 사용자 인증 정보로 실행</b>은 <b>나</b>, <b>액세스 권한이 있는 사용자</b>는 <b>모든 사용자</b>로 고르고 <b>배포</b>를 누릅니다. 이름이 비슷한 <b>Google 계정이 있는 모든 사용자</b>를 고르면 앱이 시트에 연결되지 않습니다.</li><li><b>액세스 승인</b> → 계정 선택 → <b>고급</b> → <b>(안전하지 않음)으로 이동</b> → <b>허용</b>을 누릅니다. 내가 만든 스크립트라서 나오는 경고입니다.</li><li>마지막에 나오는 <b>웹 앱 URL</b>(<code>/exec</code>로 끝나는 주소)을 복사합니다. 배포 ID가 아니라 URL입니다.</li></ol><h2 id="s3">3. 중간 점검</h2>
-<p>앱을 고치기 전에 시트부터 시험합니다. 복사한 <b>웹 앱 URL</b>을 붙여 넣고 <b>점검하기</b>를 누릅니다.</p>
+<p>이 코드는 두 가지 일을 합니다. <b>날짜와 메뉴</b>가 함께 오면 시트에 한 줄을 저장하고, <b>날짜만</b> 오면 그날의 하트 수를 세어 돌려줍니다.</p>
+<div class="guide"><details id="deploy" open><summary><span class="n">A</span>저장한 다음 배포하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>코드를 붙여 넣은 뒤 <b class="k">저장(💾)</b>을 누릅니다. 저장하지 않고 배포하면 옛 코드가 배포됩니다.</p><p><span class="num">2</span>오른쪽 위 <b class="k">배포 → 새 배포</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="script.google.com 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">script.google.com</span></div><div class="screen"><div class="row"><span class="hl" data-n="1" style="display:inline-block"><span class="btn ">💾</span></span><span class="muted">▶ 실행</span><span style="margin-left:auto"><span class="hl" data-n="2" style="display:inline-block"><span class="btn blue">배포 ▾</span></span></span></div><div class="editor" style="margin-top:14px">// 두근두근 급식실 · 투표 저장소
+function doGet(e) {
+  …</div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">3</span>유형 선택 옆 <b class="k">톱니바퀴(⚙) → 웹 앱</b>을 고릅니다.</p><p><span class="num">4</span><b class="k">다음 사용자 인증 정보로 실행</b>은 <b>나</b>로 둡니다.</p><p><span class="num">5</span><b class="k">액세스 권한이 있는 사용자</b>를 <b>모든 사용자</b>로 바꿉니다. 처음에는 ‘나만’으로 되어 있습니다. <b>Google 계정이 있는 모든 사용자</b>는 안 됩니다.</p><p><span class="num">6</span><b class="k">배포</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="새 배포 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">새 배포</span></div><div class="screen"><div class="row"><b>유형 선택</b><span class="hl" data-n="3" style="display:inline-block"><span class="btn ">⚙</span></span><span class="tag">웹 앱</span></div><div class="f"><label>다음 사용자 인증 정보로 실행</label><span class="hl" data-n="4" style="display:inline-block"><div class="box">나 ▾</div></span></div><div class="f"><label>액세스 권한이 있는 사용자</label><span class="hl" data-n="5" style="display:inline-block"><div class="box">모든 사용자 ▾</div></span></div><div style="text-align:right"><span class="hl" data-n="6" style="display:inline-block"><span class="btn blue">배포</span></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">7</span><b class="k">액세스 승인</b> → 내 계정을 고릅니다.</p><p><span class="num">8</span><b class="k">고급 → (안전하지 않음)으로 이동 → 허용</b>을 누릅니다. 내가 만든 스크립트라서 나오는 경고입니다.</p><p><span class="num">9</span>마지막 창에서 <b class="k">웹 앱</b> 아래의 <b class="k">URL</b>을 복사합니다. 그 위의 배포 ID가 아닙니다.</p></div><figure class="mock gh" aria-label="새 배포 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">새 배포</span></div><div class="screen"><p class="muted">배포 ID</p><div class="box">AKfycb…</div><p style="margin-top:14px"><b>웹 앱</b></p><p class="muted">URL</p><span class="hl" data-n="9" style="display:block"><div class="box">https://script.google.com/…/exec</div></span></div></figure></div></div></details></div>
+<p class="ok">✓ <code>https://script.google.com/</code>으로 시작해 <code>/exec</code>로 끝나는 주소를 복사했습니다.</p><h2 id="s3">3. 웹 앱 주소로 저장하고 읽어 보기</h2>
+<p>앱을 만들기 전에 웹 앱부터 시험합니다. 복사한 <b>웹 앱 URL</b>을 붙여 넣고 <b>점검하기</b>를 누릅니다.</p>
 <div class="callout check"><div class="h">🔌 시트 연결 점검</div>
 <p><input type="url" id="sheetUrl" placeholder="https://script.google.com/…/exec" aria-label="웹 앱 URL" style="width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px"></p>
 <p><button type="button" id="sheetCheck" style="font-size:16px;padding:8px 16px;cursor:pointer">점검하기</button></p></div>
 <p id="sheetResult" role="status"></p>
+<div id="sheetHelp" class="callout warn" hidden><div class="h">🧯 이 순서대로 다시 배포해 보세요</div>
+<ol><li>Apps Script에 교재 코드가 들어 있는지 보고 <b>저장(💾)</b>합니다.</li>
+<li><b>배포 → 배포 관리 → 편집(연필)</b>을 누릅니다.</li>
+<li>버전은 <b>새 버전</b>, 액세스 권한은 <b>모든 사용자</b>로 바꾸고 <b>배포</b>를 누릅니다.</li>
+<li><b>웹 앱 URL</b>을 다시 복사해 점검합니다. 방금 배포했다면 1분쯤 뒤에 한 번 더 점검합니다.</li></ol>
+<p>그래도 안 되면 <a data-open target="_blank" rel="noopener">내 웹 앱 주소 ↗</a>를 마우스 오른쪽 버튼으로 눌러 <b>시크릿 창</b>에서 엽니다. 나온 화면을 아래에서 찾습니다.</p>
+<table class="daymap"><thead><tr><th>나온 화면</th><th>까닭과 고치는 법</th></tr></thead><tbody>
+<tr><td>구글 로그인 화면, 권한이 필요하다는 화면</td><td>액세스 권한이 <b>모든 사용자</b>가 아닙니다. <b>Google 계정이 있는 모든 사용자</b>도 안 됩니다. ‘모든 사용자’가 목록에 없으면 개인 @gmail.com 계정으로 새 시트부터 만듭니다.</td></tr>
+<tr><td><code>doGet</code> 함수를 찾을 수 없다는 글</td><td>코드를 저장하기 전에 배포했습니다. 저장하고 <b>새 버전</b>으로 다시 배포합니다.</td></tr>
+<tr><td><code>getSheets</code>, <code>null</code>이 들어간 오류</td><td>시트와 이어지지 않은 스크립트입니다. 구글 시트의 <b>확장 프로그램 → Apps Script</b>에서 다시 만듭니다.</td></tr>
+<tr><td>파일을 찾을 수 없거나 열 수 없다는 화면</td><td>주소가 잘렸거나 다른 주소입니다. <b>배포 관리</b>에서 웹 앱 URL을 다시 복사합니다.</td></tr>
+<tr><td><code>{"ok":true, …}</code></td><td>웹 앱은 됩니다. 점검하기를 다시 누릅니다.</td></tr></tbody></table></div>
 <p class="ok">✓ ‘시트와 연결됐습니다’가 나오고, 시트에 <b>연결시험</b> 한 줄이 생겼습니다. 이 줄은 지워도 되고 그대로 두어도 됩니다.</p>
-<details class="sample"><summary>점검하기 없이 주소창에서 직접 확인하기</summary><table class="daymap"><thead><tr><th>새 탭에서 열 주소</th><th>결과</th></tr></thead><tbody><tr><td><code>웹앱URL?date=20261201&amp;menu=시험</code></td><td><code>{"ok":true}</code>가 보이고 시트에 한 줄이 생깁니다.</td></tr><tr><td><code>웹앱URL?date=20261201</code></td><td><code>{"ok":true,"counts":{"시험":1}}</code>가 보입니다.</td></tr></tbody></table><p class="mini-note">구글 계정을 여러 개 로그인해 두면 권한이 맞아도 ‘파일을 열 수 없음’이 나올 수 있습니다. 그때는 시크릿 창에서 엽니다.</p></details>
-<div class="callout warn"><div class="h">🧯 점검이나 앱에서 연결하지 못했다고 나오면</div><p>액세스 권한이 <b>모든 사용자</b>인지, 주소가 <code>/exec</code>까지 모두 복사되었는지 확인합니다. 권한은 <b>배포 → 배포 관리 → 편집(연필)</b>에서 바꾸고, 버전을 <b>새 버전</b>으로 골라 다시 배포합니다. 새 배포를 만들면 주소가 바뀝니다.</p></div><h2 id="s4">4. 앱과 시트를 잇는 코드</h2>
-<p>앱은 <code>SHEET_URL</code> 한 줄을 보고 내 시트를 찾고, <code>callSheet</code> 함수로 시트와 주고받습니다. 점검에 성공하면 이 코드와 아래 프롬프트에 내 주소가 자동으로 들어갑니다. 프롬프트에 이미 들어 있으니 여기서는 읽어 보기만 합니다.</p>
-<div class="codewrap code"><span class="label">시트와 주고받는 코드</span><button type="button" class="copy-btn">복사</button><pre>// 구글 시트 웹 앱 주소 (이 파일은 누구나 볼 수 있으니 이름이나 학번은 저장하지 않는다)
+<div id="sheetTry" hidden>
+<p>이제 주소를 직접 열어 봅니다. 주소 뒤에 무엇을 붙이느냐에 따라 웹 앱이 하는 일이 달라집니다.</p>
+<table class="daymap"><thead><tr><th>눌러서 열기</th><th>주소 뒤에 붙은 것</th><th>웹 앱의 답</th></tr></thead><tbody><tr><td><a data-try="?date=20261224&amp;menu=비빔밥" target="_blank" rel="noopener">저장하기 ↗</a></td><td><code>?date=20261224&amp;menu=비빔밥</code></td><td><code>{"ok":true}</code>, 시트에 한 줄이 생깁니다.</td></tr><tr><td><a data-try="?date=20261224" target="_blank" rel="noopener">읽어 오기 ↗</a></td><td><code>?date=20261224</code></td><td><code>{"ok":true,"counts":{"비빔밥":1}}</code></td></tr></tbody></table>
+<p class="ok">✓ 저장하기를 한 번 더 열고 읽어 오기를 새로고침하면 숫자가 1 늘어납니다.</p>
+<p class="mini-note">구글 계정을 여러 개 로그인해 두면 권한이 맞아도 ‘파일을 열 수 없음’이 나올 수 있습니다. 점검하기가 됐다면 그대로 다음으로 가도 됩니다.</p>
+</div><h2 id="s4">4. 시트와 주고받는 함수 만들기</h2>
+<p>방금은 주소를 손으로 열었습니다. 앱에서는 <b>함수</b>가 대신 엽니다. 이 함수의 이름을 <code>callSheet</code>로 정하고, 내 앱에 넣기 전에 따로 만들어 시험합니다.</p>
+<p>새 대화를 열고 아래 프롬프트를 보냅니다. 점검하기에 성공했다면 내 웹 앱 주소가 이미 들어 있습니다.</p>
+<div class="codewrap prompt"><span class="label">① 함수 만들기 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>구글 시트와 주고받는 callSheet 함수를 만들고, 잘 되는지 눌러 볼 수 있는 시험 페이지를 만들어 줘.
+
 const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";
 
-// 시트와 주고받는 함수. 연결하지 못하면 화면 맨 위에 빨간 글씨로 알려 준다
-//   저장: await callSheet({ date: 급식 날짜 여덟 자리, menu: 메뉴 이름 })
-//   읽기: (await callSheet({ date: 급식 날짜 여덟 자리 })).counts  →  { 메뉴 이름: 하트 수 }
-async function callSheet(values) {
-  const notice = document.getElementById("sheetNotice") || document.createElement("p");
-  notice.id = "sheetNotice";
-  notice.style = "color: #c00; background: #fff; position: sticky; top: 0; margin: 0;";
-  document.body.prepend(notice);
-  if (values.menu) { notice.textContent = ""; document.body.inert = true; }   // 저장하는 동안 두 번 눌리지 않게 잠근다
-  let result;
-  try {
-    result = await (await fetch(SHEET_URL + "?" + new URLSearchParams(values))).json();
-  } catch (e) {
-    result = { ok: false, error: "시트에 연결하지 못했습니다. SHEET_URL과 웹 앱 권한(모든 사용자)을 확인하세요." };
-  }
-  if (values.menu) document.body.inert = false;
-  if (!result.ok) notice.textContent = "⚠️ " + result.error;
-  return { counts: {}, ...result };
-}</pre></div>
-<p>내 앱 저장소는 공개(Public)라서 <b>이 주소는 누구나 볼 수 있습니다.</b> 그래서 시트에는 아래 왼쪽만 저장합니다. Apps Script도 여덟 자리 날짜와 100자 이내의 글만 받게 되어 있습니다.</p>
-<table class="daymap"><thead><tr><th>시트에 저장해도 되는 것</th><th>저장하지 않는 것</th></tr></thead><tbody><tr><td>날짜, 메뉴, 하트 수, 참가 코드</td><td>이름, 학번, 전화번호, 비밀번호, 인증키</td></tr></tbody></table>
-<p class="mini-note"><code>SHEET_URL</code> 줄에 <code>내_웹앱_ID</code>가 그대로 보이면 위에서 점검하기를 먼저 합니다. 페이지를 새로 열었을 때도 다시 점검합니다.</p><h2 id="s5">5. AI에게 저장하는 앱 주문하기</h2>
-<p>새 대화를 열고 아래 프롬프트를 복사해 보냅니다. 3차시 ‘오늘 메뉴 꺼내기’ 코드와 위의 <code>callSheet</code> 함수까지 들어 있어 따로 붙일 것이 없습니다.</p>
-<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래 index.html을 고쳐서, 하트가 구글 시트에 저장되게 해 줘.
-- 하트를 누르면 저장하고, 버튼에는 시트에 저장된 하트 수를 보여 줘.
-- 시트와 주고받는 callSheet 함수는 코드에 이미 있어. 고치지 말고 그대로 써 줘.
-- index.html 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘.
-
-──── 지금 내 index.html ────
-&lt;!DOCTYPE html&gt;
+- 저장: callSheet({ date: "20261224", menu: "비빔밥" }) → 시트의 답은 {"ok": true}
+- 읽기: callSheet({ date: "20261224" }) → 시트의 답은 {"ok": true, "counts": {"비빔밥": 1}}
+- 괄호 안의 값을 SHEET_URL 뒤에 붙여 GET으로 부르면 돼. 헤더는 넣지 마.
+- 시트의 답이 {"ok": false, "error": "까닭"}이거나 연결하지 못하면, 까닭을 빨간 글씨로 보여 줘.
+- 시험 페이지에는 날짜와 메뉴 칸, [저장하기]와 [읽어 오기] 버튼을 두고, 시트의 답을 그대로 보여 줘.
+- HTML 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘.</pre></div>
+<p>AI가 준 코드는 메모장을 새로 열어 붙여 넣고, <code>lunch-app</code> 폴더에 <code>sheet.html</code>로 저장합니다. 더블 클릭해 열고 차례로 시험합니다.</p>
+<table class="daymap"><thead><tr><th>해 볼 것</th><th>나와야 하는 것</th></tr></thead><tbody><tr><td>날짜와 메뉴를 넣고 <b>저장하기</b></td><td><code>{"ok": true}</code>가 보이고 구글 시트에 한 줄이 생깁니다.</td></tr><tr><td><b>읽어 오기</b></td><td>방금 저장한 메뉴와 하트 수가 보입니다.</td></tr><tr><td><b>저장하기</b>를 한 번 더 누르고 <b>읽어 오기</b></td><td>그 메뉴의 숫자가 1 늘어납니다.</td></tr><tr><td>날짜 칸을 비우고 <b>저장하기</b></td><td>빨간 글씨로 까닭이 나오고, 시트에는 줄이 생기지 않습니다.</td></tr></tbody></table>
+<details class="sample"><summary>AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">sheet.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;두근두근 급식실&lt;/title&gt;
+  &lt;title&gt;시트 연결 시험&lt;/title&gt;
   &lt;style&gt;
     body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
-    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
-    button { font-size: 16px; padding: 6px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    input, button { font-size: 16px; padding: 6px 14px; margin: 4px 0; border-radius: 8px; border: 1px solid #ccc; }
+    pre { background: #f5f5f5; padding: 12px; border-radius: 8px; white-space: pre-wrap; }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
-  &lt;p id="info"&gt;오늘 메뉴를 불러오는 중…&lt;/p&gt;
-  &lt;div id="menus"&gt;&lt;/div&gt;
+  &lt;h1&gt;시트 연결 시험&lt;/h1&gt;
+  &lt;p&gt;날짜 &lt;input id="date" value="20261224"&gt;&lt;/p&gt;
+  &lt;p&gt;메뉴 &lt;input id="menu" value="비빔밥"&gt;&lt;/p&gt;
+  &lt;button id="save"&gt;저장하기&lt;/button&gt;
+  &lt;button id="read"&gt;읽어 오기&lt;/button&gt;
+  &lt;h2&gt;시트의 답&lt;/h2&gt;
+  &lt;pre id="answer"&gt;아직 없습니다.&lt;/pre&gt;
 
   &lt;script&gt;
     // 구글 시트 웹 앱 주소 (이 파일은 누구나 볼 수 있으니 이름이나 학번은 저장하지 않는다)
@@ -132,6 +139,45 @@ async function callSheet(values) {
       return { counts: {}, ...result };
     }
 
+    const value = id =&gt; document.getElementById(id).value.trim();
+    const show = result =&gt; { document.getElementById("answer").textContent = JSON.stringify(result, null, 2); };
+
+    // 저장: 날짜와 메뉴를 함께 보낸다
+    document.getElementById("save").onclick = async () =&gt; show(await callSheet({ date: value("date"), menu: value("menu") }));
+    // 읽기: 날짜만 보낸다
+    document.getElementById("read").onclick = async () =&gt; show(await callSheet({ date: value("date") }));
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></details>
+<p class="ok">✓ 네 가지가 모두 되면 함수가 완성된 것입니다. 안 되는 것이 있으면 무엇을 눌렀고 무엇이 나왔는지 같은 대화에 적어 고친 뒤 다음으로 갑니다.</p>
+<p class="mini-note">코드에 <code>내_웹앱_ID</code>가 그대로 보이면 위에서 점검하기를 먼저 하고 프롬프트를 다시 복사합니다. 페이지를 새로 열었을 때도 다시 점검합니다.</p><h2 id="s5">5. 시험한 함수를 내 앱에 연결하기</h2>
+<p><b>같은 대화에 이어서</b> 보냅니다. 3차시 ‘오늘 메뉴 꺼내기’ 코드가 들어 있습니다.</p>
+<div class="codewrap prompt"><span class="label">② 앱에 연결하기 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아, 시험이 잘 됐어! 이제 아래 index.html을 고쳐서, 하트가 구글 시트에 저장되게 해 줘.
+- 방금 만든 callSheet 함수를 그대로 넣어서 써 줘.
+- 앱을 열면 시트에서 하트 수를 읽어 와 버튼에 보여 줘.
+- 하트를 누르면 숫자를 바로 1 올리고 시트에 저장해 줘. 저장이 끝날 때까지 하트 버튼은 잠가 줘.
+- 저장하지 못하면 숫자를 되돌리고 까닭을 보여 줘.
+- index.html 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘.
+
+──── 지금 내 index.html ────
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;두근두근 급식실&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+    button { font-size: 16px; padding: 6px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
+  &lt;p id="info"&gt;오늘 메뉴를 불러오는 중…&lt;/p&gt;
+  &lt;div id="menus"&gt;&lt;/div&gt;
+
+  &lt;script&gt;
     const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
     const DAY = 24 * 60 * 60 * 1000;
     const ymd = date =&gt; date.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
@@ -187,9 +233,24 @@ async function callSheet(values) {
 &lt;/body&gt;
 &lt;/html&gt;</pre></div>
 <p>AI가 준 코드로 <code>index.html</code>을 메모장에서 바꿔 저장하고(<a href="lesson02.html#s4">바꾸는 방법</a>), 새로고침해 하트를 눌러 봅니다. 내 컴퓨터에서 눌러도 시트에 저장됩니다.</p>
-<div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘.
+<p class="ok">✓ 하트를 누르면 시트에 한 줄이 생기고, 브라우저를 새로고침해도 하트 수가 남아 있습니다.</p>
+<p>메모장에서 <b>Ctrl+F</b>로 아래 낱말을 찾아봅니다. 하트 버튼과 시트가 어디에서 이어지는지 보입니다.</p>
+<table class="daymap"><thead><tr><th>코드에서 찾아볼 것</th><th>하는 일</th></tr></thead><tbody><tr><td><code>SHEET_URL</code></td><td>내 시트의 웹 앱 주소</td></tr><tr><td><code>callSheet({ date: …, menu: … })</code></td><td>하트를 누를 때 시트에 한 줄을 저장합니다.</td></tr><tr><td><code>callSheet({ date: … })</code></td><td>앱을 열 때 하트 수를 읽어 옵니다.</td></tr></tbody></table>
+<p>구글 시트는 한 번 저장하거나 읽는 데 <b>2초쯤</b> 걸립니다. 그래서 숫자를 먼저 올려 보여 주고, 저장하는 동안 버튼을 잠급니다.</p>
+<p class="mini-note">대화 창을 닫았다면 새 대화에 ② 프롬프트를 붙이고, 그 밑에 <code>sheet.html</code>의 코드를 붙여 함께 보냅니다.</p>
+<p>내 앱 저장소는 공개(Public)라서 <b>SHEET_URL은 누구나 볼 수 있습니다.</b> 그래서 시트에는 아래 왼쪽만 저장합니다.</p>
+<table class="daymap"><thead><tr><th>시트에 저장해도 되는 것</th><th>저장하지 않는 것</th></tr></thead><tbody><tr><td>날짜, 메뉴, 하트 수, 참가 코드</td><td>이름, 학번, 전화번호, 비밀번호, 인증키</td></tr></tbody></table><h2 id="s6">6. 새로고침 버튼 더하기</h2>
+<p>친구가 하트를 눌러도 이미 열어 둔 내 화면의 숫자는 그대로입니다. 앱은 <b>시트를 읽을 때만</b> 새 숫자를 알 수 있습니다. 시트를 다시 읽는 버튼을 붙입니다.</p>
+<div class="codewrap prompt"><span class="label">③ 새로고침 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 제목 아래에 [새로고침] 버튼을 붙여 줘.
+- 누르면 시트에서 하트 수만 다시 읽어 와서 보여 주고, 언제 읽었는지 시각도 보여 줘.
 - 이번에도 index.html 전체 코드를 한 번에 줘.</pre></div>
-<details class="sample"><summary>② AI가 준 코드 (③까지 반영한 예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+<p>코드를 바꿔 저장하고 앱을 다시 연 다음, 친구가 누른 것처럼 시험합니다.</p>
+<ol><li>구글 시트에서 방금 생긴 줄 하나를 복사해 바로 아래 빈 줄에 붙여 넣습니다.</li><li>앱 화면의 하트 수가 그대로인지 봅니다.</li><li>앱의 <b>새로고침</b> 버튼을 누릅니다.</li></ol>
+<p class="ok">✓ 그 메뉴의 하트 수가 1 늘어납니다.</p>
+<p>시간이 남으면 하나 더 주문합니다.</p>
+<div class="codewrap prompt"><span class="label">④ 하트 순위 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 하트 버튼 아래에 오늘의 하트 순위를 가로 막대그래프로 보여 줘.
+- 이번에도 index.html 전체 코드를 한 번에 줘.</pre></div>
+<details class="sample"><summary>AI가 준 코드 (④까지 반영한 예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ko"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
@@ -206,6 +267,7 @@ async function callSheet(values) {
 &lt;/head&gt;
 &lt;body&gt;
   &lt;h1&gt;🍱 두근두근 급식실&lt;/h1&gt;
+  &lt;p&gt;&lt;button id="refresh"&gt;새로고침&lt;/button&gt; &lt;span id="readTime"&gt;&lt;/span&gt;&lt;/p&gt;
   &lt;p id="info"&gt;오늘 메뉴를 불러오는 중…&lt;/p&gt;
   &lt;div id="menus"&gt;&lt;/div&gt;
   &lt;h2&gt;오늘의 하트 순위&lt;/h2&gt;
@@ -267,7 +329,10 @@ async function callSheet(values) {
 
     // 시트에서 하트 수를 읽어 화면을 새로 그린다
     async function load() {
-      hearts = (await callSheet({ date: meal.day })).counts;
+      const result = await callSheet({ date: meal.day });
+      if (!result.ok) return;                              // 못 읽었으면 지금 화면을 그대로 둔다
+      hearts = result.counts;
+      document.getElementById("readTime").textContent = new Date().toLocaleTimeString("ko-KR") + "에 읽음";
       draw();
     }
 
@@ -281,19 +346,24 @@ async function callSheet(values) {
         const button = document.createElement("button");
         button.textContent = `❤️ ${hearts[menu] || 0}`;
         button.onclick = async () =&gt; {
-          await callSheet({ date: meal.day, menu: menu });   // 시트에 한 줄 저장하고
-          load();                                            // 하트 수를 다시 읽는다
+          hearts[menu] = (hearts[menu] || 0) + 1;            // 기다리지 않게 숫자를 먼저 올리고
+          draw();
+          const result = await callSheet({ date: meal.day, menu: menu });   // 시트에 한 줄 저장한다
+          if (!result.ok) { hearts[menu]--; draw(); }        // 저장하지 못했으면 숫자를 되돌린다
         };
         row.append(button);
         box.append(row);
       }
       // 하트 순위 막대그래프. 하트가 없으면 안내 문구
-      const rank = Object.entries(hearts).sort((a, b) =&gt; b[1] - a[1]);
+      const rank = Object.entries(hearts).filter(([menu, n]) =&gt; n &gt; 0).sort((a, b) =&gt; b[1] - a[1]);
       const max = rank.length ? rank[0][1] : 1;
       document.getElementById("rank").innerHTML = rank.length
         ? rank.map(([menu, n]) =&gt; `&lt;div class="bar"&gt;&lt;span class="name"&gt;${menu}&lt;/span&gt;&lt;span class="fill" style="width:${n / max * 300}px"&gt;&lt;/span&gt;${n}&lt;/div&gt;`).join("")
         : "아직 하트가 없습니다.";
     }
+
+    // 새로고침 버튼: 페이지는 그대로 두고 시트에서 하트 수만 다시 읽는다
+    document.getElementById("refresh").onclick = () =&gt; { if (meal) load(); };
 
     getMeal().then(found =&gt; {
       const info = document.getElementById("info");
@@ -305,13 +375,11 @@ async function callSheet(values) {
     }).catch(() =&gt; { document.getElementById("info").textContent = "나이스에 연결하지 못했습니다. 잠시 뒤 새로고침하세요."; });
   &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</pre></div></details>
-<p class="ok">✓ 하트를 누르면 시트에 한 줄이 생기고, 새로고침해도 하트 수가 남아 있습니다.</p>
-<p class="mini-note">하트가 저장되지 않으면 메모장으로 연 <code>index.html</code>에서 <code>SHEET_URL</code> 줄에 내 주소가 들어 있는지 보고, 위의 점검하기를 다시 합니다.</p><h2 id="s6">6. GitHub에 올려 공개하기</h2>
-<p>잘 저장되면 <code>index.html</code>을 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson03.html#upload">올리는 방법</a>).</p>
-<p class="ok">✓ 휴대폰으로 내 앱 주소를 열어도 같은 하트 수가 보입니다.</p>
+&lt;/html&gt;</pre></div></details><h2 id="s7">7. GitHub에 올려 공개하기</h2>
+<p>잘 되면 <code>index.html</code>을 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson03.html#upload">올리는 방법</a>). <code>sheet.html</code>은 시험용이라 올리지 않습니다.</p>
+<p class="ok">✓ 휴대폰으로 내 앱 주소를 열어 하트를 누르고, 컴퓨터에서 새로고침 버튼을 누르면 같은 하트 수가 보입니다.</p>
   <h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>점검하기로 시트 저장과 읽기를 확인했습니다.</li><li>내 index.html의 SHEET_URL 줄에 내 웹 앱 주소가 들어 있습니다.</li><li>하트가 시트에 저장되고 새로고침해도 남습니다.</li><li>GitHub에 올린 앱에서도 하트 수가 보입니다.</li></ul>
+  <ul class="checklist"><li>웹 앱 주소로 시트에 저장하고 읽어 보았습니다.</li><li>sheet.html에서 callSheet 함수의 저장과 읽기를 시험했습니다.</li><li>하트가 시트에 저장되고 브라우저를 새로고침해도 남습니다.</li><li>새로고침 버튼을 누르면 시트의 하트 수를 다시 읽습니다.</li><li>GitHub에 올린 앱에서도 하트 수가 보입니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson03.html"><div class="dir">← 이전</div><div class="tt">3차시 · API로 우리 학교 급식 불러오기</div></a>
     <a class="next" href="lesson05.html"><div class="dir">다음 →</div><div class="tt">5차시 · 한 파일 두 화면과 프로젝트 시작</div></a>

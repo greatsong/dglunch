@@ -15,6 +15,7 @@
 </head>
 <body>
   <h1>🍱 두근두근 급식실</h1>
+  <p><button id="refresh">새로고침</button> <span id="readTime"></span></p>
   <p id="info">오늘 메뉴를 불러오는 중…</p>
   <div id="menus"></div>
   <h2>오늘의 하트 순위</h2>
@@ -76,7 +77,10 @@
 
     // 시트에서 하트 수를 읽어 화면을 새로 그린다
     async function load() {
-      hearts = (await callSheet({ date: meal.day })).counts;
+      const result = await callSheet({ date: meal.day });
+      if (!result.ok) return;                              // 못 읽었으면 지금 화면을 그대로 둔다
+      hearts = result.counts;
+      document.getElementById("readTime").textContent = new Date().toLocaleTimeString("ko-KR") + "에 읽음";
       draw();
     }
 
@@ -90,19 +94,24 @@
         const button = document.createElement("button");
         button.textContent = `❤️ ${hearts[menu] || 0}`;
         button.onclick = async () => {
-          await callSheet({ date: meal.day, menu: menu });   // 시트에 한 줄 저장하고
-          load();                                            // 하트 수를 다시 읽는다
+          hearts[menu] = (hearts[menu] || 0) + 1;            // 기다리지 않게 숫자를 먼저 올리고
+          draw();
+          const result = await callSheet({ date: meal.day, menu: menu });   // 시트에 한 줄 저장한다
+          if (!result.ok) { hearts[menu]--; draw(); }        // 저장하지 못했으면 숫자를 되돌린다
         };
         row.append(button);
         box.append(row);
       }
       // 하트 순위 막대그래프. 하트가 없으면 안내 문구
-      const rank = Object.entries(hearts).sort((a, b) => b[1] - a[1]);
+      const rank = Object.entries(hearts).filter(([menu, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       const max = rank.length ? rank[0][1] : 1;
       document.getElementById("rank").innerHTML = rank.length
         ? rank.map(([menu, n]) => `<div class="bar"><span class="name">${menu}</span><span class="fill" style="width:${n / max * 300}px"></span>${n}</div>`).join("")
         : "아직 하트가 없습니다.";
     }
+
+    // 새로고침 버튼: 페이지는 그대로 두고 시트에서 하트 수만 다시 읽는다
+    document.getElementById("refresh").onclick = () => { if (meal) load(); };
 
     getMeal().then(found => {
       const info = document.getElementById("info");
