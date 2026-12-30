@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5차시 · 화이트보드로 우리 팀 문제 정의하기 · 두근두근 급식실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="literacy.css">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">🍱</span> 두근두근 <span class="a">급식실</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">AI 리터러시</span>
+</div></div>
+<div class="wrap">
+<main>
+  <span class="eyebrow">팀 프로젝트 · 5차시 · 프로젝트 시작</span>
+  <h1>화이트보드로 우리 팀 문제 정의하기</h1>
+  <div class="under"></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>친구 세 명에게 물어본 뒤, 화면을 닫고 화이트보드에 문제와 성공 기준을 그립니다.</div>
+
+  <nav class="jump" aria-label="5차시 순서"><a href="#s1">1. 린 스타트업</a><a href="#s2">2. 모둠과 갈래 정하기</a><a href="#s3">3. 친구 세 명에게 묻기</a><a href="#s4">4. 화이트보드 문제 정의</a><a href="#s5">5. MVP와 예상 정하기</a><a href="#s6">6. 종이 시안 두 장</a><a href="#s7">7. 한 파일에 두 화면 만들기 (선택)</a><a href="#record">내 기록</a></nav>
+  <h2 id="s1">1. 린 스타트업</h2>
+<p>이제 기능 설명은 끝났습니다. 오늘부터 팀 프로젝트를 <b>린 스타트업</b> 방식으로 진행합니다. 꼭 필요한 기능만 넣은 첫 판(<b>MVP</b>, 최소 기능 제품)을 빨리 만들고, 써 보고, 고치는 일을 반복합니다.</p>
+<p>AI가 있으면 앱은 금방 만듭니다. 그래도 <b>누구에게 무엇이 필요한지</b>는 사람에게 물어보고, 쓰는 모습을 봐야 알 수 있습니다.</p>
+<table class="daymap"><thead><tr><th>단계</th><th>하는 일</th><th>차시</th></tr></thead><tbody><tr><td>문제 정의</td><td>친구에게 묻고, 누구의 어떤 문제를 풀지 정한다</td><td>5차시</td></tr><tr><td>만들기</td><td>MVP를 만들어 공개한다</td><td>6차시</td></tr><tr><td>측정하기</td><td>다른 모둠이 쓰는 모습을 본다</td><td>7차시</td></tr><tr><td>배우기</td><td>예상과 비교해 계속할지, 고칠지, 방향을 바꿀지 정한다</td><td>7차시</td></tr><tr><td>발표</td><td>시연하며 배운 것을 말한다</td><td>8차시</td></tr></tbody></table><h2 id="s2">2. 모둠과 갈래 정하기</h2>
+<table class="daymap"><thead><tr><th>갈래</th><th>도울 일</th><th>6차시 기본 예제</th></tr></thead><tbody><tr><td>식단 팀</td><td>다시 먹고 싶은 반찬 알아보기</td><td>반찬 밸런스 게임</td></tr><tr><td>배식 팀</td><td>반찬을 얼마나 담을지 안내하기</td><td>담는 방식별 안내</td></tr><tr><td>자유 팀</td><td>모둠이 직접 고른 급식 문제</td><td>날짜별 메뉴 보기</td></tr></tbody></table>
+<table class="daymap"><thead><tr><th>맡은 일</th><th>하는 일</th></tr></thead><tbody><tr><td>저장소</td><td>팀 GitHub 저장소와 배포</td></tr><tr><td>요청</td><td>AI에 보낼 요청문 작성</td></tr><tr><td>시험</td><td>예시 입력으로 앱 시험하기</td></tr><tr><td>기록</td><td>모둠 기록지와 제출</td></tr></tbody></table>
+<p class="ok">✓ 모둠 이름, 갈래, 맡은 일이 정해졌습니다.</p><h2 id="s3">3. 친구 세 명에게 묻기</h2>
+<p>1차시에 단 질문 댓글 가운데 하나를 고릅니다. 다른 모둠 친구 세 명에게 그런 일이 정말 있었는지 묻습니다.</p>
+<table class="daymap"><thead><tr><th>물어볼 말</th><th>예시</th></tr></thead><tbody><tr><td>최근에 언제 그랬어?</td><td>“반찬 양을 잘못 고른 적이 최근에 언제야?”</td></tr><tr><td>그때 어떻게 했어?</td><td>“그래서 남겼어, 더 받았어?”</td></tr></tbody></table>
+<ol><li>우리가 만들 앱 이야기는 하지 않습니다. 들으면 좋다고 말해 주고 싶어집니다.</li><li>기록해도 되는지 묻고, 알아볼 만한 정보를 빼고 뜻을 한 줄로 적습니다. 이름 대신 친구 1, 2, 3으로 적습니다.</li><li>한 사람만 겪어도 중요한 불편이 있나요? 횟수와 어려움의 크기를 함께 보고 문제를 고릅니다.</li></ol>
+<table class="daymap"><thead><tr><th></th><th>최근에 언제</th><th>그때 어떻게 했나</th></tr></thead><tbody><tr><td>친구 1</td><td></td><td></td></tr><tr><td>친구 2</td><td></td><td></td></tr><tr><td>친구 3</td><td></td><td></td></tr></tbody></table>
+<p class="ok">✓ 친구 세 명의 답을 적었습니다.</p>
+<p class="mini-note">AI에게 학생인 척 답하게 하지 않습니다. 그럴듯한 말은 나오지만 우리 학교에서 정말 있었던 일은 아닙니다.</p><h2 id="s4">4. 화이트보드 문제 정의</h2><p><b>필수 · 기기와 AI를 닫습니다.</b> 모둠원이 돌아가며 화이트보드에 씁니다. 학생을 알아볼 수 있는 말은 빼고 모둠에서 실제 들은 내용만 사용합니다. <a href="whiteboard.pdf" target="_blank" rel="noopener">화이트보드 활동지 PDF ↗</a></p><div class="board"><div><b>① 사람과 상황</b><p>누가 언제 곤란했나요? 한 컷으로 그리세요.</p></div><div><b>② 문제</b><p>사용자가 하려던 일은? 들은 말과 우리 짐작을 구분하세요.</p></div><div><b>③ 바라는 변화</b><p>무엇이 쉬워져야 할까요? 도울 방법 한 가지를 그리세요.</p></div><div><b>④ 성공 기준</b><p>친구 몇 명 중 몇 명이 설명 없이 어떤 행동을 할까요?</p></div></div><div class="callout"><div class="h">짝이 우리 문제를 한 문장으로 다시 말하면</div>다르게 이해한 부분은 고치고, 첫 판서와 예상을 모둠 기록으로 남깁니다. 7차시에 같은 기준으로 비교합니다. 종이 시안까지 완성한 뒤 AI를 엽니다.</div>
+<p>들은 이야기로 팀 주제를 한 줄로 쓰고, 클래스룸 댓글로 답니다.</p>
+<div class="codewrap prompt"><span class="label">클래스룸 댓글</span><button type="button" class="copy-btn">복사</button><pre>우리 팀은 (누가) (언제) (무엇을) 하도록 돕는다. 친구 세 명 중 (  )명이 같은 일을 겪었다.</pre></div><h2 id="s5">5. MVP와 예상 정하기</h2>
+<p>앱을 연 사람이 가장 먼저 누를 버튼 하나만 정합니다.</p>
+<table class="daymap"><thead><tr><th>정할 것</th><th>예시</th><th>우리 팀</th></tr></thead><tbody><tr><td>사용자</td><td>처음 보는 반찬 앞에 선 학생</td><td></td></tr><tr><td>입력</td><td>반찬과 담는 방식 고르기</td><td></td></tr><tr><td>화면에 보일 것</td><td>그 방식에 맞는 안내</td><td></td></tr></tbody></table>
+<p>만들기 전에 <b>예상</b>을 한 줄 적어 둡니다. 7차시에 다른 모둠이 쓰는 모습과 견줍니다.</p>
+<div class="codewrap prompt"><span class="label">예상 한 줄</span><button type="button" class="copy-btn">복사</button><pre>처음 쓰는 친구 세 명 중 (  )명은 설명을 듣지 않고 (무엇을) 할 것이다.</pre></div>
+<p class="ok">✓ 예상 한 줄을 모둠 기록지에 적었습니다.</p><h2 id="s6">6. 종이 시안 두 장</h2>
+<ol><li>첫 장에는 앱을 처음 연 화면, 둘째 장에는 버튼을 누른 뒤의 화면을 그립니다.</li><li>두 장을 겹쳐 놓고, 짝이 버튼을 짚으면 둘째 장을 보여 줍니다.</li></ol>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>우리 앱을 사용할 사람은 [사람], 사용할 곳은 [장면]이야. 종이 시안에는 [버튼]이 있고 누르면 [결과]가 보여. 내가 그린 두 화면의 순서를 정리해 줘. 구현 전에 빠진 조건 한 가지만 물어봐 줘.</pre></div>
+<p class="ok">✓ 종이 시안을 먼저 완성하고 AI나 짝이 물은 조건을 검토했습니다.</p><h2 id="s7">7. 한 파일에 두 화면 만들기 (선택)</h2>
+<p>시간이 남거나 집에서 더 해 보고 싶을 때 합니다. 6차시는 새 폴더에서 시작하므로 하지 않아도 됩니다.</p>
+<p>3차시의 ‘날짜별 급식’과 ‘자주 나온 메뉴’를 버튼으로 바꿔 보는 앱 하나로 합칩니다. 파일은 여전히 <code>index.html</code> 하나입니다.</p>
+<p>아래 프롬프트를 복사하고, 그 밑에 3차시에 저장한 <code>date.html</code>과 <code>often.html</code>의 코드를 메모장에서 차례로 복사해 붙인 뒤 함께 보냅니다. 파일이 없으면 <a href="lesson03.html#s6">3차시</a>의 예시 코드를 씁니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>아래 두 코드(날짜별 급식, 자주 나온 메뉴)를 앱 하나로 합쳐 줘.
+- 위쪽에 버튼 두 개를 두고, 누른 화면만 보이게 해 줘. 다른 페이지로 이동하지는 마.
+- index.html 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘.</pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;두근두근 급식실&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 24px auto; padding: 0 16px; }
+    nav button { font-size: 16px; padding: 8px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    nav button.on { background: #f28c8c; color: #fff; border-color: #f28c8c; }
+    .cal, .big { font-size: 28px; font-weight: 700; margin: 12px 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+    .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+    .bar .name { width: 150px; text-align: right; font-size: 14px; }
+    .bar .fill { background: #f28c8c; height: 18px; border-radius: 4px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;🍱 두근두근 급식실&lt;/h1&gt;
+  &lt;!-- 화면 고르기 버튼: 화면을 바꿔도 주소는 그대로다 --&gt;
+  &lt;nav&gt;
+    &lt;button data-screen="byDate" class="on"&gt;📅 날짜별 급식&lt;/button&gt;
+    &lt;button data-screen="often"&gt;🥇 자주 나온 메뉴&lt;/button&gt;
+  &lt;/nav&gt;
+
+  &lt;section id="byDate"&gt;
+    &lt;h2&gt;날짜별 우리 학교 급식&lt;/h2&gt;
+    &lt;label&gt;날짜를 고르세요 &lt;input type="date" id="day"&gt;&lt;/label&gt;
+    &lt;div id="result"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id="often" hidden&gt;
+    &lt;h2&gt;최근 4주 동안 자주 나온 메뉴&lt;/h2&gt;
+    &lt;p&gt;급식이 있었던 날 &lt;span class="big" id="days"&gt;…&lt;/span&gt;&lt;/p&gt;
+    &lt;div id="chart"&gt;불러오는 중…&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;script&gt;
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+    const DAY = 24 * 60 * 60 * 1000;
+    const ymd = date =&gt; date.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+
+    // 두 화면이 같이 쓰는 함수: start~end 급식을 { 날짜: { dishes, cal } }로 돌려준다
+    async function getMeals(start, end) {
+      const params = new URLSearchParams({
+        Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2",
+        MLSV_FROM_YMD: start, MLSV_TO_YMD: end,
+      });
+      const data = await (await fetch(NEIS + "?" + params)).json();
+      const meals = {};
+      if (!data.mealServiceDietInfo) return meals;
+      for (const row of data.mealServiceDietInfo[1].row) {
+        const dishes = row.DDISH_NM.split("&lt;br/&gt;").map(d =&gt; d.replace(/\s*\([0-9.\s]+\)/g, "").trim()).filter(d =&gt; d);
+        meals[row.MLSV_YMD] = { dishes, cal: row.CAL_INFO };
+      }
+      return meals;
+    }
+
+    // ---------- 화면 1: 날짜별 급식 ----------
+    const dayInput = document.getElementById("day");
+    dayInput.value = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+    async function showByDate() {
+      const key = dayInput.value.replaceAll("-", "");
+      const result = document.getElementById("result");
+      result.textContent = "불러오는 중…";
+      const meal = (await getMeals(key, key))[key];
+      result.innerHTML = meal
+        ? `&lt;div class="cal"&gt;칼로리 ${meal.cal}&lt;/div&gt;&lt;div class="cards"&gt;${meal.dishes.map(d =&gt; `&lt;div class="card"&gt;${d}&lt;/div&gt;`).join("")}&lt;/div&gt;`
+        : "이날은 급식 정보가 없습니다.";
+    }
+    dayInput.addEventListener("change", showByDate);
+
+    // ---------- 화면 2: 자주 나온 메뉴 ----------
+    let oftenDone = false;
+    async function showOften() {
+      if (oftenDone) return;      // 한 번 그렸으면 다시 불러오지 않는다
+      oftenDone = true;
+      const meals = {};
+      for (let week = 0; week &lt; 4; week++) {     // 5일치 제한 때문에 1주씩 4번
+        const end = new Date(Date.now() - 7 * week * DAY);
+        Object.assign(meals, await getMeals(ymd(new Date(end.getTime() - 6 * DAY)), ymd(end)));
+      }
+      const count = {};
+      for (const meal of Object.values(meals)) {
+        for (const dish of new Set(meal.dishes)) count[dish] = (count[dish] || 0) + 1;
+      }
+      document.getElementById("days").textContent = Object.keys(meals).length + "일";
+      const top = Object.entries(count).sort((a, b) =&gt; b[1] - a[1]).slice(0, 10);
+      const max = top.length ? top[0][1] : 1;
+      document.getElementById("chart").innerHTML = top.map(([menu, n]) =&gt;
+        `&lt;div class="bar"&gt;&lt;span class="name"&gt;${menu}&lt;/span&gt;&lt;span class="fill" style="width:${n / max * 300}px"&gt;&lt;/span&gt;${n}일&lt;/div&gt;`).join("");
+    }
+
+    // ---------- 화면 바꾸기 ----------
+    for (const button of document.querySelectorAll("nav button")) {
+      button.addEventListener("click", () =&gt; {
+        for (const b of document.querySelectorAll("nav button")) b.classList.toggle("on", b === button);
+        for (const s of document.querySelectorAll("section")) s.hidden = s.id !== button.dataset.screen;
+        if (button.dataset.screen === "often") showOften();
+      });
+    }
+    showByDate();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></details>
+<ol><li>4차시 앱을 남겨 두려면 <code>index.html</code>을 복사해 <code>heart.html</code>로 이름을 바꿔 둡니다.</li><li>메모장에서 <code>index.html</code>을 AI가 준 코드로 바꿔 저장하고, 새로고침해 확인합니다.</li><li>마음에 들면 <code>lunch-app</code> 저장소에 올립니다(<a href="lesson03.html#upload">올리는 방법</a>).</li></ol>
+<p class="ok">✓ 위쪽 버튼으로 두 화면을 오가고, 화면을 바꾼 뒤 새로고침해도 앱이 그대로 열립니다.</p>
+<p class="mini-note">파일을 여러 개로 나누거나 주소가 바뀌는 방식으로 만들면, 바뀐 주소에서 새로고침할 때 GitHub Pages가 404를 낼 수 있습니다. 그래서 한 파일 안에서 화면만 바꿉니다.</p>
+  <section class="lab" id="record" data-unit="5">
+<h3>내가 남길 한 줄</h3>
+<label>우리가 들은 사실과 우리 팀의 추측은 어떻게 달랐나요? 내가 제안한 기준은?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
+<label>AI를 썼다면 도구 이름 · 주요 요청 · 반영한 부분 · 직접 고친 부분<textarea rows="2" autocomplete="off" placeholder="사용하지 않았다면 그 사실과 직접 한 일을 적으세요."></textarea></label>
+<p class="mini-note">이름, 연락처, 참가 코드는 쓰지 마세요. 입력은 전송하거나 자동 저장하지 않습니다. 이동하기 전에 내 기기에 내려받으세요.</p>
+<button type="button" id="saveNote">내 기록 내려받기</button> <span role="status"></span></section>
+<p class="mini-note"><a href="https://www.moe.go.kr/sn3hcv/doc.html?fn=f63e1c132ff43666cb02f3a7df5df1c8&amp;rs=/upload/synap/202612/" target="_blank" rel="noopener">학생용 가이드 ↗</a> 10, 16~17쪽 · <a href="guide.html">AI 사용 약속과 평가</a></p><h2>🎒 오늘의 체크</h2>
+  <ul class="checklist"><li>AI를 열기 전에 화이트보드로 문제를 설명하고 첫 예상을 남겼습니다.</li><li>모둠, 갈래, 맡은 일을 정했습니다.</li><li>친구 세 명에게 묻고 답을 적었습니다.</li><li>팀 주제 한 줄을 댓글로 달았습니다.</li><li>MVP와 예상 한 줄을 적었습니다.</li><li>종이 시안 두 장을 그렸습니다.</li></ul>
+  <div class="pager">
+    <a class="prev" href="lesson04.html"><div class="dir">← 이전</div><div class="tt">4차시 · 하트 세 개면 세 명이 좋아한 걸까?</div></a>
+    <a class="next" href="lesson06.html"><div class="dir">다음 →</div><div class="tt">6차시 · 우리 팀의 아이디어를 앱으로</div></a>
+  </div>
+</main>
+</div>
+<footer class="foot">두근두근 급식실 · AI 리터러시</footer>
+<script src="../assets/copy.js"></script>
+<script src="../assets/check.js"></script>
+<script src="literacy.js"></script>
+</body>
+</html>

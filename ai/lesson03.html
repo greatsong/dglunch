@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3차시 · 나이스에서 급식표를 직접 가져오자 · 두근두근 급식실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="literacy.css">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">🍱</span> 두근두근 <span class="a">급식실</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">AI 리터러시</span>
+</div></div>
+<div class="wrap">
+<main>
+  <span class="eyebrow">공통 · 3차시 · API</span>
+  <h1>나이스에서 급식표를 직접 가져오자</h1>
+  <div class="under"></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>날짜를 바꿔 급식 원본과 앱을 비교하고, 조회에 실패했을 때의 안내를 고릅니다.</div>
+  <p class="mini-note">완성 예시: <a href="../samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (3차시 항목)</p>
+  <nav class="jump" aria-label="3차시 순서"><a href="#s1">1. API란 무엇일까</a><a href="#s2">2. 요청 주소 읽기</a><a href="#s3">3. 브라우저로 응답 열기</a><a href="#s4">4. 앱에서 원본 보기</a><a href="#s5">5. 오늘 메뉴 꺼내기</a><a href="#s6">6. 날짜를 골라 보기</a><a href="#s7">7. 자주 나온 메뉴</a><a href="#s8">8. GitHub에 올려 공개하기</a><a href="#record">내 기록</a></nav>
+  <h2 id="s1">1. API란 무엇일까</h2>
+<p><b>API</b>는 정해진 주소로 요청하면 정해진 형식(JSON)으로 데이터를 돌려주는 창구입니다.</p>
+<table class="daymap"><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>요청 주소</td><td>데이터를 요청할 인터넷 주소</td></tr><tr><td>요청변수</td><td>주소에 붙여 보내는 조건</td></tr><tr><td>응답(JSON)</td><td>돌려받는 데이터</td></tr></tbody></table>
+<p class="mini-note">나이스 급식 API는 인증키 없이도 한 번에 5건까지 답합니다. 오늘은 키 없이 진행합니다.</p><h2 id="s2">2. 요청 주소 읽기</h2>
+<div class="codewrap code"><span class="label">요청 주소의 구성</span><button type="button" class="copy-btn">복사</button><pre>https://open.neis.go.kr/hub/mealServiceDietInfo   ← 어디에: 요청 주소
+?Type=json                                        ← 응답 형식 (빠지면 XML로 온다)
+&amp;ATPT_OFCDC_SC_CODE=B10                           ← 교육청: 서울
+&amp;SD_SCHUL_CODE=7010073                            ← 학교: 당곡고
+&amp;MMEAL_SC_CODE=2                                  ← 식사: 중식
+&amp;MLSV_YMD=20261201                                ← 날짜: 하이픈 없는 여덟 자리</pre></div>
+<p>주소 한 줄이 곧 요청입니다. 날짜 값만 바꾸면 그날 급식이 옵니다.</p><h2 id="s3">3. 브라우저로 응답 열기</h2><section class="lab" id="lookup"><h3>같은 학교, 다른 날짜</h3>
+<p>12월 30일과 31일을 번갈아 조회하세요. 메뉴가 보이지 않을 때도 응답을 확인합니다.</p>
+<label>당곡고 중식 <input id="day" type="date" value="2026-12-30" min="2000-01-01" max="2099-12-31" required></label>
+<button type="button" id="readMeal">나이스 조회</button> <a id="source" href="https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&amp;ATPT_OFCDC_SC_CODE=B10&amp;SD_SCHUL_CODE=7010073&amp;MMEAL_SC_CODE=2&amp;MLSV_YMD=20261230" target="_blank" rel="noopener">원문 열기 ↗</a>
+<p id="meal" role="status">버튼을 누르면 나이스에서 직접 조회합니다.</p>
+<details class="glossary"><summary>연결이 안 될 때 · 실험 당시의 기록</summary><div class="answer">2026년 12월 30일에 확인한 결과입니다. 30일에는 메뉴 7개와 836.0 kcal가 있었고 31일에는 INFO-200이 왔습니다.</div></details>
+</section>
+<p><a id="neisLink" href="#" target="_blank" rel="noopener">오늘 당곡고 중식 응답 열기 ↗</a>를 눌러 아래와 비교합니다.</p>
+<div class="codewrap code"><span class="label">응답 (일부)</span><button type="button" class="copy-btn">복사</button><pre>{
+  "mealServiceDietInfo": [
+    { "head": [ { "list_total_count": 1 } ] },
+    { "row": [
+        {
+          "SCHUL_NM": "당곡고등학교",
+          "MLSV_YMD": "20261201",
+          "DDISH_NM": "친환경칼슘기장밥 &lt;br/&gt;아욱된장국 (5.6)&lt;br/&gt;부추무침 (5.6.13)&lt;br/&gt;제육볶음 (5.6.10.13)&lt;br/&gt;…",
+          "CAL_INFO": "752.8 Kcal"
+        }
+    ] }
+  ]
+}</pre></div>
+<p>그날 메뉴 전체가 <code>DDISH_NM</code> 한 칸에 <code>&lt;br/&gt;</code>로 이어져 옵니다. 메뉴 뒤 괄호 속 숫자는 알레르기 번호입니다.</p>
+<p class="ok">✓ 내 화면의 응답에서 <code>DDISH_NM</code>을 찾았습니다.</p>
+<p class="mini-note">등록된 자료가 없는 날에는 메뉴 대신 INFO-200이 나옵니다. 주소 끝의 날짜를 20261201로 바꿔 엽니다.</p><h2 id="s4">4. 앱에서 원본 보기</h2>
+<p>메모장에서 <code>index.html</code>을 아래 코드로 통째로 바꿔 저장하고 새로고침합니다(<a href="lesson02.html#s4">바꾸는 방법</a>). 브라우저 주소창에 넣었던 요청을 이번에는 자바스크립트의 <code>fetch</code>가 보냅니다.</p>
+<div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;나이스 급식 원본 보기&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    pre { background: #f6f7f9; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;🍱 나이스 급식 원본 JSON 보기&lt;/h1&gt;
+  &lt;p id="status"&gt;불러오는 중…&lt;/p&gt;
+  &lt;pre id="raw"&gt;&lt;/pre&gt;
+
+  &lt;script&gt;
+    // 한국 시간 기준 오늘 날짜를 여덟 자리(예: 20261201)로 만든다
+    // (어느 나라 기기에서 열어도 한국 날짜가 되도록 Asia/Seoul을 지정한다)
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+
+    const params = new URLSearchParams({
+      Type: "json",
+      ATPT_OFCDC_SC_CODE: "B10",   // 서울특별시교육청
+      SD_SCHUL_CODE: "7010073",    // 당곡고등학교
+      MMEAL_SC_CODE: "2",          // 중식
+      MLSV_YMD: today,
+    });
+
+    fetch("https://open.neis.go.kr/hub/mealServiceDietInfo?" + params)
+      .then(response =&gt; {
+        document.getElementById("status").textContent = "상태코드: " + response.status;
+        return response.json();
+      })
+      .then(data =&gt; {
+        // 받은 JSON을 보기 좋게 줄을 맞춰 보여 준다
+        document.getElementById("raw").textContent = JSON.stringify(data, null, 2);
+      });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p class="ok">✓ 앱 화면에 상태코드 200과 JSON이 보입니다.</p>
+<p class="mini-note">등록된 자료가 없는 날에는 JSON에 INFO-200이 나옵니다. 연결은 잘 된 것이니 다음으로 넘어갑니다.</p><h2 id="s5">5. 오늘 메뉴 꺼내기</h2>
+<p><code>DDISH_NM</code>을 <code>&lt;br/&gt;</code>로 나누어 메뉴 목록을 만들고, 2차시의 하트 버튼에 연결합니다. 오늘 식단이 조회되지 않으면(주말, 방학) 가장 최근 급식을 찾아 보여 줍니다. 아래 코드로 <code>index.html</code>을 통째로 바꿉니다.</p>
+<div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;두근두근 급식실&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+    button { font-size: 16px; padding: 6px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
+  &lt;p id="info"&gt;오늘 메뉴를 불러오는 중…&lt;/p&gt;
+  &lt;div id="menus"&gt;&lt;/div&gt;
+
+  &lt;script&gt;
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+    const DAY = 24 * 60 * 60 * 1000;
+    const ymd = date =&gt; date.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+
+    // 오늘 급식을 찾는다. 오늘 식단이 조회되지 않으면(주말 · 방학) 1주씩 거슬러 올라가 가장 최근 급식을 찾는다
+    async function getMeal() {
+      for (let week = 0; week &lt; 15; week++) {
+        const end = new Date(Date.now() - 7 * week * DAY);
+        const params = new URLSearchParams({
+          Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2",
+          MLSV_FROM_YMD: ymd(new Date(end.getTime() - 6 * DAY)), MLSV_TO_YMD: ymd(end),
+        });
+        const data = await (await fetch(NEIS + "?" + params)).json();
+        if (!data.mealServiceDietInfo) continue;                // 이 주에는 급식이 없다
+        const row = data.mealServiceDietInfo[1].row.at(-1);     // 날짜순으로 오므로 마지막 줄이 가장 최근
+        // 메뉴는 &lt;br/&gt;로 이어져 온다. 나누고, 뒤의 (알레르기 번호)를 지운다
+        const menus = row.DDISH_NM.split("&lt;br/&gt;").map(item =&gt; item.replace(/\([0-9.\s]*\)/g, "").trim()).filter(item =&gt; item);
+        return { day: row.MLSV_YMD, menus: menus };
+      }
+      return null;
+    }
+
+    // 화면에 보일 안내: 오늘 급식이 아니면 며칠 급식인지 알려 준다
+    function label(day) {
+      const date = `${Number(day.slice(4, 6))}월 ${Number(day.slice(6, 8))}일`;
+      return day === ymd(new Date()) ? `오늘(${date}) 점심입니다.` : `오늘 식단을 찾지 못해 최근 급식(${date})을 보여 줍니다.`;
+    }
+
+    const hearts = {};   // 메뉴별 하트 수 (새로고침하면 사라진다)
+
+    function draw(menus) {
+      const box = document.getElementById("menus");
+      box.innerHTML = "";
+      for (const menu of menus) {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `&lt;span&gt;${menu}&lt;/span&gt;`;
+        const button = document.createElement("button");
+        button.textContent = `❤️ ${hearts[menu] || 0}`;
+        button.onclick = () =&gt; { hearts[menu] = (hearts[menu] || 0) + 1; draw(menus); };
+        row.append(button);
+        box.append(row);
+      }
+    }
+
+    getMeal().then(meal =&gt; {
+      const info = document.getElementById("info");
+      if (!meal) { info.textContent = "급식을 찾지 못했습니다."; return; }
+      info.textContent = label(meal.day) + " 좋아하는 메뉴에 하트를 눌러 주세요.";
+      draw(meal.menus);
+    }).catch(() =&gt; { document.getElementById("info").textContent = "나이스에 연결하지 못했습니다. 잠시 뒤 새로고침하세요."; });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p class="ok">✓ 코드에 메뉴 이름을 적지 않았는데도 급식 메뉴와 하트 버튼이 보입니다.</p><h2 id="s6">6. 날짜를 골라 보기</h2>
+<p>이번에는 문서를 붙여 AI에게 주문합니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>우리 학교 급식을 보여 주는 웹 페이지를 만들어 줘.
+- 날짜를 고르면 그날 점심 메뉴와 칼로리를 보여 줘. 처음에는 오늘(한국 시간) 급식이 보이게 해 줘.
+- 메뉴 뒤 알레르기 번호는 떼고, 식단이 등록되지 않은 날은 안내 문구를 보여 줘.
+- index.html 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘.
+
+──── 아래는 나이스 교육정보 개방 포털 문서에서 복사한 부분 ────
+[급식식단정보] 요청 주소: https://open.neis.go.kr/hub/mealServiceDietInfo
+요청변수: Type=json · ATPT_OFCDC_SC_CODE=B10(서울시교육청) · SD_SCHUL_CODE=7010073(당곡고등학교) ·
+  MMEAL_SC_CODE=2(중식) · MLSV_YMD(하루) 또는 MLSV_FROM_YMD, MLSV_TO_YMD(기간), 날짜는 하이픈 없는 여덟 자리
+응답 구조: mealServiceDietInfo의 두 번째 상자 안 row 목록에 날짜별로
+  MLSV_YMD(급식일) · DDISH_NM(메뉴 전체 - &lt;br/&gt;로 구분되고, 메뉴 뒤 괄호 숫자는 알레르기 번호) · CAL_INFO(칼로리)
+  ※ 조회 데이터가 없으면 mealServiceDietInfo가 없고 RESULT의 CODE가 INFO-200이다.
+  ※ 인증키가 없으면 한 번에 5건(5일치)까지만 온다.</pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;날짜별 우리 학교 급식&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    input { font-size: 16px; padding: 6px; }
+    .cal { font-size: 28px; font-weight: 700; margin: 12px 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;🍱 날짜별 우리 학교 급식&lt;/h1&gt;
+  &lt;label&gt;날짜를 고르세요 &lt;input type="date" id="day"&gt;&lt;/label&gt;
+  &lt;div id="result"&gt;&lt;/div&gt;
+
+  &lt;script&gt;
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+    const dayInput = document.getElementById("day");
+    const result = document.getElementById("result");
+
+    // 날짜의 기본값은 한국 시간 기준 오늘 (sv-SE 형식 = 2026-12-01)
+    dayInput.value = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+
+    async function show() {
+      const ymd = dayInput.value.replaceAll("-", "");   // 2026-12-01 → 20261201
+      result.textContent = "불러오는 중…";
+      const params = new URLSearchParams({
+        Type: "json",
+        ATPT_OFCDC_SC_CODE: "B10",   // 서울특별시교육청
+        SD_SCHUL_CODE: "7010073",    // 당곡고등학교
+        MMEAL_SC_CODE: "2",          // 중식
+        MLSV_YMD: ymd,
+      });
+      try {
+        const data = await (await fetch(NEIS + "?" + params)).json();
+        if (!data.mealServiceDietInfo) {
+          // 식단이 등록되지 않은 날은 RESULT의 CODE가 INFO-200이다
+          result.textContent = data.RESULT &amp;&amp; data.RESULT.CODE === "INFO-200"
+            ? "이날은 급식 정보가 없습니다." : "급식 조회에 실패했습니다.";
+          return;
+        }
+        const row = data.mealServiceDietInfo[1].row[0];
+        // 메뉴별로 나누고 알레르기 번호를 지운다
+        const dishes = row.DDISH_NM.split("&lt;br/&gt;").map(d =&gt; d.replace(/\s*\([0-9.\s]+\)/g, "").trim()).filter(d =&gt; d);
+        result.innerHTML = `&lt;div class="cal"&gt;칼로리 ${row.CAL_INFO}&lt;/div&gt;` +
+          `&lt;div class="cards"&gt;${dishes.map(d =&gt; `&lt;div class="card"&gt;${d}&lt;/div&gt;`).join("")}&lt;/div&gt;`;
+      } catch (error) {
+        result.textContent = "나이스에 연결하지 못했습니다. 잠시 뒤 다시 고릅니다.";
+      }
+    }
+
+    dayInput.addEventListener("change", show);   // 날짜를 바꾸면 다시 불러온다
+    show();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></details>
+<p>AI가 준 코드는 메모장을 새로 열어 붙여 넣고, <code>lunch-app</code> 폴더에 <code>date.html</code>로 저장합니다. 더블 클릭해 확인합니다.</p>
+<p class="ok">✓ 날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.</p><h2 id="s7">7. 자주 나온 메뉴</h2><div class="callout"><div class="h">자주 나온 반찬이 인기 반찬일까?</div>같은 기간 원본에서 한 메뉴를 직접 세어 보세요. 횟수가 일치해도 선호도를 알려면 어떤 자료가 더 필요할까요?</div>
+<div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 이번에는 ‘최근 4주(28일) 동안 자주 나온 메뉴’ 화면으로 바꿔 줘.
+- 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘.
+- 급식이 있었던 날이 며칠인지, 고른 메뉴가 며칠 나왔는지도 보여 줘.
+- 한 번에 5일치까지만 오니까 1주씩 나누어 받아 줘.
+- 이번에도 index.html 전체 코드를 한 번에 줘.</pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;최근 4주 동안 자주 나온 메뉴&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    .big { font-size: 32px; font-weight: 700; }
+    .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+    .bar .name { width: 150px; text-align: right; font-size: 14px; }
+    .bar .fill { background: #f28c8c; height: 18px; border-radius: 4px; }
+    select { font-size: 16px; padding: 4px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;🥇 최근 4주 동안 자주 나온 메뉴&lt;/h1&gt;
+  &lt;p&gt;급식이 있었던 날 &lt;span class="big" id="days"&gt;…&lt;/span&gt;&lt;/p&gt;
+  &lt;div id="chart"&gt;불러오는 중…&lt;/div&gt;
+  &lt;p&gt;&lt;select id="pick"&gt;&lt;/select&gt; &lt;span id="answer"&gt;&lt;/span&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    const NEIS = "https://open.neis.go.kr/hub/mealServiceDietInfo";
+    const ymd = date =&gt; date.toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).replaceAll("-", "");
+    const DAY = 24 * 60 * 60 * 1000;
+
+    // start~end 사이 급식을 { 날짜: [메뉴…] }로 돌려준다
+    async function getMeals(start, end) {
+      const params = new URLSearchParams({
+        Type: "json", ATPT_OFCDC_SC_CODE: "B10", SD_SCHUL_CODE: "7010073", MMEAL_SC_CODE: "2",
+        MLSV_FROM_YMD: start, MLSV_TO_YMD: end,
+      });
+      const data = await (await fetch(NEIS + "?" + params)).json();
+      const meals = {};
+      if (!data.mealServiceDietInfo) return meals;
+      for (const row of data.mealServiceDietInfo[1].row) {
+        meals[row.MLSV_YMD] = row.DDISH_NM.split("&lt;br/&gt;").map(d =&gt; d.replace(/\s*\([0-9.\s]+\)/g, "").trim()).filter(d =&gt; d);
+      }
+      return meals;
+    }
+
+    async function main() {
+      // 인증키 없이는 한 번에 5일치까지만 오므로 1주씩 4번 나누어 받는다
+      const meals = {};
+      for (let week = 0; week &lt; 4; week++) {
+        const end = new Date(Date.now() - 7 * week * DAY);
+        const start = new Date(end.getTime() - 6 * DAY);
+        Object.assign(meals, await getMeals(ymd(start), ymd(end)));
+      }
+      // 같은 날 같은 메뉴는 하루로 센다
+      const count = {};
+      for (const dishes of Object.values(meals)) {
+        for (const dish of new Set(dishes)) count[dish] = (count[dish] || 0) + 1;
+      }
+      document.getElementById("days").textContent = Object.keys(meals).length + "일";
+
+      // TOP 10 가로 막대그래프 (가장 많은 메뉴의 막대 길이를 300px로)
+      const top = Object.entries(count).sort((a, b) =&gt; b[1] - a[1]).slice(0, 10);
+      const max = top.length ? top[0][1] : 1;
+      document.getElementById("chart").innerHTML = top.map(([menu, n]) =&gt;
+        `&lt;div class="bar"&gt;&lt;span class="name"&gt;${menu}&lt;/span&gt;&lt;span class="fill" style="width:${n / max * 300}px"&gt;&lt;/span&gt;${n}일&lt;/div&gt;`).join("");
+
+      // 메뉴를 고르면 며칠 나왔는지 보여 준다
+      const pick = document.getElementById("pick");
+      pick.innerHTML = Object.keys(count).sort().map(m =&gt; `&lt;option&gt;${m}&lt;/option&gt;`).join("");
+      const answer = () =&gt; document.getElementById("answer").textContent = `최근 4주 중 ${count[pick.value]}일`;
+      pick.addEventListener("change", answer);
+      answer();
+    }
+    main();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></details>
+<p>이번에는 <code>often.html</code>로 저장하고 확인합니다. <code>date.html</code>과 <code>often.html</code>은 5차시에 하나로 합칩니다.</p>
+<p class="ok">✓ 최근 4주 동안 자주 나온 메뉴 TOP 10 막대그래프가 보입니다.</p><h2 id="s8">8. GitHub에 올려 공개하기</h2>
+<p>마음에 들면 <code>index.html</code>, <code>date.html</code>, <code>often.html</code> 세 파일을 <code>lunch-app</code> 저장소에 함께 끌어 올립니다. 2차시에 켠 Pages는 그대로라서 파일만 올리면 됩니다.</p>
+<div class="guide" id="upload"><details open><summary><span class="n">A</span>바꾼 파일 올리기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>GitHub에서 <code>lunch-app</code> 저장소를 열고 <b class="k">Add file</b>(창이 좁으면 <b class="k">+</b>) → <b class="k">Upload files</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="row"><b>lunch-app</b><span class="tag">Public</span><span style="margin-left:auto"><span class="hl" data-n="1" style="display:inline-block"><span class="btn ">Add file ▾</span></span></span><span class="btn green">Code ▾</span></div><div class="menu" style="margin:10px 0 0 auto;max-width:190px"><div class="muted">Create new file</div><div><b>⬆ Upload files</b></div></div><div class="file" style="margin-top:10px">📄 index.html</div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span>내 컴퓨터의 바꾼 파일을 상자 안으로 끌어 놓습니다. 같은 이름이면 새 파일로 바뀝니다.</p><p><span class="num">3</span>초록색 <b class="k">Commit changes</b>를 누릅니다.</p><p><span class="num">4</span>1~2분 뒤 내 앱 주소를 새로고침합니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/upload/main 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/upload/main</span></div><div class="screen"><span class="hl" data-n="2" style="display:block"><div class="drop"><div style="font-size:30px">📄</div><b>Drag files here to add them to your repository</b><div>Or <span class="lnk">choose your files</span></div></div></span><div style="margin-top:16px"><span class="hl" data-n="3" style="display:inline-block"><span class="btn green">Commit changes</span></span></div></div></figure></div></div></details></div>
+<p class="ok">✓ <code>…github.io/lunch-app/date.html</code>과 <code>…/often.html</code>이 열립니다.</p>
+  <section class="lab" id="record" data-unit="3">
+<h3>내가 남길 한 줄</h3>
+<label>직접 조회한 날짜와 결과는? 검색 실패와 미등록을 앱에서 어떻게 구별하겠어요?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
+<label>AI를 썼다면 도구 이름 · 주요 요청 · 반영한 부분 · 직접 고친 부분<textarea rows="2" autocomplete="off" placeholder="사용하지 않았다면 그 사실과 직접 한 일을 적으세요."></textarea></label>
+<p class="mini-note">이름, 연락처, 참가 코드는 쓰지 마세요. 입력은 전송하거나 자동 저장하지 않습니다. 이동하기 전에 내 기기에 내려받으세요.</p>
+<button type="button" id="saveNote">내 기록 내려받기</button> <span role="status"></span></section>
+<p class="mini-note"><a href="https://www.moe.go.kr/sn3hcv/doc.html?fn=f63e1c132ff43666cb02f3a7df5df1c8&amp;rs=/upload/synap/202612/" target="_blank" rel="noopener">학생용 가이드 ↗</a> 7~8, 17쪽 · <a href="guide.html">AI 사용 약속과 평가</a></p><h2>🎒 오늘의 체크</h2>
+  <ul class="checklist"><li>같은 날짜의 원본과 화면을 맞춰 보고 숫자가 뜻하는 바를 설명했습니다.</li><li>요청 주소를 브라우저로 열어 DDISH_NM을 찾았습니다.</li><li>내 앱에서 급식 JSON을 불러왔습니다.</li><li>날짜별 급식과 자주 나온 메뉴 화면을 내 컴퓨터에서 확인했습니다.</li><li>세 파일을 GitHub에 올려 공개했습니다.</li></ul>
+  <div class="pager">
+    <a class="prev" href="lesson02.html"><div class="dir">← 이전</div><div class="tt">2차시 · 말로 만드는 하트 투표 앱</div></a>
+    <a class="next" href="lesson04.html"><div class="dir">다음 →</div><div class="tt">4차시 · 하트 세 개면 세 명이 좋아한 걸까?</div></a>
+  </div>
+</main>
+</div>
+<footer class="foot">두근두근 급식실 · AI 리터러시</footer>
+<script>
+(function () {
+  var d = new Date(Date.now() + 9 * 3600000);
+  var k = d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
+  document.getElementById('neisLink').href = 'https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&ATPT_OFCDC_SC_CODE=B10&SD_SCHUL_CODE=7010073&MMEAL_SC_CODE=2&MLSV_YMD=' + k;
+})();
+</script>
+<script src="../assets/copy.js"></script>
+<script src="../assets/check.js"></script>
+<script src="literacy.js"></script>
+</body>
+</html>

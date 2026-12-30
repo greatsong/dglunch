@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차시 · 말로 만드는 하트 투표 앱 · 두근두근 급식실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="literacy.css">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">🍱</span> 두근두근 <span class="a">급식실</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">AI 리터러시</span>
+</div></div>
+<div class="wrap">
+<main>
+  <span class="eyebrow">공통 · 2차시 · 바이브 코딩</span>
+  <h1>말로 만드는 하트 투표 앱</h1>
+  <div class="under"></div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>버튼의 동작을 먼저 정하고, AI와 만든 앱에 공개해도 되는 그림을 붙입니다.</div>
+  <p class="mini-note">완성 예시: <a href="../samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (2차시 항목)</p>
+  <nav class="jump" aria-label="2차시 순서"><a href="#s1">1. 바이브 코딩</a><a href="#s2">2. 프롬프트 기본 포맷</a><a href="#s3">3. ① 하트 투표 앱 주문하기</a><a href="#s4">4. ② 내 앱 바꾸기</a><a href="#s5">5. ③ 메뉴 그림 더하기</a><a href="#s6">6. 인터넷에 공개하기</a><a href="#record">내 기록</a></nav>
+  <h2 id="s1">1. 바이브 코딩</h2><div class="callout"><div class="h">AI를 열기 전 2분</div>화면을 종이에 그립니다. 하트를 두 번 누르면 숫자가 어떻게 될까요? 내 생각을 먼저 적고, AI의 제안과 비교해 무엇을 바꿀지 스스로 결정합니다.</div>
+<p><b>바이브 코딩</b>은 사람이 말로 시키고 AI가 코드를 작성하는 방식입니다. 사람은 결과를 확인하고 다시 주문합니다.</p>
+<table class="daymap"><thead><tr><th>①</th><th>②</th><th>③</th></tr></thead><tbody><tr><td>주문하기</td><td>결과 확인하기</td><td>고쳐서 다시 주문하기</td></tr></tbody></table><h2 id="s2">2. 프롬프트 기본 포맷</h2><fieldset class="decide"><legend>이번 수업에서 AI에 맡길 수 있는 일은?</legend><button type="button" aria-pressed="false" data-why="우리 팀이 그린 시안을 바탕으로 허용된 부분만 구현해 봅니다. 코드 작성 자체가 평가 대상이라면 혼자 작성하세요.">시안을 코드로 옮기기</button><button type="button" aria-pressed="false" data-why="실제 친구의 경험이 필요합니다. AI에는 면담 질문을 다듬는 도움만 받으세요.">인터뷰 답 만들기</button><button type="button" aria-pressed="false" data-why="우리 팀의 결정과 근거는 직접 설명합니다. 판서와 발표는 AI를 닫고 합니다.">발표 대신 쓰기</button><output aria-live="polite">하나를 골라 이유를 확인하세요.</output></fieldset>
+<div class="codewrap code"><span class="label">프롬프트 포맷</span><button type="button" class="copy-btn">복사</button><pre>[역할] 너는 ~을 잘하는 도우미야.
+[맥락] 지금 상황·데이터는 ~야.
+[작업] ~를 만들어 줘.
+[제약] index.html 파일 하나로, 외부 라이브러리 없이 …
+[출력] 완성된 전체 코드를 한 번에 줘.</pre></div>
+<p>순서와 이름표를 꼭 지킬 필요는 없습니다. <b>무엇을 만드는지(맥락)</b>와 <b>지켜야 할 조건(제약)</b>을 빠짐없이 적으면 됩니다.</p><h2 id="s3">3. ① 하트 투표 앱 주문하기</h2>
+<div class="menu-today"><div class="when" id="menuWhen">오늘 메뉴를 불러오는 중입니다.</div><div class="menu-grid" id="menuGrid"></div></div>
+<p>수업에서 사용하는 AI에 새 대화를 열고 붙여 넣습니다. 메뉴는 오늘 메뉴로 자동으로 채워져 있습니다.</p>
+<div class="codewrap prompt"><span class="label">① 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt1"></pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre id="code1"></pre></div></details>
+<p class="mini-note">AI 답과 똑같지 않아도 됩니다. <code>```html</code>과 <code>```</code> 줄, 설명 글은 붙여 넣지 않습니다.</p>
+<p><b>바꾸는 파일은 <code>index.html</code> 하나뿐입니다.</b> AI가 <code>style.css</code>, <code>script.js</code> 같은 파일을 따로 주면 “index.html 하나에 모두 넣어서 다시 줘”라고 합니다.</p><h2 id="s4">4. ② 내 앱 바꾸기</h2>
+<p>앞으로 앱은 항상 이 순서로 고칩니다.</p>
+<div class="flow"><div class="fc "><div class="pic" aria-hidden="true">📝</div><div class="t">메모장</div><p>코드를 붙여 넣고 저장</p></div><div class="arr"><b>F5</b><span aria-hidden="true">➜</span></div><div class="fc "><div class="pic" aria-hidden="true">🖥️</div><div class="t">내 브라우저</div><p>새로고침해 확인, 고칠 곳은 다시 메모장에서</p></div><div class="arr"><b>마음에 들면</b><span aria-hidden="true">➜</span></div><div class="fc go"><div class="pic" aria-hidden="true">🌐</div><div class="t">GitHub</div><p>파일을 올려 모두에게 공개</p></div></div>
+<div class="guide"><details open><summary><span class="n">A</span>메모장에서 바꾸고 확인하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span><code>lunch-app</code> 폴더의 <code>index.html</code>에서 마우스 오른쪽 버튼 → <b class="k">연결 프로그램 → 메모장</b>을 누릅니다.</p><p><span class="num">2</span><b class="k">Ctrl+A</b>로 모두 선택하고, AI가 준 코드를 <b class="k">Ctrl+V</b>로 붙여 넣습니다.</p><p><span class="num">3</span><b class="k">Ctrl+S</b>로 저장합니다.</p></div><figure class="mock win note" aria-label="📝 index.html - 메모장 화면 예시"><div class="bar"><span class="ttl">📝 index.html - 메모장</span><span class="ctl">─ □ ✕</span></div><div class="screen"><div class="menubar">파일　편집　보기</div><span class="hl" data-n="2" style="display:block"><div class="editor">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+… AI가 준 코드 …
+&lt;/html&gt;</div></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">4</span><code>index.html</code>을 더블 클릭해 엽니다. 이미 열려 있으면 <b class="k">F5</b>로 새로고침합니다.</p><p class="mini-note">컴퓨터에 파일이 없으면 메모장을 새로 열어 붙여 넣고, <a href="lesson01.html#local">1차시처럼</a> <code>index.html</code>로 저장합니다.</p></div><figure class="mock " aria-label="파일 | C:/…/index.html 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="hl" data-n="4" style="display:inline-block">⟳</span><span class="url">파일 | C:/…/index.html</span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>오늘의 메뉴에 하트를 눌러 주세요.</p></div><div style="margin-top:8px"><span class="btn">비빔밥 ❤️ 3</span><span class="btn">미역국 ❤️ 1</span></div></div></figure></div></div></details></div>
+<p class="ok">✓ 내 컴퓨터의 브라우저에서 오늘 메뉴와 하트 버튼이 보이고, 버튼을 누르면 하트 수가 올라갑니다.</p>
+<p class="mini-note">화면이 비어 있거나 버튼이 움직이지 않으면 앱 화면에서 <b>F12</b>(크롬북은 <b>Ctrl+Shift+J</b>)를 눌러 <b>Console</b>의 빨간 오류 문구에서 주소와 개인 정보를 뺀 뒤 같은 AI 대화에 붙여 넣고 고쳐 달라고 합니다.</p><h2 id="s5">5. ③ 메뉴 그림 더하기</h2><fieldset class="decide"><legend>인터넷에 공개할 메뉴 그림을 어떻게 고를까요?</legend><button type="button" aria-pressed="false" data-why="출처 링크만으로 공개 이용이 허락되지는 않아요. 이용 조건과 사진 속 인물의 허락도 확인하세요.">검색 첫 사진</button><button type="button" aria-pressed="false" data-why="좋아요. 직접 그린 그림이라고 표시하세요. 다른 사람의 그림이나 얼굴을 넣을 때는 허락을 확인합니다.">직접 그린 반찬 그림</button><button type="button" aria-pressed="false" data-why="도구의 이용 조건을 확인하고 “AI가 생성한 예시”로 표시하세요. 실제 급식 사진과 혼동되지 않아야 합니다.">AI로 만든 예시</button><output aria-live="polite">하나를 골라 이유를 확인하세요.</output></fieldset>
+<div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre id="prompt2"></pre></div>
+<details class="sample"><summary>② AI가 준 코드 (예시)</summary><div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre id="code2"></pre></div></details>
+<p>같은 방법으로 메모장에서 코드를 바꿔 저장하고 새로고침합니다.</p>
+<p class="ok">✓ 메뉴 이름 옆에 그림이 보입니다.</p><h2 id="s6">6. 인터넷에 공개하기</h2>
+<p>화면이 마음에 들면 공개합니다. 이렇게 인터넷에 공개하는 일을 <b>배포</b>라고 합니다. GitHub에 로그인하고 시작합니다. 아직 가입하지 않았으면 <a href="lesson01.html#account">1차시 5절</a>을 먼저 합니다.</p>
+<p class="mini-note">저장소와 앱은 누구나 볼 수 있습니다. 이름, 학번, 비밀번호는 코드에 적지 않습니다.</p>
+<div class="flow"><div class="fc "><div class="pic" aria-hidden="true">📁</div><div class="t">내 컴퓨터</div><p><code>index.html</code><br>나만 볼 수 있어요</p></div><div class="arr"><b>올리기</b><span aria-hidden="true">➜</span></div><div class="fc "><div class="pic" aria-hidden="true">🗄️</div><div class="t">GitHub 저장소</div><p><code>lunch-app</code><br>파일을 보관해요</p></div><div class="arr"><b>Pages 켜기</b><span aria-hidden="true">➜</span></div><div class="fc go"><div class="pic" aria-hidden="true">🌐</div><div class="t">인터넷 주소</div><p><code>…github.io/lunch-app/</code><br>누구나 볼 수 있어요</p></div></div>
+<nav class="jump" aria-label="공개 단계"><a href="#d1">B 저장소 만들기</a><a href="#d2">C 파일 올리기</a><a href="#d3">D Pages 켜기</a><a href="#d4">E 주소 열기</a></nav>
+<div class="guide"><details id="d1" open><summary><span class="n">B</span>저장소 만들기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span><a href="https://github.com/new" target="_blank" rel="noopener">github.com/new ↗</a>를 엽니다. <b class="k">Repository name</b>에 <code>lunch-app</code>을 적습니다.</p><p><span class="num">2</span><b class="k">Public</b>인지 봅니다. 나머지는 그대로 둡니다.</p><p><span class="num">3</span>맨 아래 <b class="k">Create repository</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/new 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/new</span></div><div class="screen"><div class="h">Create a new repository</div><div class="row" style="align-items:flex-end"><div class="f" style="margin:0"><label>Owner</label><div class="box">dg-lunch-0123 ▾</div></div><span style="font-size:22px">/</span><span class="hl" data-n="1" style="display:inline-block"><div class="f" style="margin:0"><label>Repository name</label><div class="box">lunch-app</div></div></span></div><div class="set"><b>Choose visibility</b><span class="hl" data-n="2" style="display:inline-block"><span class="btn ">Public ▾</span></span></div><div style="text-align:right"><span class="hl" data-n="3" style="display:inline-block"><span class="btn green">Create repository</span></span></div></div></figure></div></div></details><details id="d2" open><summary><span class="n">C</span>index.html 올리기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>새 저장소 화면에서 <b class="k">uploading an existing file</b>을 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app</span></div><div class="screen"><div class="h">Quick setup</div><p class="muted" style="font-size:14px">Get started by creating a new file or <span class="hl" data-n="1" style="display:inline-block"><span class="lnk">uploading an existing file</span></span>.</p></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span><code>lunch-app</code> 폴더의 <code>index.html</code>을 상자 안으로 끌어 놓습니다.</p><p><span class="num">3</span>상자 아래에 <code>index.html</code>이 나타나면 초록색 <b class="k">Commit changes</b>를 누릅니다. 커밋은 ‘저장소에 저장하기’라는 뜻입니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/upload 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/upload</span></div><div class="screen"><span class="hl" data-n="2" style="display:block"><div class="drop"><div style="font-size:30px">📄</div><b>Drag files here to add them to your repository</b><div>Or <span class="lnk">choose your files</span></div></div></span><div class="file" style="margin:12px 0">📄 index.html</div><span class="hl" data-n="3" style="display:inline-block"><span class="btn green">Commit changes</span></span></div></figure></div></div></details><details id="d3" open><summary><span class="n">D</span>GitHub Pages 켜기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>저장소 위쪽의 <b class="k">Settings</b>를 누릅니다. 안 보이면 <b class="k">More</b> 안에 있습니다.</p><p><span class="num">2</span>왼쪽 목록에서 <b class="k">Pages</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/settings 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/settings</span></div><div class="screen"><div class="row"><span class="muted">Code</span><span class="muted">Issues</span><span class="muted">Pull requests</span><span class="hl" data-n="1" style="display:inline-block"><span class="btn ">⚙ Settings</span></span></div><div class="menu" style="margin-top:14px"><div class="muted">General</div><div class="muted">Collaborators</div><div class="muted">⋮</div><span class="hl" data-n="2" style="display:inline-block"><div><b>Pages</b></div></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">3</span><b class="k">Branch</b>의 <b class="k">None</b>을 눌러 <code>main</code>으로 바꿉니다. 옆 칸은 <code>/ (root)</code> 그대로 둡니다.</p><p><span class="num">4</span><b class="k">Save</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/settings/pages 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/settings/pages</span></div><div class="screen"><div class="h">GitHub Pages</div><div class="f"><label>Source</label><div class="box">Deploy from a branch ▾</div></div><div class="f" style="margin:0"><label>Branch</label></div><div class="row" style="gap:18px"><span class="hl" data-n="3" style="display:inline-block"><span class="btn ">main ▾</span></span><span class="btn">/ (root) ▾</span><span class="hl" data-n="4" style="display:inline-block"><span class="btn ">Save</span></span></div></div></figure></div></div></details><details id="d4" open><summary><span class="n">E</span>내 앱 주소 열기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>1~2분 기다렸다가 Pages 화면을 새로고침합니다. <b class="k">Your site is live at</b>이 나오면 <b class="k">Visit site</b>를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/dg-lunch-0123/lunch-app/settings/pages 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/dg-lunch-0123/lunch-app/settings/pages</span></div><div class="screen"><div class="live"><b>Your site is live at</b> <span class="lnk">https://dg-lunch-0123.github.io/lunch-app/</span><br><span class="hl" data-n="1" style="display:inline-block"><span class="btn ">↗ Visit site</span></span></div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span>이제 휴대폰으로도, 친구도 이 주소로 볼 수 있습니다.</p><p class="mini-note">404가 나오면 1~2분 더 기다립니다. 그래도 같으면 저장소 첫 화면의 파일 이름이 정확히 <code>index.html</code>인지 봅니다.</p></div><figure class="mock " aria-label="dg-lunch-0123.github.io/lunch-app/ 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url"><span class="hl" data-n="2" style="display:inline-block"><span>dg-lunch-0123.github.io/lunch-app/</span></span></span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>오늘의 메뉴에 하트를 눌러 주세요.</p></div><div style="margin-top:8px"><span class="btn">비빔밥 ❤️ 3</span><span class="btn">미역국 ❤️ 1</span></div></div></figure></div></div></details></div>
+<p class="ok">✓ <code>…github.io/lunch-app/</code> 주소에 메뉴 그림과 하트 버튼이 보입니다. 이 주소를 클래스룸 댓글로 냅니다.</p>
+  <section class="lab" id="record" data-unit="2">
+<h3>내가 남길 한 줄</h3>
+<label>어떤 도구에 무엇을 부탁했나요? AI 제안 중 채택하거나 바꾼 부분과 이유를 쓰세요.<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
+<label>AI를 썼다면 도구 이름 · 주요 요청 · 반영한 부분 · 직접 고친 부분<textarea rows="2" autocomplete="off" placeholder="사용하지 않았다면 그 사실과 직접 한 일을 적으세요."></textarea></label>
+<p class="mini-note">이름, 연락처, 참가 코드는 쓰지 마세요. 입력은 전송하거나 자동 저장하지 않습니다. 이동하기 전에 내 기기에 내려받으세요.</p>
+<button type="button" id="saveNote">내 기록 내려받기</button> <span role="status"></span></section>
+<p class="mini-note"><a href="https://www.moe.go.kr/sn3hcv/doc.html?fn=f63e1c132ff43666cb02f3a7df5df1c8&amp;rs=/upload/synap/202612/" target="_blank" rel="noopener">학생용 가이드 ↗</a> 10~11, 16, 22~23쪽 · <a href="guide.html">AI 사용 약속과 평가</a></p><h2>🎒 오늘의 체크</h2>
+  <ul class="checklist"><li>내가 정한 동작을 시험하고 그림의 출처와 이용 조건을 확인했습니다.</li><li>프롬프트에 맥락과 제약을 넣어 주문했습니다.</li><li>AI가 준 코드로 내 앱을 바꾸고 내 컴퓨터에서 확인했습니다.</li><li>메뉴 그림을 더한 앱을 GitHub Pages로 공개했습니다.</li></ul>
+  <div class="pager">
+    <a class="prev" href="lesson01.html"><div class="dir">← 이전</div><div class="tt">1차시 · AI는 오늘 우리 학교 급식을 알까?</div></a>
+    <a class="next" href="lesson03.html"><div class="dir">다음 →</div><div class="tt">3차시 · 나이스에서 급식표를 직접 가져오자</div></a>
+  </div>
+</main>
+</div>
+<footer class="foot">두근두근 급식실 · AI 리터러시</footer>
+<script src="https://greatsong.github.io/screens/meal-dishes.js?v=20261201d"></script>
+<script src="https://greatsong.github.io/screens/meal-icons.js?v=20261201d"></script>
+<script src="lesson02.js"></script>
+<script src="../assets/copy.js"></script>
+<script src="../assets/check.js"></script>
+<script src="literacy.js"></script>
+</body>
+</html>

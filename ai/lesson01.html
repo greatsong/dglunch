@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1차시 · AI는 오늘 우리 학교 급식을 알까? · 두근두근 급식실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="literacy.css">
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="index.html"><span class="chick">🍱</span> 두근두근 <span class="a">급식실</span></a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">← 목차</a>
+  <span class="badge">AI 리터러시</span>
+</div></div>
+
+<div class="wrap">
+<main>
+  <span class="eyebrow">공통 · 1차시 · 문제 발견과 정의</span>
+  <h1>AI는 오늘 우리 학교 급식을 알까?</h1>
+  <div class="under"></div>
+
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>두 AI의 답을 원문과 대조하고, 우리 학교 하트 투표에서 질문을 찾습니다.</div>
+
+  <p class="mini-note">완성 예시: <a href="../samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 1차시)</p>
+  <nav class="jump" aria-label="1차시 순서">
+    <a href="#compare">AI 급식 실험</a><a href="#vote">1. 하트 보내기</a><a href="#problem">2. 급식 데이터</a><a href="#define">3. 질문 공유</a><a href="#local">4. 내 컴퓨터에서 만들기</a><a href="#account">5. GitHub 가입</a><a href="#submit">6. 제출과 숙제</a>
+  <a href="#record">내 기록</a></nav><h2 id="compare">첫 질문 · 오늘 급식은 뭘까?</h2>
+<p>먼저 어제 본 급식표나 기억나는 메뉴를 한 가지 적어 보세요. <a href="guide.html">AI 사용 약속</a>을 확인하고, 허용된 도구에 아래 질문만 해 봅니다. 계정 없이도 아래 실험에 참여할 수 있어요.</p>
+<div class="codewrap prompt"><span class="label">첫 질문</span><pre>오늘 당곡고등학교 급식 메뉴를 알려 줘.</pre></div>
+<h3>2026년 12월 30일에 같은 질문을 했습니다</h3>
+<p class="mini-note">ChatGPT 비로그인 웹과 Gemini 임시 채팅에서 한 번씩 받은 답의 요약입니다. 두 서비스는 웹 출처를 표시했습니다. 나이스 API를 직접 호출했는지는 알 수 없습니다.</p>
+<div class="board"><div><b>ChatGPT</b><p>후리가케밥(소), 미니 온메밀, 꼬들단무지무침, 떡볶이(부찬), 고구마튀김, 배추김치, 녹차아이스크림<br><b>836.7 kcal</b><br><a href="https://donghwa.hs.kr/bbs/board.php?bo_table=gup_01&amp;wr_id=3115" target="_blank" rel="noopener">답변 속 급식 사진의 출처 ↗</a></p></div><div><b>Gemini</b><p>공개 검색에서 그날 메뉴를 찾지 못했습니다. 겨울방학이거나 자료가 등록되지 않았을 수 있다고 했습니다.<br>교육청 B10 · 학교 7010073</p></div></div>
+<p>메뉴, 열량, 사진을 나눠 판단하세요. 사진 게시물의 학교와 날짜를 확인하고 <a href="https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&amp;ATPT_OFCDC_SC_CODE=B10&amp;SD_SCHUL_CODE=7010073&amp;MMEAL_SC_CODE=2&amp;MLSV_YMD=20261230" target="_blank" rel="noopener">같은 날의 나이스 원문 ↗</a>에서 <code>DDISH_NM</code>과 <code>CAL_INFO</code>를 찾아봅니다.</p><fieldset class="decide"><legend>앱에 어떤 내용을 올리겠어요?</legend><button type="button" aria-pressed="false" data-why="사진 게시물의 학교 이름과 날짜를 다시 보세요. 음식이 비슷해도 같은 날의 식판일까요?">사진까지 모두</button><button type="button" aria-pressed="false" data-why="메뉴 7개는 일치합니다. 사진과 열량까지 믿을 수 있는지는 별도로 판단해야 합니다.">원문과 맞는 메뉴만</button><button type="button" aria-pressed="false" data-why="검색으로 찾지 못했어도 공식 원문에는 식단이 있습니다. 학교가 급식을 하지 않았다는 뜻일까요?">급식이 없다고 표시</button><output aria-live="polite">하나를 골라 이유를 확인하세요.</output></fieldset><details class="glossary"><summary>직접 대조한 결과 펼치기</summary><div class="answer"><p>나이스에는 메뉴 7개와 <b>836.0 kcal</b>가 있었습니다. 사진은 <b>2024년 8월 28일 동화고</b> 게시물입니다. 사진의 쿨피스는 당곡고 메뉴에 없었습니다. 수치 차이의 원인은 확인하지 못했습니다.</p>
+<p>‘내일’로 바꾸자 두 서비스 모두 메뉴를 확인하지 못했습니다. <a href="https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&amp;ATPT_OFCDC_SC_CODE=B10&amp;SD_SCHUL_CODE=7010073&amp;MMEAL_SC_CODE=2&amp;MLSV_YMD=20261231" target="_blank" rel="noopener">12월 31일 나이스 응답 ↗</a>은 INFO-200이었어요. 데이터가 없다는 사실만으로 급식 미운영을 단정할 수 있을까요?</p></div></details><div class="callout"><div class="h">생성, 검색, 조회는 어떻게 다를까?</div>언어 모델은 배운 패턴으로 다음에 올 말 조각을 예측합니다. 그럴듯한 오류도 생깁니다. 검색은 관련 문서를 찾고, 급식 API는 학교와 날짜 등 지정한 조건의 기록을 돌려줍니다. 검색한 답도 링크를 직접 열어 확인하세요.</div>
+
+  <!-- 1 -->
+  <h2 id="vote">1. 좋아하는 메뉴에 하트 보내기</h2>
+  <p>휴대폰으로 열고 좋아하는 메뉴에 하트를 누릅니다. 앞의 스탠바이미 화면에서 하트가 올라가는지 봅니다.</p>
+  <div class="vote-links">
+    <div class="vote-card">
+      <a class="big" href="https://greatsong.github.io/screens/vote.html?view=today" target="_blank" rel="noopener">오늘 메뉴 투표 ↗</a>
+      <div class="qr" data-qr="https://greatsong.github.io/screens/vote.html?view=today"></div>
+      <div class="url">greatsong.github.io/screens/vote.html?view=today</div>
+    </div>
+    <div class="vote-card">
+      <a class="big" href="https://greatsong.github.io/screens/vote.html?view=week" target="_blank" rel="noopener">이번 주 메뉴 투표 ↗</a>
+      <div class="qr" data-qr="https://greatsong.github.io/screens/vote.html?view=week"></div>
+      <div class="url">greatsong.github.io/screens/vote.html?view=week</div>
+    </div>
+  </div>
+  <p class="ok">✓ 내가 누른 메뉴의 하트 수가 화면에서 1 올라갑니다. 스탠바이미에는 몇 초 뒤에 반영됩니다.</p>
+  <p class="mini-note">이름과 연락처는 받지 않습니다. 같은 휴대폰으로는 같은 날 같은 메뉴에 한 번만 누를 수 있습니다.</p>
+
+  <!-- 2 -->
+  <h2 id="problem">2. 급식 데이터 살펴보기</h2>
+  <ol>
+    <li><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?page=1&amp;rows=10&amp;sortColumn=&amp;sortDirection=&amp;infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">나이스 교육정보 개방 포털 · 급식식단정보 ↗</a>를 열어 어떤 항목이 있는지 봅니다.</li>
+    <li><a id="weekLink" href="#" target="_blank" rel="noopener">당곡고 이번 주 급식 데이터 ↗</a>를 엽니다.</li>
+    <li>날짜(<code>MLSV_YMD</code>), 메뉴(<code>DDISH_NM</code>), 칼로리(<code>CAL_INFO</code>)를 찾아봅니다.</li>
+  </ol>
+  <p class="ok">✓ 이번 주 당곡고 점심 메뉴와 칼로리를 데이터에서 찾았습니다.</p>
+
+  <!-- 3 -->
+  <h2 id="define">3. 질문 만들어 공유하기</h2>
+  <div class="ask">“이 데이터가 있다면<br>우리가 어떤 문제를 해결할 수 있을까?”</div>
+  <p>하트 데이터와 급식 데이터를 떠올리며, 급식 데이터에 대한 내 질문 한 문장을 구글 클래스룸 댓글로 올립니다.</p>
+  <p class="ok">✓ 댓글에 내 질문 한 문장이 있습니다.</p>
+
+  <!-- 4 -->
+  <h2 id="local">4. 내 컴퓨터에서 첫 화면 만들기</h2>
+  <p><b>HTML</b>은 웹 화면을 만드는 글입니다. <code>&lt;h1&gt;</code>은 큰 제목, <code>&lt;p&gt;</code>는 문단이라는 표시이고, 브라우저가 이 표시를 읽어 화면으로 보여 줍니다. 글이라서 메모장으로도 쓸 수 있습니다.</p>
+  <div class="pair"><figure class="mock win note" aria-label="📝 HTML 코드 화면 예시"><div class="bar"><span class="ttl">📝 HTML 코드</span><span class="ctl">─ □ ✕</span></div><div class="screen"><div class="menubar">파일　편집　보기</div><div class="editor"><span class="c1">&lt;h1&gt;두근두근 급식실&lt;/h1&gt;</span>
+<span class="c2">&lt;p&gt;오늘 우리 학교 점심&lt;/p&gt;</span></div></div></figure><div class="arr"><b>브라우저가 읽으면</b><span aria-hidden="true">➜</span></div><figure class="mock " aria-label="화면 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">화면</span></div><div class="screen"><div class="app"><h1><span class="c1">두근두근 급식실</span></h1><p><span class="c2">오늘 우리 학교 점심</span></p></div></div></figure></div>
+  <p>아래 코드를 메모장에 붙여 넣고 <code>index.html</code>로 저장합니다.</p>
+  <div class="codewrap code"><span class="label">index.html</span><button type="button" class="copy-btn">복사</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;두근두근 급식실&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
+  &lt;p&gt;오늘 우리 학교 점심&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  <div class="guide"><details open><summary><span class="n">A</span>메모장에 붙여 넣고 index.html로 저장하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>바탕 화면에서 마우스 오른쪽 버튼 → <b class="k">새로 만들기 → 폴더</b>를 누르고, 이름을 <code>lunch-app</code>으로 적습니다.</p><p><span class="num">2</span><b class="k">시작</b>에서 <b class="k">메모장</b>을 찾아 엽니다.</p><p><span class="num">3</span>위 상자의 코드를 복사해 붙여 넣습니다(<b class="k">Ctrl+V</b>).</p></div><figure class="mock win note" aria-label="📝 제목 없음 - 메모장 화면 예시"><div class="bar"><span class="ttl">📝 제목 없음 - 메모장</span><span class="ctl">─ □ ✕</span></div><div class="screen"><div class="menubar">파일　편집　보기</div><span class="hl" data-n="3" style="display:block"><div class="editor">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+…
+  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
+  &lt;p&gt;오늘 우리 학교 점심&lt;/p&gt;
+…</div></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">4</span><b class="k">파일 → 다른 이름으로 저장</b>을 누르고 <code>lunch-app</code> 폴더를 엽니다.</p><p><span class="num">5</span><b class="k">파일 형식</b>을 <b class="k">모든 파일</b>로 바꿉니다.</p><p><span class="num">6</span><b class="k">파일 이름</b>에 <code>index.html</code>을 적습니다.</p><p><span class="num">7</span><b class="k">인코딩</b>이 <b class="k">UTF-8</b>인지 보고 <b class="k">저장</b>을 누릅니다.</p></div><figure class="mock win " aria-label="다른 이름으로 저장 화면 예시"><div class="bar"><span class="ttl">다른 이름으로 저장</span><span class="ctl">─ □ ✕</span></div><div class="screen"><div class="path">바탕 화면 › <span class="hl" data-n="4" style="display:inline-block">lunch-app</span></div><div class="sv"><label>파일 이름</label><span class="hl" data-n="6" style="display:block"><div class="box">index.html</div></span><label>파일 형식</label><span class="hl" data-n="5" style="display:block"><div class="box">모든 파일 (*.*) ▾</div></span><label>인코딩</label><span class="hl" data-n="7" style="display:block"><div class="box">UTF-8 ▾</div></span></div><div style="text-align:right;margin-top:12px"><span class="btn blue">저장</span><span class="btn ">취소</span></div></div></figure></div></div></details><details open><summary><span class="n">B</span>내 컴퓨터에서 열기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span><code>lunch-app</code> 폴더의 <code>index.html</code>을 더블 클릭합니다.</p></div><figure class="mock win " aria-label="📁 lunch-app 화면 예시"><div class="bar"><span class="ttl">📁 lunch-app</span><span class="ctl">─ □ ✕</span></div><div class="screen"><span class="hl" data-n="1" style="display:inline-block"><div class="ico">🌐<span>index.html</span></div></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">2</span>브라우저에 내 화면이 열립니다. 주소창에는 내 컴퓨터 속 파일 위치가 보입니다. 아직 나만 볼 수 있습니다.</p></div><figure class="mock " aria-label="파일 | C:/…/index.html 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url"><span class="hl" data-n="2" style="display:inline-block"><span>파일 | C:/…/index.html</span></span></span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>오늘 우리 학교 점심</p></div></div></figure></div></div></details><details open><summary><span class="n">C</span>고치고 새로고침하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>메모장에서 <code>오늘 우리 학교 점심</code>을 내가 쓰고 싶은 문장으로 바꿉니다. <code>&lt;p&gt;</code>와 <code>&lt;/p&gt;</code>는 그대로 둡니다.</p><p><span class="num">2</span><b class="k">Ctrl+S</b>로 저장합니다.</p></div><figure class="mock win note" aria-label="📝 index.html - 메모장 화면 예시"><div class="bar"><span class="ttl">📝 index.html - 메모장</span><span class="ctl">─ □ ✕</span></div><div class="screen"><div class="menubar">파일　편집　보기</div><div class="editor">…
+  &lt;h1&gt;두근두근 급식실&lt;/h1&gt;
+  &lt;p&gt;<span class="hl" data-n="1" style="display:inline-block"><b>내가 좋아하는 메뉴는 떡볶이</b></span>&lt;/p&gt;
+…</div></div></figure></div><div class="gstep"><div class="say"><p><span class="num">3</span>브라우저에서 <b class="k">새로고침</b>(<b class="k">F5</b>)을 누릅니다.</p><p class="mini-note">메모장을 닫았다면 <code>index.html</code>에서 마우스 오른쪽 버튼 → <b>연결 프로그램 → 메모장</b>으로 다시 엽니다.</p></div><figure class="mock " aria-label="파일 | C:/…/index.html 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="hl" data-n="3" style="display:inline-block">⟳</span><span class="url">파일 | C:/…/index.html</span></div><div class="screen"><div class="app"><h1>두근두근 급식실</h1><p>내가 좋아하는 메뉴는 떡볶이</p></div></div></figure></div></div></details></div>
+  <p class="ok">✓ 내가 바꾼 문장이 브라우저에 보입니다.</p>
+  <details class="sample"><summary>막히면</summary>
+    <ul>
+      <li><b>더블 클릭했더니 메모장이 열려요.</b> 이름이 <code>index.html.txt</code>로 저장된 것입니다. A의 5번처럼 파일 형식을 <b>모든 파일</b>로 바꿔 다시 저장합니다.</li>
+      <li><b>글자가 깨져요.</b> 인코딩을 <b>UTF-8</b>로 바꿔 다시 저장합니다.</li>
+      <li><b>고쳤는데 그대로예요.</b> 메모장에서 <b>Ctrl+S</b>를 누른 뒤 새로고침합니다.</li>
+      <li><b>크롬북이에요.</b> 메모장 대신 <b>텍스트</b> 앱을 쓰고, 파일 앱에서 <code>index.html</code>을 더블 클릭합니다.</li>
+    </ul>
+  </details>
+
+  <!-- 5 -->
+  <h2 id="account">5. GitHub 가입하기</h2><div class="callout"><div class="h">가입 조건을 확인하세요</div>선생님이 안내한 계정과 이용 조건을 확인합니다. 가입할 수 없다면 개인 계정을 새로 만들 필요 없이 로컬 파일로 진행하고 제출 방법을 선생님과 정합니다.</div>
+  <p>오늘 수업의 마무리입니다. 지금 화면은 내 컴퓨터에서만 열립니다. 다른 사람도 보게 하려면 파일을 인터넷에 올려야 합니다. <b>GitHub</b>는 파일을 올려 두는 곳이고, <b>GitHub Pages</b>는 그 파일을 인터넷 주소로 열어 주는 기능입니다.</p>
+  <p class="ok">✓ GitHub 오른쪽 위 프로필 메뉴에 내 Username이 보입니다.</p>
+  <div class="guide"><details open><summary><span class="n">D</span>GitHub 가입하기</summary><div class="gbody"><div class="gstep"><div class="say"><p><span class="num">1</span>새 탭에서 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>을 엽니다.</p><p><span class="num">2</span><b class="k">Email</b>에 지금 열어 볼 수 있는 메일 주소를 적습니다.</p><p><span class="num">3</span><b class="k">Password</b>에 비밀번호를 적습니다.</p><p><span class="num">4</span><b class="k">Username</b>에 영어로 된 내 사용자 이름을 적습니다. 학번과 실명은 넣지 않습니다.</p><p><span class="num">5</span><b class="k">Continue</b>(또는 <b class="k">Create account</b>)를 누릅니다.</p></div><figure class="mock gh" aria-label="github.com/signup 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/signup</span></div><div class="screen"><div class="h">Sign up to GitHub</div><div class="f"><label>Email</label><span class="hl" data-n="2" style="display:inline-block"><div class="box">내메일@gmail.com</div></span></div><div class="f"><label>Password</label><span class="hl" data-n="3" style="display:inline-block"><div class="box">••••••••</div></span></div><div class="f"><label>Username</label><span class="hl" data-n="4" style="display:inline-block"><div class="box">dg-lunch-0123</div></span></div><span class="hl" data-n="5" style="display:inline-block"><span class="btn dark">Continue ›</span></span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">6</span>본인 확인 퍼즐이 나오면 화면 안내대로 풉니다.</p><p><span class="num">7</span>메일함에서 GitHub가 보낸 메일을 열고, <b class="k">인증 코드</b>를 가입 화면에 입력합니다.</p><p class="mini-note">메일이 없으면 스팸함을 보고, 다시 보냈다면 가장 최근 메일을 엽니다.</p></div><figure class="mock gh" aria-label="github.com/account_verifications 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/account_verifications</span></div><div class="screen"><div class="h">Confirm your email address</div><p class="muted">We sent a code to 내메일@gmail.com</p><div class="f"><label>Enter code</label><span class="hl" data-n="7" style="display:inline-block"><div class="box">1 2 3 4 5 6 7 8</div></span></div><span class="btn dark">Continue</span></div></figure></div><div class="gstep"><div class="say"><p><span class="num">8</span>가입이 끝나면 오른쪽 위 동그란 프로필 그림을 누릅니다.</p><p><span class="num">9</span>맨 위에 보이는 <b class="k">내 Username</b>을 복사해 둡니다. 과제 댓글로 내고, 2차시에 앱을 공개할 때 다시 사용합니다.</p></div><figure class="mock gh" aria-label="github.com 화면 예시"><div class="bar"><i></i><i></i><i></i><span class="url">github.com</span></div><div class="screen"><div class="row" style="justify-content:flex-end"><span class="hl" data-n="8" style="display:inline-block"><span class="tag">👤</span></span></div><div class="menu" style="margin-left:auto"><span class="hl" data-n="9" style="display:inline-block"><div><b>dg-lunch-0123</b></div></span><div class="muted">Your profile</div><div class="muted">Your repositories</div><div class="muted">Sign out</div></div></div></figure></div></div></details></div>
+
+  <!-- 6 -->
+  <h2 id="submit">6. 제출과 숙제</h2>
+  <p>내 GitHub Username을 구글 클래스룸 과제에 댓글로 답니다. 가입하지 않는 경우에는 로컬 화면을 보여 줍니다.</p>
+  <p class="ok">✓ 댓글에 내 GitHub Username이 있습니다.</p>
+  <p class="mini-note">2차시에 하트 투표 앱을 만들어 인터넷에 공개합니다. 그때 GitHub 계정이 필요합니다.</p>
+
+  <section class="lab" id="record" data-unit="1">
+<h3>내가 남길 한 줄</h3>
+<label>AI의 답 중 믿기로 한 부분과 보류한 부분은? 어떤 자료를 직접 봤나요?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
+<label>AI를 썼다면 도구 이름 · 주요 요청 · 반영한 부분 · 직접 고친 부분<textarea rows="2" autocomplete="off" placeholder="사용하지 않았다면 그 사실과 직접 한 일을 적으세요."></textarea></label>
+<p class="mini-note">이름, 연락처, 참가 코드는 쓰지 마세요. 입력은 전송하거나 자동 저장하지 않습니다. 이동하기 전에 내 기기에 내려받으세요.</p>
+<button type="button" id="saveNote">내 기록 내려받기</button> <span role="status"></span></section>
+<p class="mini-note"><a href="https://www.moe.go.kr/sn3hcv/doc.html?fn=f63e1c132ff43666cb02f3a7df5df1c8&amp;rs=/upload/synap/202612/" target="_blank" rel="noopener">학생용 가이드 ↗</a> 6~10, 17쪽 · <a href="guide.html">AI 사용 약속과 평가</a></p><h2>🎒 오늘의 체크</h2>
+  <ul class="checklist"><li>메뉴, 열량, 사진의 출처를 각각 확인했습니다.</li>
+    <li>좋아하는 메뉴에 하트를 보냈습니다.</li>
+    <li>내 질문을 클래스룸 댓글로 달았습니다.</li>
+    <li><code>index.html</code>을 고쳐 내 컴퓨터에서 확인했습니다.</li>
+    <li>Username을 제출하거나 로컬 화면을 보여 주었습니다.</li>
+  </ul>
+
+  <div class="pager">
+    <a class="prev" href="index.html"><div class="dir">← 이전</div><div class="tt">목차</div></a>
+    <a class="next" href="lesson02.html"><div class="dir">다음 →</div><div class="tt">2차시 · 말로 만드는 하트 투표 앱</div></a>
+  </div>
+</main>
+</div>
+<footer class="foot">두근두근 급식실 · AI 리터러시</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../assets/lesson01.js"></script>
+<script src="../assets/copy.js"></script>
+<script src="../assets/check.js"></script>
+<script src="literacy.js"></script>
+</body>
+</html>

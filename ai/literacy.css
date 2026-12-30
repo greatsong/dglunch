@@ -1,0 +1,55 @@
+/* Common layout and lesson elements come from the original book. */
+main { overflow-wrap:anywhere; word-break:keep-all }
+[id] { scroll-margin-top:76px }
+.cover,.unit {display:flex;align-items:center;gap:18px}
+.cover {justify-content:space-between}
+.cover img {object-fit:contain;max-width:29%;height:auto}
+.cover .lead {margin:0}
+.opener,.lab {background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:22px 0}
+.opener {border:2px solid #ffd766}
+.opener b {font-size:1.22rem}
+.opener p {margin:4px 0 14px}
+.go,.lab button,.decide button {font:inherit;font-weight:800;font-size:.94rem;display:inline-block;background:var(--gold);color:var(--text);padding:9px 16px;border:1px solid #dfa000;border-radius:10px;cursor:pointer;text-decoration:none}
+.go:hover,.lab button:hover {background:#ffd766}
+.steps {font-size:.9rem;color:var(--text-soft)}
+.unit {text-decoration:none;background:var(--card);padding:14px 16px;border-radius:12px;border:1px solid var(--border);margin:10px 0;color:var(--text)}
+.unit:hover,.jump a:hover {border-color:var(--accent);background:#ffefbe}
+.unit span {color:#915600;flex:0 0 54px;font-size:.94rem;font-weight:800}
+.unit small {display:block;font-size:.9rem;line-height:1.55;color:var(--text-soft)}
+.board {display:grid;grid-template-columns:1fr 1fr;border:4px solid #d1d8d5;border-radius:14px;margin:18px 0;background:white;box-shadow:var(--shadow)}
+.board div {padding:18px 20px}
+.board div:nth-child(even) {border-left:1px dashed #96afa5}
+.board div:nth-child(n+3) {border-top:1px dashed #96afa5}
+.board div>b {font-size:1.1rem;color:#096354}
+.board div:nth-child(even)>b {color:#245abc}
+.board p,.lab p {margin:6px 0}
+.lab h3 {margin-top:0}
+.lab label {display:block;font-weight:700;margin:12px 0}
+.lab textarea,.lab input {font:inherit;font-weight:400;display:block;background:white;border:1px solid #bca77b;padding:10px;border-radius:8px;color:var(--text);max-width:100%;margin:6px 0}
+.lab textarea {width:100%;resize:vertical}
+.lab button,.decide button {margin:4px 5px 4px 0}
+.lab button:disabled {opacity:.65}
+.lab .clear,.decide button {background:white;border-color:#bca77b}
+.decide {min-width:0;border:1px solid var(--border);border-radius:12px;padding:12px 18px;margin:20px 0}
+.decide legend {font-weight:800;max-width:100%}
+.decide output {display:block;margin-top:8px;color:var(--text-soft)}
+.decide button:hover,.decide button[aria-pressed=true]{background:var(--green-soft);border-color:#487338;color:#28572a}
+.answer {padding:0 16px 14px}
+.mini-note,.topbar a.home {color:#715f42}
+:focus-visible {outline:3px solid #3160c2;outline-offset:3px}
+@media(max-width:620px){
+ .board {grid-template-columns:1fr}
+ .board div:nth-child(even){border-left:0;border-top:1px dashed #96afa5}
+ .cover,.unit {gap:10px}
+ .cover .lead {font-size:.94rem}
+ .unit {padding:12px;align-items:baseline}
+ .unit span {flex-basis:43px}
+ .topbar .inner {gap:6px;padding:9px 12px;flex-wrap:wrap}
+ .topbar .brand {font-size:.93rem;gap:4px}
+ .topbar .badge {font-size:.71rem}
+ .wrap {padding:14px 9px 44px}
+ main {padding:23px 16px}
+ .lab,.opener,.decide {padding:14px}
+ .daymap td,.daymap th {white-space:normal;overflow-wrap:anywhere;padding:7px 5px}
+ .codewrap,.guide,.guide details,.flow,.gbody,.gstep,.say,.mock,.shot,.pager a {min-width:0;max-width:100%}
+}
