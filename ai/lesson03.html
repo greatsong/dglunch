@@ -21,9 +21,9 @@
   <span class="eyebrow">공통 · 3차시 · API</span>
   <h1>나이스에서 급식표를 직접 가져오자</h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>날짜를 바꿔 급식 원본과 앱을 비교하고, 조회에 실패했을 때의 안내를 고릅니다.</div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>메뉴 수가 다른 두 날의 하트를 비교하고, 나이스에서 실제 메뉴 수를 확인합니다.</div>
   <p class="mini-note">완성 예시: <a href="../samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (3차시 항목)</p>
-  <nav class="jump" aria-label="3차시 순서"><a href="#s1">1. API란 무엇일까</a><a href="#s2">2. 요청 주소 읽기</a><a href="#s3">3. 브라우저로 응답 열기</a><a href="#s4">4. 앱에서 원본 보기</a><a href="#s5">5. 오늘 메뉴 꺼내기</a><a href="#s6">6. 날짜를 골라 보기</a><a href="#s7">7. 자주 나온 메뉴</a><a href="#s8">8. GitHub에 올려 공개하기</a><a href="#record">내 기록</a></nav>
+  <nav class="jump" aria-label="3차시 순서"><a href="#s1">1. API란 무엇일까</a><a href="#s2">2. 요청 주소 읽기</a><a href="#s3">3. 브라우저로 응답 열기</a><a href="#s4">4. 앱에서 원본 보기</a><a href="#s5">5. 오늘 메뉴 꺼내기</a><a href="#s6">6. 날짜를 골라 보기</a><a href="#s7">7. 자주 나온 메뉴</a><a href="#s8">8. GitHub에 올려 공개하기</a><a href="#data-step">첫 판단 다시 보기</a><a href="#record">내 기록</a></nav>
   <h2 id="s1">1. API란 무엇일까</h2>
 <p><b>API</b>는 정해진 주소로 요청하면 정해진 형식(JSON)으로 데이터를 돌려주는 창구입니다.</p>
 <table class="daymap"><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>요청 주소</td><td>데이터를 요청할 인터넷 주소</td></tr><tr><td>요청변수</td><td>주소에 붙여 보내는 조건</td></tr><tr><td>응답(JSON)</td><td>돌려받는 데이터</td></tr></tbody></table>
@@ -251,7 +251,7 @@
 &lt;/body&gt;
 &lt;/html&gt;</pre></div></details>
 <p>AI가 준 코드는 메모장을 새로 열어 붙여 넣고, <code>lunch-app</code> 폴더에 <code>date.html</code>로 저장합니다. 더블 클릭해 확인합니다.</p>
-<p class="ok">✓ 날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.</p><h2 id="s7">7. 자주 나온 메뉴</h2><div class="callout"><div class="h">자주 나온 반찬이 인기 반찬일까?</div>같은 기간 원본에서 한 메뉴를 직접 세어 보세요. 횟수가 일치해도 선호도를 알려면 어떤 자료가 더 필요할까요?</div>
+<p class="ok">✓ 날짜를 바꾸면 그날 메뉴가 카드로 나오고, 주말을 고르면 안내 문구가 나옵니다.</p><h2 id="s7">7. 자주 나온 메뉴</h2><div id="data-step"><div class="callout"><div class="h">첫 판단 다시 보기 · 무엇으로 나눌까요?</div><p>가상 기록을 메뉴별로 나눠 봤어요. 월요일은 5, 4, 3, 3, 2개였고 수요일은 6, 5, 4개였습니다. 수업에서 받은 나이스 원문과 달리 이 숫자는 친구들이 누른 횟수입니다.</p><p>메뉴 한 가지당 하트 수를 구하면 순서가 어떻게 될까요? 하트를 못 받은 메뉴를 계산에서 빼도 될까요?</p><details class="glossary"><summary>계산한 뒤 비교하기</summary><div class="answer">월요일은 17 ÷ 5 = 3.4개, 수요일은 15 ÷ 3 = 5개입니다. 하트 0개인 메뉴도 제공됐다면 포함합니다. 메뉴당 반응이 많다는 말과 한 끼를 더 좋아한다는 말은 같을까요?</div></details></div></div><div class="callout"><div class="h">자주 나온 반찬이 인기 반찬일까?</div>같은 기간 원본에서 한 메뉴를 직접 세어 보세요. 횟수가 일치해도 선호도를 알려면 어떤 자료가 더 필요할까요?</div>
 <div class="codewrap prompt"><span class="label">③ 개선 프롬프트</span><button type="button" class="copy-btn">복사</button><pre>좋아! 이번에는 ‘최근 4주(28일) 동안 자주 나온 메뉴’ 화면으로 바꿔 줘.
 - 가장 자주 나온 메뉴 TOP 10을 가로 막대그래프로 보여 줘.
 - 급식이 있었던 날이 며칠인지, 고른 메뉴가 며칠 나왔는지도 보여 줘.
@@ -337,7 +337,7 @@
 <p class="ok">✓ <code>…github.io/lunch-app/date.html</code>과 <code>…/often.html</code>이 열립니다.</p>
   <section class="lab" id="record" data-unit="3">
 <h3>내가 남길 한 줄</h3>
-<label>직접 조회한 날짜와 결과는? 검색 실패와 미등록을 앱에서 어떻게 구별하겠어요?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
+<label>합계와 메뉴당 평균에서 순서가 왜 달라졌나요? 하트가 0개인 메뉴 수는 어디서 확인했나요?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
 <label>AI를 썼다면 도구 이름 · 주요 요청 · 반영한 부분 · 직접 고친 부분<textarea rows="2" autocomplete="off" placeholder="사용하지 않았다면 그 사실과 직접 한 일을 적으세요."></textarea></label>
 <p class="mini-note">이름, 연락처, 참가 코드는 쓰지 마세요. 입력은 전송하거나 자동 저장하지 않습니다. 이동하기 전에 내 기기에 내려받으세요.</p>
 <button type="button" id="saveNote">내 기록 내려받기</button> <span role="status"></span></section>

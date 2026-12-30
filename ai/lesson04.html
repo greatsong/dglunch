@@ -21,10 +21,10 @@
   <span class="eyebrow">공통 · 4차시 · 구글 시트</span>
   <h1>하트 세 개면 세 명이 좋아한 걸까?</h1>
   <div class="under"></div>
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>시트에 하트를 저장하고, 기록 한 줄로 알 수 있는 범위를 따져 봅니다.</div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>집계 규칙을 바꾸고, 한 사람에게 하루를 고르게 한 결과와 비교합니다.</div>
   <p class="mini-note">완성 예시: <a href="../samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (4차시 항목)</p>
-  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 웹 앱 주소로 저장하고 읽어 보기</a><a href="#s4">4. 시트와 주고받는 함수 만들기</a><a href="#s5">5. 시험한 함수를 내 앱에 연결하기</a><a href="#s6">6. 새로고침 버튼 더하기</a><a href="#s7">7. GitHub에 올려 공개하기</a><a href="#record">내 기록</a></nav>
-  <h2 id="s1">1. 왜 저장이 필요할까</h2><section class="lab" id="experiment" data-rule="4"><h3>표가 몇 줄 남을까? · 모의 시트</h3>
+  <nav class="jump" aria-label="4차시 순서"><a href="#s1">1. 왜 저장이 필요할까</a><a href="#s2">2. 시트와 웹 앱 만들기</a><a href="#s3">3. 웹 앱 주소로 저장하고 읽어 보기</a><a href="#s4">4. 시트와 주고받는 함수 만들기</a><a href="#s5">5. 시험한 함수를 내 앱에 연결하기</a><a href="#s6">6. 새로고침 버튼 더하기</a><a href="#s7">7. GitHub에 올려 공개하기</a><a href="#data-step">첫 판단 다시 보기</a><a href="#rules">집계 실험</a><a href="#weekly">요일 투표</a><a href="#record">내 기록</a></nav>
+  <h2 id="s1">1. 왜 저장이 필요할까</h2><div id="data-step"><div class="callout"><div class="h">첫 판단 다시 보기 · 같은 버튼을 여러 번 눌렀다면?</div><p>가상의 첫 앱에서는 같은 메뉴를 여러 번 눌러도 하트가 늘었습니다. 한 친구가 월요일에 같은 메뉴를 세 번 누르면 몇 건으로 셀까요? 어떤 질문이라면 세 건 모두 의미가 있을까요?</p><p>먼저 아래 모의 시트에서 A와 B로 같은 메뉴를 눌러 보세요. 같은 메뉴 두 줄이 보인다고 하나를 지워도 될까요? <a href="#rules">가상 기록으로 직접 기준 바꾸기</a></p></div></div><section class="lab" id="experiment" data-rule="4"><h3>표가 몇 줄 남을까? · 모의 시트</h3>
 <p>같은 날 같은 학생이 제육볶음, 제육볶음, 딸기를 차례로 고릅니다. 세 번의 반응을 모두 저장합니다. 먼저 줄 수를 예상하세요.</p>
 <button type="button" data-vote="A">A · 제육볶음</button> <button type="button" data-vote="A">A · 딸기</button> <button type="button" data-vote="B">B · 딸기</button> <button type="button" class="clear">비우기</button>
 <p role="status">시트가 비어 있습니다. A와 B는 연습용 표시입니다.</p><ol></ol>
@@ -32,7 +32,37 @@
 <p>2·3차시에 만든 하트 버튼의 하트는 브라우저 탭 안의 변수(<code>hearts</code>)에만 있습니다. 새로고침하면 사라지고, 다른 사람의 화면에는 보이지 않습니다. 앱 바깥의 저장소가 필요합니다.</p>
 <div class="flow"><div class="fc "><div class="pic" aria-hidden="true">📱</div><div class="t">내 앱</div><p><code>callSheet</code> 함수가 웹 앱 주소를 부릅니다</p></div><div class="arr"><b>저장 · 읽기</b><span aria-hidden="true">➜</span></div><div class="fc "><div class="pic" aria-hidden="true">📮</div><div class="t">웹 앱</div><p><code>Code.gs</code>가 부탁을 받아 처리합니다</p></div><div class="arr"><b>한 줄 쓰기 · 세기</b><span aria-hidden="true">➜</span></div><div class="fc go"><div class="pic" aria-hidden="true">📊</div><div class="t">구글 시트</div><p>하트가 한 줄씩 쌓입니다</p></div></div>
 <p>오른쪽부터 만듭니다. <b>시트와 웹 앱 → callSheet 함수 → 내 앱</b> 순서이고, 하나가 되는지 확인한 다음에 다음 것을 만듭니다.</p>
-<p class="mini-note">학교 구글 계정으로 진행합니다. 배포할 때 <b>모든 사용자</b>가 보이지 않으면 모의 시트를 사용하고 선생님에게 알립니다.</p><h2 id="s2">2. 시트와 웹 앱 만들기</h2><div class="callout"><div class="h">학교에서 공개 실습을 허용한 경우에만 진행합니다</div>공개한 앱의 코드는 다른 사람도 볼 수 있습니다. 이름, 학번, 연락처, 비밀 키를 넣지 마세요. 시트 편집 권한은 공개하지 않습니다. 연결을 할 수 없다면 이 차시의 <a href="#experiment">모의 시트</a>에서 규칙을 시험하세요.</div>
+<p class="mini-note">학교 구글 계정으로 진행합니다. 배포할 때 <b>모든 사용자</b>가 보이지 않으면 모의 시트를 사용하고 선생님에게 알립니다.</p><section class="lab" id="rules">
+<h3>가상 투표 실험 · 우리 팀이 집계 방법 바꾸기</h3>
+<p>두 날을 모두 먹은 여섯 명의 가상 기록입니다. A~F는 한 명당 하나씩 나눠 준 연습용 코드입니다. 같은 줄에서 A가 세 번 보이면 A가 그 메뉴에 하트를 세 번 눌렀다는 뜻입니다.</p>
+<div class="board" id="rawVotes"></div>
+<p>먼저 결과를 예상하세요. 한 번에 한 조건만 바꾸며 막대가 어떻게 달라지는지 봅시다.</p>
+<form id="compareRules" autocomplete="off">
+<fieldset class="decide"><legend>같은 코드가 같은 날 같은 메뉴에 또 누르면?</legend>
+<label><input type="radio" name="counting" value="all" checked> 누를 때마다 세기</label>
+<label><input type="radio" name="counting" value="once"> 첫 번째만 세기</label></fieldset>
+<fieldset class="decide"><legend>두 날의 메뉴 수가 다르다면?</legend>
+<label><input type="radio" name="unit" value="total" checked> 하루 합계</label>
+<label><input type="radio" name="unit" value="average"> 메뉴 한 가지당 평균</label></fieldset>
+</form>
+<div class="bars" id="ruleBars"></div><p role="status"></p>
+<p>가장 맛있었던 하루를 물은 적이 있나요? 방금 계산한 값이 무엇을 말해 주는지 짝에게 설명하세요.</p>
+</section>
+<p>세는 기준을 바꾼 뒤에도 한 가지가 남았습니다. <b>“실제로 먹은 날 중 가장 맛있었던 하루는 언제였나요?”</b> 가상 자료에서는 같은 여섯 명이 다시 답합니다. 우리 반에서는 참여를 원하는 친구에게 한 번씩 묻습니다.</p>
+<h3>우리 반에 물어보려면 이름이 필요할까요?</h3>
+<fieldset class="decide"><legend>가장 많이 선택한 날을 세려면 어떤 정보가 필요할까요?</legend><button type="button" aria-pressed="false" data-why="한 표씩만 받고 싶다면 이름 없이 한 장씩 나눠 주고 섞어 볼까요? 누가 어떤 날을 골랐는지 남길 이유를 생각하세요.">이름과 요일</button><button type="button" aria-pressed="false" data-why="요일별 표 수를 세는 데 충분합니다. 다만 요일마다 식사한 인원은 알 수 없어요.">선택한 요일만</button><button type="button" aria-pressed="false" data-why="지금 질문에는 필요하지 않습니다. 건강 정보나 자유 서술 없이도 답할 수 있는 방법을 찾으세요.">식습관과 건강 정보</button><output aria-live="polite">하나를 골라 이유를 확인하세요.</output></fieldset>
+<section class="lab" id="weekly">
+<h3>한 사람 한 장 · 우리 반의 선택</h3>
+<p>이름 없이 종이에 요일 하나만 씁니다. 비교하기 어렵거나 고르고 싶지 않으면 ‘보류’를 택하거나 참여하지 않아도 됩니다. 섞어서 센 뒤 진행자 한 명이 요일별 <b>합계만</b> 입력합니다.</p>
+<p class="mini-note">참여자가 두 날을 함께 먹지 않았다면 어느 날들이 비교 대상이었는지 결과에 덧붙이세요. 급식이 없거나 비교하지 않은 날은 빈칸, 후보였으나 선택을 받지 못한 날은 0으로 적으세요. 이 화면은 다른 기기와 연결되지 않습니다.</p>
+<form id="weekForm" autocomplete="off">
+<div class="counts"><label>월<input type="number" step="1" min="0" max="9999" inputmode="numeric" data-label="월"></label><label>화<input type="number" step="1" min="0" max="9999" inputmode="numeric" data-label="화"></label><label>수<input type="number" step="1" min="0" max="9999" inputmode="numeric" data-label="수"></label><label>목<input type="number" step="1" min="0" max="9999" inputmode="numeric" data-label="목"></label><label>금<input type="number" step="1" min="0" max="9999" inputmode="numeric" data-label="금"></label><label>보류<input type="number" step="1" min="0" max="9999" inputmode="numeric" data-label="보류"></label></div>
+<button type="submit">결과 보기</button> <button type="button" id="sample">가상 자료로 연습</button> <button type="reset" class="clear">비우기</button>
+</form>
+<div id="chart" class="bars"></div><p role="status">응답 합계는 전송하거나 저장하지 않습니다.</p>
+</section>
+<details class="glossary"><summary>우리 반 결과를 어디까지 말할 수 있을까요?</summary><div class="answer"><p>“이번 조사에서 요일을 고른 ○명 중 ○명이 ○요일을 골랐다.” 동점이면 함께 말하고, 보류는 따로 셉니다. 급식을 먹은 사람이 날마다 다르면 어떤 날의 만족도가 더 높은지 이 결과만으로 알 수 없습니다.</p><p>예상이 맞았더라도 실제 응답을 받기 전에 할 수 없었던 말은 무엇인가요? 답이 다르면 어떤 경험이 빠졌을까요? 개인별 응답은 AI에 보내지 않고 집계가 끝난 종이는 수업 약속에 따라 정리합니다.</p></div></details>
+<h2 id="s2">2. 시트와 웹 앱 만들기</h2><div class="callout"><div class="h">학교에서 공개 실습을 허용한 경우에만 진행합니다</div>공개한 앱의 코드는 다른 사람도 볼 수 있습니다. 이름, 학번, 연락처, 비밀 키를 넣지 마세요. 시트 편집 권한은 공개하지 않습니다. 연결을 할 수 없다면 이 차시의 <a href="#experiment">모의 시트</a>에서 규칙을 시험하세요.</div>
 <ol><li>주소창에 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>를 입력해 새 시트를 만들고, A1에 <b>시각</b>, B1에 <b>날짜</b>, C1에 <b>메뉴</b>를 적습니다.</li><li>메뉴 <b>확장 프로그램 → Apps Script</b>를 누릅니다.</li><li>이미 적힌 <code>function myFunction()</code>을 모두 지우고 아래 코드를 붙여 넣은 뒤 저장(💾)합니다. 실행(▶)은 누르지 않습니다.</li></ol>
 <div class="codewrap code"><span class="label">Code.gs</span><button type="button" class="copy-btn">복사</button><pre>// 두근두근 급식실 · 투표 저장소 (시트 1행 머리글: 시각 | 날짜 | 메뉴)
 function doGet(e) {
@@ -386,12 +416,12 @@ const SHEET_URL = "https://script.google.com/macros/s/내_웹앱_ID/exec";
 <p class="ok">✓ 휴대폰으로 내 앱 주소를 열어 하트를 누르고, 컴퓨터에서 새로고침 버튼을 누르면 같은 하트 수가 보입니다.</p>
   <section class="lab" id="record" data-unit="4">
 <h3>내가 남길 한 줄</h3>
-<label>어떤 정보를 빼고도 필요한 기능을 만들었나요? 시트 세 줄로 알 수 없는 것은?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
+<label>처음 세던 것과 지금 세는 것은 무엇인가요? 바꾼 규칙과 결과를 적으세요. 이름이 필요했나요?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
 <label>AI를 썼다면 도구 이름 · 주요 요청 · 반영한 부분 · 직접 고친 부분<textarea rows="2" autocomplete="off" placeholder="사용하지 않았다면 그 사실과 직접 한 일을 적으세요."></textarea></label>
 <p class="mini-note">이름, 연락처, 참가 코드는 쓰지 마세요. 입력은 전송하거나 자동 저장하지 않습니다. 이동하기 전에 내 기기에 내려받으세요.</p>
 <button type="button" id="saveNote">내 기록 내려받기</button> <span role="status"></span></section>
 <p class="mini-note"><a href="https://www.moe.go.kr/sn3hcv/doc.html?fn=f63e1c132ff43666cb02f3a7df5df1c8&amp;rs=/upload/synap/202612/" target="_blank" rel="noopener">학생용 가이드 ↗</a> 10~11, 27~28쪽 · <a href="guide.html">AI 사용 약속과 평가</a></p><h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>하트 수와 사람 수를 구별하고, 개인정보 없이 저장을 시험했습니다.</li><li>웹 앱 주소로 시트에 저장하고 읽어 보았습니다.</li><li>sheet.html에서 callSheet 함수의 저장과 읽기를 시험했습니다.</li><li>하트가 시트에 저장되고 브라우저를 새로고침해도 남습니다.</li><li>새로고침 버튼을 누르면 시트의 하트 수를 다시 읽습니다.</li><li>GitHub에 올린 앱에서도 하트 수가 보입니다.</li></ul>
+  <ul class="checklist"><li>집계 기준을 바꿔 다시 계산하고 이름 없이 모은 요일 투표 결과와 비교했습니다.</li><li>웹 앱 주소로 시트에 저장하고 읽어 보았습니다.</li><li>sheet.html에서 callSheet 함수의 저장과 읽기를 시험했습니다.</li><li>하트가 시트에 저장되고 브라우저를 새로고침해도 남습니다.</li><li>새로고침 버튼을 누르면 시트의 하트 수를 다시 읽습니다.</li><li>GitHub에 올린 앱에서도 하트 수가 보입니다.</li></ul>
   <div class="pager">
     <a class="prev" href="lesson03.html"><div class="dir">← 이전</div><div class="tt">3차시 · 나이스에서 급식표를 직접 가져오자</div></a>
     <a class="next" href="lesson05.html"><div class="dir">다음 →</div><div class="tt">5차시 · 화이트보드로 우리 팀 문제 정의하기</div></a>

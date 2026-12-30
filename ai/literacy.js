@@ -99,3 +99,88 @@ if (record) {
     status.textContent = '내려받은 파일을 확인하세요.';
   });
 }
+
+// Compare a separate one-day ballot with the original reaction counts. No storage.
+const week = document.querySelector('#weekForm');
+if (week) {
+  const fields = [...week.querySelectorAll('input')];
+  const chart = document.querySelector('#chart');
+  const summary = week.parentNode.querySelector('[role=status]');
+  let practice = false;
+  const resetResult = () => {
+    chart.replaceChildren();
+    summary.textContent = '‘결과 보기’를 누르면 요일별 표 수를 비교합니다.';
+  };
+  week.addEventListener('reset', () => {practice = false; resetResult();});
+  week.addEventListener('input', resetResult);
+  week.querySelector('#sample').addEventListener('click', () => {
+    practice = true;
+    fields.forEach((el,i) => {el.value = [4,'',2,'','','0'][i];});
+    week.requestSubmit();
+  });
+  week.addEventListener('submit', e => {
+    e.preventDefault();
+    resetResult();
+    const prefix = practice ? '가상 연습 자료 · 실제 조사로 바꾸려면 비우기를 누르세요. ' : '';
+    const days = fields.slice(0,5).filter(el => el.value !== '');
+    if (days.length < 2) {
+      summary.textContent = prefix + '두 요일 이상 입력하세요. 후보였지만 표가 없으면 0을 씁니다.';
+      return;
+    }
+    const n = days.reduce((a,el) => a + el.valueAsNumber, 0);
+    const top = Math.max(...days.map(el => el.valueAsNumber));
+    const leaders = days.filter(el => el.valueAsNumber === top).map(el => el.dataset.label + '요일');
+    for (const el of days) {
+      addBar(chart, el.dataset.label + '요일', el.valueAsNumber, top, el.value + '표');
+    }
+    const result = n ? '요일을 고른 응답 ' + n + '표 중 최다 선택은 ' + leaders.join(' · ') +
+      (leaders.length > 1 ? ' 공동 ' : ' ') + top + '표입니다.' : '요일을 선택한 표가 없습니다.';
+    summary.textContent = prefix + result + ' 보류 '+(fields[5].value || 0)+'명. 메뉴별 하트 결과와 어떤 차이가 있나요?';
+  });
+}
+
+function addBar(container, label, value, max, amount) {
+  const row = document.createElement('div');
+  const mark = document.createElement('span');
+  mark.style.width = 100 * value / (max || 1) + '%';
+  const bar = document.createElement('div');
+  bar.append(mark);
+  row.append(label, bar, amount);
+  container.append(row);
+}
+
+const rules = document.querySelector('#compareRules');
+if (rules) {
+  const days = [
+    ['월요일', ['AAABC','DDEF','ABB','CCD','EF']],
+    ['수요일', ['ABCDEF','ABCDE','ABEF']]
+  ];
+  const raw = document.querySelector('#rawVotes');
+  const chart = document.querySelector('#ruleBars');
+  for (const [day,menus] of days) {
+    const panel = document.createElement('div');
+    const title = document.createElement('b');
+    title.textContent = day + ' · 메뉴 ' + menus.length + '개';
+    panel.append(title);
+    menus.forEach((codes,i) => {
+      const row = document.createElement('p');
+      row.textContent = '메뉴 ' + (i+1) + '　' + [...codes].join(' ');
+      panel.append(row);
+    });
+    raw.append(panel);
+  }
+  const recalculate = () => {
+    const once = rules.elements.counting.value === 'once';
+    const average = rules.elements.unit.value === 'average';
+    chart.replaceChildren();
+    const expressions = days.map(([day, menus]) => {
+      const total = menus.reduce((sum,codes) => sum + (once ? new Set(codes).size : codes.length),0);
+      const value = average ? total/menus.length : total;
+      addBar(chart,day,value,average ? 6 : 18,value+'개');
+      return day+' '+total+(average ? ' ÷ '+ menus.length +' = '+value : '')+'개';
+    });
+    chart.nextElementSibling.textContent = expressions.join(' · ');
+  };
+  rules.addEventListener('change',recalculate);
+  recalculate();
+}

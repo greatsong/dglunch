@@ -23,7 +23,7 @@
   <div class="under"></div>
   <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>첫 판서의 아이디어를 구현하고 정상 입력과 예외 입력을 비교합니다.</div>
   <p class="mini-note">완성 예시: <a href="../samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (6차시 항목)</p>
-  <nav class="jump" aria-label="6차시 순서"><a href="#s1">1. 팀 저장소 만들기</a><a href="#s2">2. 팀 시트 만들기</a><a href="#s3">3. 기본 예제로 팀 앱 열기</a><a href="#s4">4. 우리 팀 기능 붙이기</a><a href="#s5">5. 참가 코드로 한 번만</a><a href="#s6">6. 예시 입력 기록</a><a href="#record">내 기록</a></nav>
+  <nav class="jump" aria-label="6차시 순서"><a href="#s1">1. 팀 저장소 만들기</a><a href="#s2">2. 팀 시트 만들기</a><a href="#s3">3. 기본 예제로 팀 앱 열기</a><a href="#s4">4. 우리 팀 기능 붙이기</a><a href="#s5">5. 참가 코드로 한 번만</a><a href="#s6">6. 예시 입력 기록</a><a href="#data-step">첫 판단 다시 보기</a><a href="#record">내 기록</a></nav>
   <h2 id="s1">1. 팀 저장소 만들기</h2>
 <ol><li>저장소 담당이 <a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 ↗</a>에서 <b>Public</b> 저장소를 만듭니다. 이름은 영어 소문자, 숫자, 하이픈(-)으로 적습니다.</li><li><b>Settings → Collaborators → Add people</b>에서 팀원의 GitHub Username을 넣어 초대합니다.</li><li>팀원은 메일이나 GitHub 알림에서 초대를 수락합니다.</li></ol>
 <p class="ok">✓ 팀원 모두 팀 저장소를 열 수 있습니다.</p><h2 id="s2">2. 팀 시트 만들기</h2><div class="callout"><div class="h">학교에서 공개 실습을 허용한 경우에만 진행합니다</div>공개한 앱의 코드는 다른 사람도 볼 수 있습니다. 이름, 학번, 연락처, 비밀 키를 넣지 마세요. 시트 편집 권한은 공개하지 않습니다. 연결을 할 수 없다면 이 차시의 <a href="#experiment">모의 시트</a>에서 규칙을 시험하세요.</div>
@@ -339,7 +339,7 @@ function json_(data) {
 - index.html 파일 하나로, 외부 라이브러리 없이 전체 코드를 한 번에 줘.</pre></div>
 <div class="flow"><div class="fc "><div class="pic" aria-hidden="true">📝</div><div class="t">메모장</div><p>코드를 붙여 넣고 저장</p></div><div class="arr"><b>F5</b><span aria-hidden="true">➜</span></div><div class="fc "><div class="pic" aria-hidden="true">🖥️</div><div class="t">내 브라우저</div><p>새로고침해 확인, 고칠 곳은 다시 메모장에서</p></div><div class="arr"><b>마음에 들면</b><span aria-hidden="true">➜</span></div><div class="fc go"><div class="pic" aria-hidden="true">🌐</div><div class="t">GitHub</div><p>파일을 올려 모두에게 공개</p></div></div>
 <p class="ok">✓ 기존 기능과 새 기능이 모두 열립니다.</p>
-<p class="mini-note">팀 저장소에 올리는 사람은 한 명으로 정합니다. 같은 이름의 파일은 마지막에 올린 것으로 바뀝니다. 최신 파일이 필요하면 저장소에서 <code>index.html</code>을 열고 내려받기 버튼(<b>Download raw file</b>)을 누릅니다.</p><h2 id="s5">5. 참가 코드로 한 번만</h2><section class="lab" id="experiment" data-rule="6"><h3>표가 몇 줄 남을까? · 모의 시트</h3>
+<p class="mini-note">팀 저장소에 올리는 사람은 한 명으로 정합니다. 같은 이름의 파일은 마지막에 올린 것으로 바뀝니다. 최신 파일이 필요하면 저장소에서 <code>index.html</code>을 열고 내려받기 버튼(<b>Download raw file</b>)을 누릅니다.</p><h2 id="s5">5. 참가 코드로 한 번만</h2><div id="data-step"><div class="callout"><div class="h">첫 판단 다시 보기 · 하루 한 번과 한 주 한 번</div><p>기본 예제는 같은 코드로 급식일마다 한 번씩 제출할 수 있어요. “한 주 중 하루 고르기”를 한다면 월요일과 수요일에 같은 코드로 각각 표를 낼 수 있어도 될까요?</p><details class="glossary"><summary>모둠 규칙을 쓴 뒤 비교하기</summary><div class="answer">요일 투표라면 조사 주간과 참가 코드가 같을 때 중복으로 보고, 고른 요일은 결과로 보관할 수 있어요. 반찬별 반응을 모을 때는 기준이 달라집니다. 기본 예제의 규칙을 그대로 쓸지 고칠지 정하고, 틀릴 만한 입력을 시험하세요.</div></details></div></div><section class="lab" id="experiment" data-rule="6"><h3>표가 몇 줄 남을까? · 모의 시트</h3>
 <p>같은 날 같은 학생이 제육볶음, 제육볶음, 딸기를 차례로 고릅니다. 같은 코드로 하루 한 번만 저장합니다. 먼저 줄 수를 예상하세요.</p>
 <button type="button" data-vote="A">A · 제육볶음</button> <button type="button" data-vote="A">A · 딸기</button> <button type="button" data-vote="B">B · 딸기</button> <button type="button" class="clear">비우기</button>
 <p role="status">시트가 비어 있습니다. A와 B는 연습용 표시입니다.</p><ol></ol>

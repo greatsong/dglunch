@@ -53,3 +53,14 @@ main { overflow-wrap:anywhere; word-break:keep-all }
  .daymap td,.daymap th {white-space:normal;overflow-wrap:anywhere;padding:7px 5px}
  .codewrap,.guide,.guide details,.flow,.gbody,.gstep,.say,.mock,.shot,.pager a {min-width:0;max-width:100%}
 }
+.counts {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.counts input {width:100%}
+.bars>div {display:grid;grid-template-columns:3.2rem 1fr 4rem;align-items:center;gap:9px;margin-top:8px}
+.bars>div>div {background:#efe1b8;border-radius:8px}
+.bars span {display:block;border-radius:8px;height:14px;background:#208277}
+#weekly [role=status] {margin-top:12px}
+@media(max-width:540px) {.counts {grid-template-columns:repeat(3,minmax(0,1fr))}}
+#rules input {display:inline-block;width:auto;vertical-align:middle;accent-color:#126957}
+#rules label {margin:0;font-weight:500;cursor:pointer}
+#rules .decide {background:#fff}
+#rules .board p {font-family:var(--mono)}

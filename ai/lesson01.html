@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1차시 · AI는 오늘 우리 학교 급식을 알까? · 두근두근 급식실</title>
+<title>1차시 · AI는 이번 주 급식 중 어떤 날이 제일 맛있는지 알고 있을까? · 두근두근 급식실</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍱</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/book.css">
@@ -20,25 +20,29 @@
 <div class="wrap">
 <main>
   <span class="eyebrow">공통 · 1차시 · 문제 발견과 정의</span>
-  <h1>AI는 오늘 우리 학교 급식을 알까?</h1>
+  <h1>AI는 오늘 급식에서 어떤 메뉴가 가장 맛있었는지 알고 있을까?</h1>
   <div class="under"></div>
 
-  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>두 AI의 답을 원문과 대조하고, 우리 학교 하트 투표에서 질문을 찾습니다.</div>
+  <div class="make-banner"><div class="t">🎯 오늘 하는 것</div>내가 고른 하루와 AI의 예상을 나란히 놓고, 우리 반에 무엇을 물어야 할지 정합니다.</div>
 
   <p class="mini-note">완성 예시: <a href="../samples/" target="_blank" rel="noopener">차시별 샘플 앱 ↗</a> (왼쪽 메뉴에서 1차시)</p>
   <nav class="jump" aria-label="1차시 순서">
-    <a href="#compare">AI 급식 실험</a><a href="#vote">1. 하트 보내기</a><a href="#problem">2. 급식 데이터</a><a href="#define">3. 질문 공유</a><a href="#local">4. 내 컴퓨터에서 만들기</a><a href="#account">5. GitHub 가입</a><a href="#submit">6. 제출과 숙제</a>
-  <a href="#record">내 기록</a></nav><h2 id="compare">첫 질문 · 오늘 급식은 뭘까?</h2>
-<p>먼저 어제 본 급식표나 기억나는 메뉴를 한 가지 적어 보세요. <a href="guide.html">AI 사용 약속</a>을 확인하고, 허용된 도구에 아래 질문만 해 봅니다. 계정 없이도 아래 실험에 참여할 수 있어요.</p>
-<div class="codewrap prompt"><span class="label">첫 질문</span><pre>오늘 당곡고등학교 급식 메뉴를 알려 줘.</pre></div>
-<h3>2026년 12월 30일에 같은 질문을 했습니다</h3>
-<p class="mini-note">ChatGPT 비로그인 웹과 Gemini 임시 채팅에서 한 번씩 받은 답의 요약입니다. 두 서비스는 웹 출처를 표시했습니다. 나이스 API를 직접 호출했는지는 알 수 없습니다.</p>
-<div class="board"><div><b>ChatGPT</b><p>후리가케밥(소), 미니 온메밀, 꼬들단무지무침, 떡볶이(부찬), 고구마튀김, 배추김치, 녹차아이스크림<br><b>836.7 kcal</b><br><a href="https://donghwa.hs.kr/bbs/board.php?bo_table=gup_01&amp;wr_id=3115" target="_blank" rel="noopener">답변 속 급식 사진의 출처 ↗</a></p></div><div><b>Gemini</b><p>공개 검색에서 그날 메뉴를 찾지 못했습니다. 겨울방학이거나 자료가 등록되지 않았을 수 있다고 했습니다.<br>교육청 B10 · 학교 7010073</p></div></div>
-<p>메뉴, 열량, 사진을 나눠 판단하세요. 사진 게시물의 학교와 날짜를 확인하고 <a href="https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&amp;ATPT_OFCDC_SC_CODE=B10&amp;SD_SCHUL_CODE=7010073&amp;MMEAL_SC_CODE=2&amp;MLSV_YMD=20261230" target="_blank" rel="noopener">같은 날의 나이스 원문 ↗</a>에서 <code>DDISH_NM</code>과 <code>CAL_INFO</code>를 찾아봅니다.</p><fieldset class="decide"><legend>앱에 어떤 내용을 올리겠어요?</legend><button type="button" aria-pressed="false" data-why="사진 게시물의 학교 이름과 날짜를 다시 보세요. 음식이 비슷해도 같은 날의 식판일까요?">사진까지 모두</button><button type="button" aria-pressed="false" data-why="메뉴 7개는 일치합니다. 사진과 열량까지 믿을 수 있는지는 별도로 판단해야 합니다.">원문과 맞는 메뉴만</button><button type="button" aria-pressed="false" data-why="검색으로 찾지 못했어도 공식 원문에는 식단이 있습니다. 학교가 급식을 하지 않았다는 뜻일까요?">급식이 없다고 표시</button><output aria-live="polite">하나를 골라 이유를 확인하세요.</output></fieldset><details class="glossary"><summary>직접 대조한 결과 펼치기</summary><div class="answer"><p>나이스에는 메뉴 7개와 <b>836.0 kcal</b>가 있었습니다. 사진은 <b>2024년 8월 28일 동화고</b> 게시물입니다. 사진의 쿨피스는 당곡고 메뉴에 없었습니다. 수치 차이의 원인은 확인하지 못했습니다.</p>
-<p>‘내일’로 바꾸자 두 서비스 모두 메뉴를 확인하지 못했습니다. <a href="https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&amp;ATPT_OFCDC_SC_CODE=B10&amp;SD_SCHUL_CODE=7010073&amp;MMEAL_SC_CODE=2&amp;MLSV_YMD=20261231" target="_blank" rel="noopener">12월 31일 나이스 응답 ↗</a>은 INFO-200이었어요. 데이터가 없다는 사실만으로 급식 미운영을 단정할 수 있을까요?</p></div></details><div class="callout"><div class="h">생성, 검색, 조회는 어떻게 다를까?</div>언어 모델은 배운 패턴으로 다음에 올 말 조각을 예측합니다. 그럴듯한 오류도 생깁니다. 검색은 관련 문서를 찾고, 급식 API는 학교와 날짜 등 지정한 조건의 기록을 돌려줍니다. 검색한 답도 링크를 직접 열어 확인하세요.</div>
+    <a href="#compare">나와 AI의 예상</a><a href="#vote">1. 하트 보내기</a><a href="#problem">2. 급식 데이터</a><a href="#define">3. 질문 공유</a><a href="#local">4. 내 컴퓨터에서 만들기</a><a href="#account">5. GitHub 가입</a><a href="#submit">6. 제출과 숙제</a>
+  <a href="#record">내 기록</a></nav><h2 id="compare">AI는 이번 주 급식 중 어떤 날이 제일 맛있는지 알고 있을까?</h2>
+<p>먼저 내가 실제로 먹은 날 중 가장 맛있었던 하루를 혼자 정해요. 옆 친구와 같은 메뉴를 먹었어도 답은 다를 수 있겠죠? 오늘 메뉴 하나를 고르는 질문과 한 끼 전체를 고르는 질문도 구분해 봅시다.</p>
+<p><b>우리 반에서는 어떤 날을 가장 많이 고를까요?</b> 예상과 이유를 먼저 적고, AI에도 물어봅니다. 같은 주의 급식표만 보여 주세요. 이름이나 친구의 답은 넣지 않습니다. <a href="guide.html">AI 사용 약속</a></p>
+<div class="codewrap prompt"><span class="label">나의 예상과 비교하기</span><pre>이번 주 급식 중 어떤 날이 제일 맛있었을까? 우리 반 친구들이 가장 많이 골랐을 것 같은 날과 그렇게 생각한 근거를 알려 줘.
+[함께 비교할 요일과 식단만 붙이기]</pre></div>
+<p>급식을 이틀 이상 함께 먹은 주를 고르세요. 아직 먹지 않은 날은 빼고, 이번 주가 짧으면 지난주로 바꿉니다. 식단은 <a href="#problem">나이스에서 확인</a>할 수 있습니다.</p>
+<details class="glossary"><summary>AI가 대답하면 어디를 살펴볼까요?</summary><div class="answer"><p>언어 모델은 배운 패턴을 바탕으로 다음에 이어질 말을 예측합니다. 식단에서 확인한 사실과 취향에 대한 추측을 나눠 보세요.</p><p>한 요일을 골랐다면 무엇을 근거로 삼았나요? 판단하기 어렵다고 했다면 무엇을 더 알아야 하나요? 조사 결과를 인용했다면 우리 반이 같은 주에 답한 자료인지 출처를 직접 엽니다. AI를 쓸 수 없으면 짝의 예상과 비교합니다.</p></div></details>
+<h3>월요일 ♥ 17개 · 수요일 ♥ 15개</h3>
+<p>두 날 모두 급식을 먹은 친구 여섯 명이 반찬마다 하트를 남겼습니다. 연습을 위한 가상 자료입니다. 지금 보이는 숫자로 우리 팀이 내릴 첫 판단을 한 문장으로 적으세요.</p>
+<fieldset class="decide"><legend>어떤 설명을 붙이겠어요?</legend><button type="button" aria-pressed="false" data-why="그렇게 생각한 까닭을 적어 두세요. 어떤 기록이 추가되면 생각을 바꿀까요?">월요일이 더 맛있었다</button><button type="button" aria-pressed="false" data-why="확인한 사실입니다. 처음 질문에 답하려면 무엇을 더 물어야 할까요?">월요일에 하트가 더 많았다</button><button type="button" aria-pressed="false" data-why="두 날을 비교하기 위해 알고 싶은 숫자나 질문을 하나 적어 보세요.">아직 판단하기 어렵다</button><output aria-live="polite">하나를 골라 이유를 확인하세요.</output></fieldset>
+<p class="ok">✓ 첫 판단과 이유는 지우지 마세요. 2~4차시에 같은 자료를 다시 살펴봅니다.</p>
+
 
   <!-- 1 -->
-  <h2 id="vote">1. 좋아하는 메뉴에 하트 보내기</h2>
+  <h2 id="vote">1. 좋아하는 메뉴에 하트 보내기</h2><div class="callout"><div class="h">버튼을 누르는 순간 무엇을 세게 될까요?</div>아래는 실제 메뉴에 반응하는 화면입니다. 연습용 가상 자료와 구별하세요. 입력 전, 이름과 학번을 알아야 하는지와 어떤 정보가 남는지 이야기합니다.</div>
   <p>휴대폰으로 열고 좋아하는 메뉴에 하트를 누릅니다. 앞의 스탠바이미 화면에서 하트가 올라가는지 봅니다.</p>
   <div class="vote-links">
     <div class="vote-card">
@@ -59,15 +63,15 @@
   <h2 id="problem">2. 급식 데이터 살펴보기</h2>
   <ol>
     <li><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?page=1&amp;rows=10&amp;sortColumn=&amp;sortDirection=&amp;infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">나이스 교육정보 개방 포털 · 급식식단정보 ↗</a>를 열어 어떤 항목이 있는지 봅니다.</li>
-    <li><a id="weekLink" href="#" target="_blank" rel="noopener">당곡고 이번 주 급식 데이터 ↗</a>를 엽니다.</li>
+    <li><a id="weekLink" href="#" target="_blank" rel="noopener">당곡고 이번 주 급식 데이터 ↗</a>를 엽니다. 날짜 범위의 숫자를 바꾸면 다른 주도 조회할 수 있어요. <a href="#compare">질문으로 돌아가기</a></li>
     <li>날짜(<code>MLSV_YMD</code>), 메뉴(<code>DDISH_NM</code>), 칼로리(<code>CAL_INFO</code>)를 찾아봅니다.</li>
   </ol>
-  <p class="ok">✓ 이번 주 당곡고 점심 메뉴와 칼로리를 데이터에서 찾았습니다.</p>
+  <p class="ok">✓ 원문에서 확인할 수 있는 항목과 실제로 먹은 사람에게 물어봐야 할 항목을 나눴습니다.</p>
 
   <!-- 3 -->
   <h2 id="define">3. 질문 만들어 공유하기</h2>
-  <div class="ask">“이 데이터가 있다면<br>우리가 어떤 문제를 해결할 수 있을까?”</div>
-  <p>하트 데이터와 급식 데이터를 떠올리며, 급식 데이터에 대한 내 질문 한 문장을 구글 클래스룸 댓글로 올립니다.</p>
+  <div class="ask">“학생들이 직접 참여해야만<br>알 수 있는 것은 무엇일까요?”</div>
+  <p>누가 어떤 결정을 내릴 때 학생들의 경험이 필요할지 생각하고, 내 질문 한 문장을 구글 클래스룸 댓글로 올립니다.</p>
   <p class="ok">✓ 댓글에 내 질문 한 문장이 있습니다.</p>
 
   <!-- 4 -->
@@ -121,12 +125,12 @@
 
   <section class="lab" id="record" data-unit="1">
 <h3>내가 남길 한 줄</h3>
-<label>AI의 답 중 믿기로 한 부분과 보류한 부분은? 어떤 자료를 직접 봤나요?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
+<label>하트 17개와 15개를 보고 처음 내린 판단은? 더 알아야 할 것은?<textarea rows="3" autocomplete="off" placeholder="내가 확인한 사실과 내 결정을 이어 쓰세요."></textarea></label>
 <label>AI를 썼다면 도구 이름 · 주요 요청 · 반영한 부분 · 직접 고친 부분<textarea rows="2" autocomplete="off" placeholder="사용하지 않았다면 그 사실과 직접 한 일을 적으세요."></textarea></label>
 <p class="mini-note">이름, 연락처, 참가 코드는 쓰지 마세요. 입력은 전송하거나 자동 저장하지 않습니다. 이동하기 전에 내 기기에 내려받으세요.</p>
 <button type="button" id="saveNote">내 기록 내려받기</button> <span role="status"></span></section>
-<p class="mini-note"><a href="https://www.moe.go.kr/sn3hcv/doc.html?fn=f63e1c132ff43666cb02f3a7df5df1c8&amp;rs=/upload/synap/202612/" target="_blank" rel="noopener">학생용 가이드 ↗</a> 6~10, 17쪽 · <a href="guide.html">AI 사용 약속과 평가</a></p><h2>🎒 오늘의 체크</h2>
-  <ul class="checklist"><li>메뉴, 열량, 사진의 출처를 각각 확인했습니다.</li>
+<p class="mini-note"><a href="https://www.moe.go.kr/sn3hcv/doc.html?fn=f63e1c132ff43666cb02f3a7df5df1c8&amp;rs=/upload/synap/202612/" target="_blank" rel="noopener">학생용 가이드 ↗</a> 6~10, 17, 27~28쪽 · <a href="guide.html">AI 사용 약속과 평가</a></p><h2>🎒 오늘의 체크</h2>
+  <ul class="checklist"><li>내 경험과 우리 반에 대한 예상을 구분하고 첫 판단을 적었습니다.</li>
     <li>좋아하는 메뉴에 하트를 보냈습니다.</li>
     <li>내 질문을 클래스룸 댓글로 달았습니다.</li>
     <li><code>index.html</code>을 고쳐 내 컴퓨터에서 확인했습니다.</li>
